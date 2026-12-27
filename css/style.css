@@ -1,0 +1,65 @@
+/*Reinicio de margenes internos y externos además de control sobre el tamaño de los elementos para evitar desbordamiento y elementos de un tamaño no especificado*/
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(15, 23, 42);
+    color: rgb(241, 245, 249);
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+
+/*Estilos para el header*/
+header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 40px;
+    z-index: 10;
+    background-color: rgb(35, 52, 108);
+    padding-top: 10px;
+    padding-left: 20px;
+}
+
+/*Estilos para el aside de la web*/
+.sidebar{
+    position: sticky;
+    top: 40px;
+    width: 240px;
+    height: calc(100vh - 40px);
+    background-color: rgb(30, 41, 59);;
+}
+nav ul{
+    list-style: none;
+    padding: 0;
+}
+nav li{
+    padding-left: 10px;
+    padding-bottom: 10px;
+}
+li a:hover{
+    background-color: rgb(137, 137, 137);
+}
+/*Main*/
+.layout{
+    display: flex;
+    align-items: flex-start;
+    margin-top: 40px;
+}
+.contenido{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+footer{
+    background-color: rgb(35, 52, 108);
+    padding: 20px;
+}
+footer p{
+    margin: 0;
+}
