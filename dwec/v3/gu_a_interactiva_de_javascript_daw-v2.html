@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apuntes Interactivos JS | Desarrollo Web en Entorno Cliente (DAW)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Personalización sutil de scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+        
+        .code-editor {
+            tab-size: 4;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased transition-colors duration-200 selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 px-4 py-2.5 rounded-xl shadow-xl font-medium text-sm flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toastMsg">Copiado al portapapeles</span>
+    </div>
+
+    <!-- Barra Superior Fija -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Logo & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Abrir menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-sm">
+                        JS
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">Apuntes DWEC</h1>
+                        <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Desarrollo Web en Entorno Cliente • DAW</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buscador en Tiempo Real -->
+            <div class="flex-1 max-w-xl">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar método, concepto o palabra clave (ej. splice, Date, ===, reduce, Set)..." 
+                        class="w-full pl-10 pr-10 py-2 text-sm bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-amber-500 focus:bg-white dark:focus:bg-slate-900 rounded-xl transition-all outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold px-1.5 py-0.5 rounded">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Acciones Derecha: Vista Chuleta + Cambio de Tema -->
+            <div class="flex items-center gap-2">
+                <button id="toggleCheatSheetBtn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 border border-amber-500/30 transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+                    <span class="hidden md:inline">Chuleta y Tablas</span>
+                    <span class="md:hidden">Tablas</span>
+                </button>
+
+                <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Cambiar tema Claro/Oscuro">
+                    <!-- Sol (visible en modo oscuro) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <!-- Luna (visible en modo claro) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-[1600px] mx-auto flex relative">
+        
+        <!-- Backdrop Móvil -->
+        <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+        <!-- Barra Lateral de Navegación Fija -->
+        <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 w-72 h-[calc(100vh-4rem)] overflow-y-auto bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+            
+            <!-- Filtros rápidos por bloque -->
+            <div class="mb-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 px-2">Filtrar por Bloque</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button data-block-filter="all" class="block-filter-btn active-filter col-span-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 text-left transition-all">Todos los bloques</button>
+                    <button data-block-filter="1" class="block-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-left transition-all">Bloque 1</button>
+                    <button data-block-filter="2" class="block-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-left transition-all">Bloque 2</button>
+                    <button data-block-filter="3" class="block-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-left transition-all">Bloque 3</button>
+                    <button data-block-filter="4" class="block-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-left transition-all">Bloque 4 (DOM)</button>
+                </div>
+            </div>
+
+            <!-- Índice Dinámico -->
+            <nav id="sidebarNav" class="space-y-5 text-sm pb-10">
+                <!-- Se rellena automáticamente desde JS -->
+            </nav>
+        </aside>
+
+        <!-- Área de Contenido Principal -->
+        <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8">
+            
+            <!-- Banner de Estadísticas / Estado de Filtro -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <span id="viewBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 mb-1">Temario Completo</span>
+                    <h2 id="mainHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Guía de Referencia JavaScript</h2>
+                </div>
+                <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span id="resultCounter" class="bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg font-medium">Mostrando 22 temas</span>
+                </div>
+            </div>
+
+            <!-- VISTA 1: TEMARIO Y EJEMPLOS EJECUTABLES -->
+            <div id="curriculumView" class="space-y-10">
+                <!-- Se renderiza dinámicamente -->
+            </div>
+
+            <!-- Mensaje sin resultados -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800">
+                <p class="text-lg font-semibold text-slate-700 dark:text-slate-300">No se encontraron apuntes para tu búsqueda</p>
+                <p class="text-sm text-slate-500 mt-1">Prueba con otros términos como <code class="text-amber-500">map</code>, <code class="text-amber-500">Date</code>, <code class="text-amber-500">typeof</code> o limpia los filtros.</p>
+                <button id="resetAllBtn" class="mt-4 px-4 py-2 bg-amber-500 text-slate-950 font-semibold text-sm rounded-xl hover:bg-amber-400 transition-colors">Restablecer vista</button>
+            </div>
+
+            <!-- VISTA 2: CHULETA / TABLAS COMPARATIVAS -->
+            <div id="cheatSheetView" class="hidden space-y-8">
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between">
+                    <p class="text-sm text-slate-700 dark:text-slate-300">
+                        <strong class="text-amber-600 dark:text-amber-400">Vista rápida de repaso:</strong> Tablas resumen extraídas directamente de los apuntes oficiales de clase.
+                    </p>
+                    <button id="backToNotesBtn" class="px-3 py-1.5 bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold rounded-lg hover:opacity-90 shrink-0 ml-3">← Volver al temario</button>
+                </div>
+
+                <!-- Tabla 1: Operadores y Precedencia -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">1. Operadores Lógicos, Valores Falsy y Precedencia</h3>
+                    </div>
+                    <div class="p-5 grid md:grid-cols-2 gap-6 text-sm">
+                        <div>
+                            <h4 class="font-semibold text-amber-600 dark:text-amber-400 mb-2">Prioridad de Operadores Lógicos</h4>
+                            <ol class="list-decimal list-inside space-y-1.5 text-slate-600 dark:text-slate-300">
+                                <li><code class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded font-mono text-xs">!</code> (NOT - Mayor prioridad, invierte booleano)</li>
+                                <li><code class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded font-mono text-xs">&&</code> (AND - Devuelve <code>true</code> si todos son verdaderos)</li>
+                                <li><code class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded font-mono text-xs">||</code> (OR - Devuelve <code>true</code> si alguno es verdadero)</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-amber-600 dark:text-amber-400 mb-2">Los 5 Valores "Falsy" (evalúan a false)</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <code class="px-2.5 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg font-mono text-xs">0</code>
+                                <code class="px-2.5 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg font-mono text-xs">null</code>
+                                <code class="px-2.5 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg font-mono text-xs">undefined</code>
+                                <code class="px-2.5 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg font-mono text-xs">"" (cadena vacía)</code>
+                                <code class="px-2.5 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg font-mono text-xs">NaN</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tabla 2: Conversión Number / parseInt / parseFloat -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">2. Conversión Numérica Global: Number() vs parseInt() vs parseFloat()</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-semibold">
+                                <tr>
+                                    <th class="px-4 py-3">Entrada</th>
+                                    <th class="px-4 py-3 font-mono">Number()</th>
+                                    <th class="px-4 py-3 font-mono">parseInt()</th>
+                                    <th class="px-4 py-3 font-mono">parseFloat()</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs sm:text-sm">
+                                <tr><td class="px-4 py-2.5 text-amber-600 dark:text-amber-400">"10.6"</td><td class="px-4 py-2.5">10.6</td><td class="px-4 py-2.5">10 <span class="font-sans text-xs text-slate-400">(corta decimales)</span></td><td class="px-4 py-2.5">10.6</td></tr>
+                                <tr><td class="px-4 py-2.5 text-amber-600 dark:text-amber-400">"10 20"</td><td class="px-4 py-2.5 text-rose-500">NaN <span class="font-sans text-xs text-slate-400">(no admite espacios)</span></td><td class="px-4 py-2.5">10 <span class="font-sans text-xs text-slate-400">(lee hasta el espacio)</span></td><td class="px-4 py-2.5">10</td></tr>
+                                <tr><td class="px-4 py-2.5 text-amber-600 dark:text-amber-400">"10 casa"</td><td class="px-4 py-2.5 text-rose-500">NaN <span class="font-sans text-xs text-slate-400">(falla si hay letras)</span></td><td class="px-4 py-2.5">10 <span class="font-sans text-xs text-slate-400">(extrae número inicial)</span></td><td class="px-4 py-2.5">10</td></tr>
+                                <tr><td class="px-4 py-2.5 text-amber-600 dark:text-amber-400">"casa 10"</td><td class="px-4 py-2.5 text-rose-500">NaN</td><td class="px-4 py-2.5 text-rose-500">NaN <span class="font-sans text-xs text-slate-400">(no empieza por número)</span></td><td class="px-4 py-2.5 text-rose-500">NaN</td></tr>
+                                <tr><td class="px-4 py-2.5 text-amber-600 dark:text-amber-400">true / false</td><td class="px-4 py-2.5">1 / 0</td><td class="px-4 py-2.5 text-rose-500">NaN</td><td class="px-4 py-2.5 text-rose-500">NaN</td></tr>
+                                <tr><td class="px-4 py-2.5 text-amber-600 dark:text-amber-400">new Date()</td><td class="px-4 py-2.5">ms desde 1970</td><td class="px-4 py-2.5 text-rose-500">NaN</td><td class="px-4 py-2.5 text-rose-500">NaN</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tabla 3: Redondeos Math -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">3. Comparativa de Métodos de Redondeo (Objeto Math)</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-semibold">
+                                <tr>
+                                    <th class="px-4 py-3">Número original</th>
+                                    <th class="px-4 py-3 font-mono">Math.round() <span class="font-sans font-normal text-xs">(Estándar)</span></th>
+                                    <th class="px-4 py-3 font-mono">Math.ceil() <span class="font-sans font-normal text-xs">(Al alza)</span></th>
+                                    <th class="px-4 py-3 font-mono">Math.floor() <span class="font-sans font-normal text-xs">(A la baja)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs sm:text-sm">
+                                <tr><td class="px-4 py-2.5 font-semibold">4.3</td><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5">4</td></tr>
+                                <tr><td class="px-4 py-2.5 font-semibold">4.5</td><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5">4</td></tr>
+                                <tr><td class="px-4 py-2.5 font-semibold">4.7</td><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5">4</td></tr>
+                                <tr><td class="px-4 py-2.5 font-semibold text-rose-500">-4.3</td><td class="px-4 py-2.5">-4</td><td class="px-4 py-2.5">-4</td><td class="px-4 py-2.5">-5</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tabla 4: Métodos Date y Formato Local -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">4. Objeto Date: Métodos get/set y Opciones toLocaleDateString("es-ES")</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-500">
+                                    <tr><th class="px-4 py-2.5">Dato</th><th class="px-4 py-2.5">Método</th><th class="px-4 py-2.5">Rango</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                                    <tr><td class="px-4 py-2">Año</td><td class="px-4 py-2 font-mono text-amber-600 dark:text-amber-400">getFullYear()</td><td class="px-4 py-2">4 dígitos (ej. 2026)</td></tr>
+                                    <tr><td class="px-4 py-2">Mes</td><td class="px-4 py-2 font-mono text-amber-600 dark:text-amber-400">getMonth()</td><td class="px-4 py-2 font-semibold">0 (Enero) a 11 (Dic)</td></tr>
+                                    <tr><td class="px-4 py-2">Día mes</td><td class="px-4 py-2 font-mono text-amber-600 dark:text-amber-400">getDate()</td><td class="px-4 py-2">1 a 31</td></tr>
+                                    <tr><td class="px-4 py-2">Día semana</td><td class="px-4 py-2 font-mono text-amber-600 dark:text-amber-400">getDay()</td><td class="px-4 py-2 font-semibold">0 (Dom) a 6 (Sáb)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-500">
+                                    <tr><th class="px-4 py-2.5">Opción</th><th class="px-4 py-2.5">Valores</th><th class="px-4 py-2.5">Salida (es-ES)</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                                    <tr><td class="px-4 py-2 font-mono">weekday</td><td class="px-4 py-2">"long", "short", "narrow"</td><td class="px-4 py-2">"miércoles", "mié", "X"</td></tr>
+                                    <tr><td class="px-4 py-2 font-mono">month</td><td class="px-4 py-2">"numeric", "2-digit", "long", "short"</td><td class="px-4 py-2">"11", "noviembre", "nov"</td></tr>
+                                    <tr><td class="px-4 py-2 font-mono">day / year</td><td class="px-4 py-2">"numeric", "2-digit"</td><td class="px-4 py-2">"05", "2026", "26"</td></tr>
+                                    <tr><td class="px-4 py-2 font-mono">hour / minute</td><td class="px-4 py-2">"2-digit"</td><td class="px-4 py-2">"09:05"</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tabla 5: Arrays Mutables vs Inmutables -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">5. Arrays: Métodos Mutables vs. Inmutables</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-semibold">
+                                <tr>
+                                    <th class="px-4 py-3">Acción</th>
+                                    <th class="px-4 py-3 text-rose-600 dark:text-rose-400">Mutables (Alteran el original)</th>
+                                    <th class="px-4 py-3 text-emerald-600 dark:text-emerald-400">Inmutables (Devuelven copia nueva)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Añadir / Quitar</td>
+                                    <td class="px-4 py-3 font-mono">push(), pop(), shift(), unshift(), splice()</td>
+                                    <td class="px-4 py-3 font-mono">concat(), slice(), [...spread]</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Ordenar / Rellenar</td>
+                                    <td class="px-4 py-3 font-mono">sort(), reverse(), fill()</td>
+                                    <td class="px-4 py-3 font-mono">toSorted(), toReversed() <span class="font-sans text-xs text-slate-400">(ES2023)</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Transformar / Filtrar</td>
+                                    <td class="px-4 py-3 font-mono text-slate-500">forEach() (solo si mutas dentro)</td>
+                                    <td class="px-4 py-3 font-mono">map(), filter(), reduce(), join()</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">Buscar / Comprobar</td>
+                                    <td class="px-4 py-3 text-slate-400">—</td>
+                                    <td class="px-4 py-3 font-mono">find(), findIndex(), some(), every(), includes()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tabla 6: Guía Rápida del DOM -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">6. Guía Rápida del DOM: Traversing, Colecciones, Contenido y Atributos</h3>
+                    </div>
+                    <div class="p-5 space-y-6">
+                        <!-- Subtabla A y B -->
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                                    A. Traversing: Todos los Nodos vs. Solo Etiquetas HTML
+                                </div>
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-slate-50 dark:bg-slate-800/40 text-slate-500">
+                                        <tr><th class="px-3 py-2">Dirección</th><th class="px-3 py-2">Incluye texto/espacios</th><th class="px-3 py-2 text-emerald-500">Solo Elementos HTML</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                                        <tr><td class="px-3 py-2 font-sans">Hijos</td><td class="px-3 py-2">childNodes</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">children</td></tr>
+                                        <tr><td class="px-3 py-2 font-sans">Primer hijo</td><td class="px-3 py-2">firstChild</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">firstElementChild</td></tr>
+                                        <tr><td class="px-3 py-2 font-sans">Último hijo</td><td class="px-3 py-2">lastChild</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">lastElementChild</td></tr>
+                                        <tr><td class="px-3 py-2 font-sans">Hermano sig.</td><td class="px-3 py-2">nextSibling</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">nextElementSibling</td></tr>
+                                        <tr><td class="px-3 py-2 font-sans">Hermano ant.</td><td class="px-3 py-2">previousSibling</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">previousElementSibling</td></tr>
+                                        <tr><td class="px-3 py-2 font-sans">Padre</td><td class="px-3 py-2">parentNode</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">parentElement</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                                    B. HTMLCollection vs. NodeList
+                                </div>
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-slate-50 dark:bg-slate-800/40 text-slate-500">
+                                        <tr><th class="px-3 py-2">Característica</th><th class="px-3 py-2 font-mono">HTMLCollection</th><th class="px-3 py-2 font-mono">NodeList</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                        <tr><td class="px-3 py-2 font-medium">Devuelto por</td><td class="px-3 py-2 font-mono">getElementsByClassName / TagName, children</td><td class="px-3 py-2 font-mono">querySelectorAll, childNodes</td></tr>
+                                        <tr><td class="px-3 py-2 font-medium">Contenido</td><td class="px-3 py-2">Solo etiquetas HTML (Element)</td><td class="px-3 py-2">Cualquier nodo (Elemento, Texto, Comentario)</td></tr>
+                                        <tr><td class="px-3 py-2 font-medium">¿Tiene .forEach()?</td><td class="px-3 py-2 text-rose-500 font-semibold">No (usar for o for...of)</td><td class="px-3 py-2 text-emerald-500 font-semibold">Sí, nativamente</td></tr>
+                                        <tr><td class="px-3 py-2 font-medium">Actualización</td><td class="px-3 py-2">Colección viva (se actualiza sola)</td><td class="px-3 py-2">Estática (querySelectorAll)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Subtabla C y D -->
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                                    C. innerHTML vs. outerHTML vs. textContent
+                                </div>
+                                <table class="w-full text-left text-xs">
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400 font-semibold">innerHTML</td><td class="px-3 py-2">Lee o sustituye el HTML <strong>interior</strong> del nodo. Interpreta etiquetas (riesgo XSS si viene del usuario).</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400 font-semibold">outerHTML</td><td class="px-3 py-2">Lee o sustituye el nodo <strong>incluyendo su propia etiqueta</strong> contenedora.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400 font-semibold">textContent</td><td class="px-3 py-2">Lee o escribe <strong>solo texto plano</strong>. No interpreta etiquetas HTML (seguro frente a inyecciones).</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                                    D. Gestión de Atributos y data-*
+                                </div>
+                                <table class="w-full text-left text-xs">
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">getAttribute("attr")</td><td class="px-3 py-2">Devuelve el valor textual del atributo o <code>null</code> si no existe.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">setAttribute("a", "v")</td><td class="px-3 py-2">Crea el atributo o sobrescribe su valor.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">hasAttribute("attr")</td><td class="px-3 py-2">Devuelve <code>true</code> o <code>false</code> según exista el atributo.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">removeAttribute("attr")</td><td class="px-3 py-2">Elimina por completo el atributo de la etiqueta HTML.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">el.dataset.nombre</td><td class="px-3 py-2">Lee/modifica atributos personalizados <code>data-nombre</code>.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-- Subtabla E y F -->
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                                    E. Inserción en el DOM: insertAdjacent* y Equivalencias
+                                </div>
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-slate-50 dark:bg-slate-800/40 text-slate-500">
+                                        <tr><th class="px-3 py-2">Posición insertAdjacent*</th><th class="px-3 py-2">Equivalente</th><th class="px-3 py-2">Ubicación exacta</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                                        <tr><td class="px-3 py-2 text-amber-600 dark:text-amber-400">"beforebegin"</td><td class="px-3 py-2">el.before()</td><td class="px-3 py-2 font-sans">Hermano anterior (antes de abrir etiqueta)</td></tr>
+                                        <tr><td class="px-3 py-2 text-amber-600 dark:text-amber-400">"afterbegin"</td><td class="px-3 py-2">el.prepend()</td><td class="px-3 py-2 font-sans">Primer hijo (dentro al inicio)</td></tr>
+                                        <tr><td class="px-3 py-2 text-amber-600 dark:text-amber-400">"beforeend"</td><td class="px-3 py-2">el.append()</td><td class="px-3 py-2 font-sans">Último hijo (dentro al final)</td></tr>
+                                        <tr><td class="px-3 py-2 text-amber-600 dark:text-amber-400">"afterend"</td><td class="px-3 py-2">el.after()</td><td class="px-3 py-2 font-sans">Hermano siguiente (después de cerrar etiqueta)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">
+                                    F. Clonación, Borrado, classList y Eventos
+                                </div>
+                                <table class="w-full text-left text-xs">
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">cloneNode(true)</td><td class="px-3 py-2">Clona con hijos (sin <code>true</code> solo etiqueta). <strong>No copia eventos</strong>; limpiar <code>id</code> antes de insertar.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">remove() / replaceWith()</td><td class="px-3 py-2">Elimina o sustituye el propio nodo. <code>replaceChildren()</code> sustituye todos sus hijos.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">classList.add/remove/toggle</td><td class="px-3 py-2">Gestiona clases CSS individuales sin sobrescribir las existentes.</td></tr>
+                                        <tr><td class="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">addEventListener(ev, fn)</td><td class="px-3 py-2">Escucha <code>click</code>, <code>mouseenter</code>, <code>mouseleave</code>. Usar <code>e.preventDefault()</code> en formularios.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // ============================================================================
+        // HTML DE PRUEBA PARA EL SANDBOX INTERACTIVO DEL BLOQUE 4 (DOM)
+        // ============================================================================
+        const DEFAULT_DOM_SANDBOX_HTML = `<!DOCTYPE html>
+<html lang="es">
+<head><title>Sandbox DOM - DWEC</title></head>
+<body>
+    \x3C!-- Comentario de prueba en el árbol DOM -->
+    <header id="cabecera">Cabecera</header>
+    <div id="wrapper" class="wrapper">
+        <h1 class="title">Título original</h1>
+        <div class="box">Caja de contenido 1</div>
+        <a class="link bold" href="https://ejemplo.com">Enlace 1</a>
+        <a class="link" href="https://daw.es">Enlace 2</a>
+        <img src="logo.png" alt="Logo" data-identificator="img">
+    </div>
+</body>
+</html>`;
+
+        // ============================================================================
+        // BASE DE DATOS DEL TEMARIO (EXPLICACIÓN DETALLADA DE MÉTODOS + EJEMPLOS)
+        // ============================================================================
+        const SYLLABUS_DATA = [
+            // ================= BLOQUE 1 =================
+            {
+                id: "b1-1",
+                block: "1",
+                blockTitle: "Bloque 1: Fundamentos, Operadores, Flujo y Funciones",
+                code: "1.1",
+                title: "Integración en HTML, Salida/Entrada (prompt) y DOM Inicial",
+                tags: ["script", "console.log", "document.write", "getElementById", "getElementsByClassName", "prompt", "isNaN", "parseInt", "parseFloat"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Ubicación de <code class="code-pill">&lt;script src="script.js"&gt;&lt;/script&gt;</code>:</strong> Si se coloca en el <code class="code-pill">&lt;head&gt;</code> se descarga antes que el HTML, pero si manipula etiquetas del <code class="code-pill">&lt;body&gt;</code> conviene ponerlo <strong>al final del <code class="code-pill">&lt;body&gt;</code></strong> para asegurar que el DOM ya exista.</li>
+                        <li><strong>Convenciones de sintaxis:</strong> Identificadores en <code class="code-pill">camelCase</code>, sentencias terminadas en <code class="code-pill">;</code> y comentarios <code class="code-pill">// línea</code> o <code class="code-pill">/* multilínea */</code>.</li>
+                        <li><strong>Métodos de salida y DOM básico:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">console.log(valor)</code>: Imprime mensajes o variables en la consola de desarrollador (F12).</li>
+                                <li><code class="code-pill">document.write(html)</code>: Escribe texto o etiquetas HTML directamente en el documento durante la carga.</li>
+                                <li><code class="code-pill">document.getElementById('id').innerHTML</code>: Localiza un elemento único por su <code class="code-pill">id</code> y reemplaza su contenido HTML.</li>
+                                <li><code class="code-pill">elemento.style.display = 'none'</code>: Modifica estilos CSS en línea para ocultar o mostrar elementos.</li>
+                                <li><code class="code-pill">document.getElementsByClassName('clase')</code>: Devuelve una colección HTML (<code class="code-pill">HTMLCollection</code>) con todos los elementos de esa clase; debe guardarse en una variable y recorrerse con <code class="code-pill">for</code> usando <code class="code-pill">.length</code>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Entrada por teclado (<code class="code-pill">prompt("texto")</code>):</strong> Abre un cuadro de diálogo. <strong>Siempre devuelve un <code class="code-pill">String</code></strong> si aceptan, o <code class="code-pill">null</code> si pulsan "Cancelar". Antes de operar matemáticamente, valida con <code class="code-pill">entrada === null || entrada.trim() === "" || isNaN(entrada)</code> y convierte con <code class="code-pill">parseInt()</code> o <code class="code-pill">parseFloat()</code>.</li>
+                    </ul>
+                `,
+                codeExample: `// 1. Salida estándar por consola
+console.log("Inicializando aplicación DWEC...");
+
+// 2. Simulación de distintas entradas recibidas desde prompt()
+const pruebasUsuario = ["  25.75  ", "   ", "abc", null];
+
+for (let entrada of pruebasUsuario) {
+    // Regla de oro: comprobar null, cadena vacía tras trim() e isNaN()
+    if (entrada === null || entrada.trim() === "" || isNaN(entrada)) {
+        console.log(\`Entrada [\${entrada}] -> ❌ Dato inválido o cancelado\`);
+    } else {
+        let entero = parseInt(entrada);     // Extrae parte entera: 25
+        let decimal = parseFloat(entrada);  // Conserva decimales: 25.75
+        console.log(\`Entrada [\${entrada}] -> ✅ Entero: \${entero} | Decimal: \${decimal}\`);
+    }
+}
+
+// 3. Ejemplo de validación en una función real de clase:
+function validarEdad(textoPrompt) {
+    if (textoPrompt === null || textoPrompt.trim() === "" || isNaN(textoPrompt)) {
+        return "Edad no válida";
+    }
+    let edad = parseInt(textoPrompt);
+    return edad >= 18 ? \`Mayor de edad (\${edad})\` : \`Menor de edad (\${edad})\`;
+}
+console.log(validarEdad("21"));`
+            },
+            {
+                id: "b1-2",
+                block: "1",
+                blockTitle: "Bloque 1: Fundamentos, Operadores, Flujo y Funciones",
+                code: "1.2",
+                title: "Variables, Constantes y Tipos de Datos Primitivos",
+                tags: ["let", "const", "var", "typeof", "string", "number", "boolean", "undefined", "null"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><code class="code-pill">let</code>: Declara variables con ámbito de bloque (<code class="code-pill">{ }</code>) cuyo valor puede reasignarse. Sustituye al antiguo <code class="code-pill">var</code>.</li>
+                        <li><code class="code-pill">const</code>: Declara constantes de bloque cuyo valor debe inicializarse al declararse y <strong>no puede reasignarse</strong> (se suelen nombrar en MAYÚSCULAS si son valores fijos universales como <code class="code-pill">PI</code>).</li>
+                        <li><strong>Los 5 Tipos Primitivos:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">string</code>: Cadenas de texto (<code class="code-pill">"daw2"</code>).</li>
+                                <li><code class="code-pill">number</code>: Enteros y decimales en coma flotante (<code class="code-pill">3.14</code>).</li>
+                                <li><code class="code-pill">boolean</code>: Valores lógicos <code class="code-pill">true</code> o <code class="code-pill">false</code>.</li>
+                                <li><code class="code-pill">undefined</code>: Variable declarada a la que aún no se le ha asignado valor.</li>
+                                <li><code class="code-pill">null</code>: Ausencia intencionada de valor u objeto vacío.</li>
+                            </ul>
+                        </li>
+                        <li><code class="code-pill">typeof variable</code>: Operador unario que devuelve un <code class="code-pill">string</code> indicando el tipo de dato.</li>
+                    </ul>
+                `,
+                codeExample: `let modulo = "DWEC";        // string (puede cambiar)
+const PI = 3.14159;         // number (constante, no reasignable)
+let esPresencial = true;    // boolean
+let notaFinal;              // undefined (declarada sin valor)
+let errorActual = null;     // null (vacío intencionado)
+
+console.log("typeof modulo:", typeof modulo);
+console.log("typeof PI:", typeof PI);
+console.log("typeof esPresencial:", typeof esPresencial);
+console.log("typeof notaFinal:", typeof notaFinal);
+console.log("typeof errorActual:", typeof errorActual, "-> (bug histórico de JS, sigue siendo primitivo null)");
+
+// Intentar reasignar una constante lanza TypeError:
+try {
+    PI = 3.15;
+} catch (e) {
+    console.log("Error al reasignar const:", e.message);
+}`
+            },
+            {
+                id: "b1-3",
+                block: "1",
+                blockTitle: "Bloque 1: Fundamentos, Operadores, Flujo y Funciones",
+                code: "1.3",
+                title: "Operadores Aritméticos, Comparación, Lógicos y Ternario",
+                tags: ["operadores", "===", "==", "!==", "&&", "||", "!", "ternario", "falsy", "**", "%", "++"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Aritméticos y Asignación:</strong> Suma (<code class="code-pill">+</code>), resta (<code class="code-pill">-</code>), multiplicación (<code class="code-pill">*</code>), división (<code class="code-pill">/</code>), módulo/resto (<code class="code-pill">%</code>), exponenciación (<code class="code-pill">**</code>), incremento prefijo (<code class="code-pill">++x</code>: suma antes de devolver) y posfijo (<code class="code-pill">x++</code>: devuelve antes de sumar), decremento (<code class="code-pill">--</code>) y compuestos (<code class="code-pill">+=</code>, <code class="code-pill">-=</code>, <code class="code-pill">*=</code>, <code class="code-pill">/=</code>, <code class="code-pill">%=</code>, <code class="code-pill">**=</code>).</li>
+                        <li><strong>Comparación e Identidad:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Igualdad (<code class="code-pill">==</code>) y desigualdad (<code class="code-pill">!=</code>): Realizan conversión automática de tipos antes de comparar.</li>
+                                <li>Identidad (<code class="code-pill">===</code>) y estrictamente desigual (<code class="code-pill">!==</code>): Comparan <strong>valor y tipo de dato</strong> sin convertir.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Lógicos, Prioridad y Valores Falsy:</strong> Orden de prioridad: <code class="code-pill">!</code> (NOT) &gt; <code class="code-pill">&&</code> (AND) &gt; <code class="code-pill">||</code> (OR). Los únicos 5 valores que evalúan a <code class="code-pill">false</code> son: <code class="code-pill">0</code>, <code class="code-pill">null</code>, <code class="code-pill">undefined</code>, <code class="code-pill">""</code> y <code class="code-pill">NaN</code>.</li>
+                        <li><strong>Operador Ternario:</strong> <code class="code-pill">condición ? expresiónSiTrue : expresiónSiFalse</code>.</li>
+                    </ul>
+                `,
+                codeExample: `// 1. Asignación compuesta y potencia
+let x = 10;
+x += 5;   // 15
+x -= 6;   // 9
+x *= 2;   // 18
+x /= 3;   // 6
+x %= 4;   // 2 (resto de 6/4)
+x **= 3;  // 8 (2 elevado a 3)
+console.log("Resultado final de x:", x);
+
+// 2. Prefijo vs Posfijo
+let a = 5;
+console.log("Posfijo a++:", a++, "| Valor tras posfijo:", a); // Imprime 5, luego pasa a 6
+console.log("Prefijo ++a:", ++a); // Incrementa primero y luego imprime 7
+
+// 3. Igualdad (==) vs Identidad (===)
+console.log("0 == false:", 0 == false);     // true (ambos son falsy)
+console.log("0 === false:", 0 === false);   // false (number vs boolean)
+console.log("10 !== '10':", 10 !== "10");   // true
+
+// 4. Los 5 valores Falsy
+const falsies = [0, null, undefined, "", NaN];
+console.log("Todos evalúan a false:", falsies.map(v => Boolean(v)));
+
+// 5. Operador Ternario anidado
+let nota = 8.5;
+let calificacion = nota >= 9 ? "Sobresaliente" : nota >= 5 ? "Aprobado" : "Suspenso";
+console.log("Calificación:", calificacion);`
+            },
+            {
+                id: "b1-4",
+                block: "1",
+                blockTitle: "Bloque 1: Fundamentos, Operadores, Flujo y Funciones",
+                code: "1.4",
+                title: "Condicionales (if/else, switch) y Bucles (for, while, for...in, for...of)",
+                tags: ["if", "else", "switch", "for", "while", "do while", "for...in", "for...of", "break", "continue"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Condicionales:</strong> <code class="code-pill">if / else if / else</code> evalúa condiciones booleanas. <code class="code-pill">switch (expresión)</code> compara mediante identidad estricta (<code class="code-pill">===</code>) contra cada <code class="code-pill">case</code>; requiere <code class="code-pill">break</code> para no ejecutar los casos siguientes y <code class="code-pill">default</code> si ninguno coincide.</li>
+                        <li><strong>Bucles clásicos:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">for (init; cond; paso)</code>: Permite trabajar con múltiples variables separadas por comas (<code class="code-pill">i=1, j=10</code>) o incluso omitir sentencias.</li>
+                                <li><code class="code-pill">while (cond)</code>: Evalúa la condición antes de entrar (puede ejecutarse 0 veces).</li>
+                                <li><code class="code-pill">do { ... } while (cond)</code>: Ejecuta el bloque al menos una vez antes de comprobar la condición.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Bucles de recorrido:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">for (let clave in objeto)</code>: Recorre las <strong>claves/propiedades enumerables</strong> de un objeto literal (no usar en arrays si importa el orden o hay propiedades extra).</li>
+                                <li><code class="code-pill">for (let valor of iterable)</code>: Recorre directamente los <strong>valores</strong> de un Array o un String sin usar índices. <strong>No funciona con objetos literales</strong>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Saltos:</strong> <code class="code-pill">break</code> finaliza el bucle inmediatamente; <code class="code-pill">continue</code> salta el resto del código de la iteración actual y pasa a la siguiente.</li>
+                    </ul>
+                `,
+                codeExample: `// 1. Switch con agrupación de casos
+let mes = 8;
+switch (mes) {
+    case 7:
+    case 8:
+        console.log("Vacaciones de verano");
+        break;
+    case 9:
+        console.log("Inicio de curso DAW");
+        break;
+    default:
+        console.log("Mes lectivo estándar");
+}
+
+// 2. Bucle for con dos variables simultáneas + continue y break
+for (let i = 1, j = 10; i <= 6; i++, j -= 2) {
+    if (i === 2) continue; // Salta la iteración 2
+    if (i === 5) break;    // Aborta el bucle al llegar a 5
+    console.log(\`Paso \${i} -> cuenta atrás j = \${j}\`);
+}
+
+// 3. do...while (garantiza al menos una ejecución)
+let intentos = 0;
+do {
+    intentos++;
+} while (intentos < 1);
+console.log("Ejecuciones de do...while:", intentos);
+
+// 4. for...in (claves de un Objeto) vs for...of (valores de Array o String)
+const coche = { marca: "Toyota", modelo: "Corolla", anio: 2023 };
+for (let prop in coche) {
+    console.log(\`[for...in] \${prop} => \${coche[prop]}\`);
+}
+
+for (let letra of "JS") {
+    console.log("[for...of] Carácter:", letra);
+}`
+            },
+            {
+                id: "b1-5",
+                block: "1",
+                blockTitle: "Bloque 1: Fundamentos, Operadores, Flujo y Funciones",
+                code: "1.5",
+                title: "Funciones, Parámetros (...rest / arguments) y Ámbito (Scope)",
+                tags: ["function", "arrow", "flecha", "arguments", "rest", "scope", "global", "local", "new Function", "hoisting"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>5 Formas de crear funciones:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><strong>Declarada:</strong> <code class="code-pill">function sumar(a, b) { return a + b; }</code> (admite <em>hoisting</em>: se puede invocar antes de su definición).</li>
+                                <li><strong>Expresión anónima:</strong> <code class="code-pill">const restar = function(a, b) { return a - b; };</code>.</li>
+                                <li><strong>Función flecha (<code class="code-pill">=&gt;</code>):</strong> <code class="code-pill">const doble = x =&gt; x * 2;</code> (si solo tiene una expresión, lleva <code class="code-pill">return</code> implícito).</li>
+                                <li><strong>Constructor dinámico:</strong> <code class="code-pill">new Function("a", "b", "return a + b")</code>.</li>
+                                <li><strong>Arrays de funciones:</strong> Al ser ciudadanos de primera clase, pueden guardarse en un array y ejecutarse en cadena con <code class="code-pill">forEach(fn =&gt; fn())</code>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Parámetros y Argumentos:</strong> JS no comprueba ni el tipo ni la cantidad de argumentos. Si faltan, valen <code class="code-pill">undefined</code> (o toman su valor por defecto <code class="code-pill">param = valor</code>). Si sobran, se capturan mediante el objeto clásico <code class="code-pill">arguments</code> o el operador moderno <code class="code-pill">...rest</code> (que crea un Array real).</li>
+                        <li><strong>Ámbito (Scope):</strong> Variables definidas dentro son <strong>locales</strong> (mueren al terminar la función); definidas fuera son <strong>globales</strong>. <em>Peligro:</em> asignar valor a una variable sin <code class="code-pill">let</code> ni <code class="code-pill">const</code> la convierte automáticamente en global.</li>
+                    </ul>
+                `,
+                codeExample: `const IVA_GLOBAL = 0.21; // Ámbito global
+
+// 1. Llamada antes de declarar (Hoisting)
+console.log("Hoisting sumar(4, 6):", sumar(4, 6));
+function sumar(a, b) {
+    return a + b;
+}
+
+// 2. Función flecha con valor por defecto y return implícito
+const calcularTotal = (precio, iva = IVA_GLOBAL) => +(precio * (1 + iva)).toFixed(2);
+console.log("Precio con IVA por defecto:", calcularTotal(100));
+console.log("Precio con IVA reducido (10%):", calcularTotal(100, 0.10));
+
+// 3. Exceso de argumentos: objeto 'arguments' vs operador '...rest'
+function registrarCompra(cliente, ...articulos) {
+    let totalArticulos = articulos.length; // Variable local
+    console.log(\`Cliente: \${cliente} | Nº artículos: \${totalArticulos} (\${articulos.join(", ")})\`);
+}
+registrarCompra("Elena", "Monitor", "Teclado", "Ratón");
+
+// 4. Constructor new Function y Array de funciones
+const multiplicar = new Function("x", "y", "return x * y");
+const pasos = [
+    () => console.log("Paso 1 -> Resultado new Function:", multiplicar(5, 4)),
+    () => console.log("Paso 2 -> Proceso finalizado")
+];
+pasos.forEach(fn => fn());`
+            },
+
+            // ================= BLOQUE 2 =================
+            {
+                id: "b2-1",
+                block: "2",
+                blockTitle: "Bloque 2: Objetos Nativos y del Navegador",
+                code: "2.1",
+                title: "Objetos Nativos vs. Alto Nivel (Navegador) y Constructores",
+                tags: ["nativos", "navegador", "window", "document", "navigator", "location", "history", "screen", "new"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Objetos Nativos (propios del estándar ECMAScript, independientes del navegador):</strong> <code class="code-pill">Array</code>, <code class="code-pill">Function</code>, <code class="code-pill">Number</code>, <code class="code-pill">String</code>, <code class="code-pill">Math</code>, <code class="code-pill">Object</code>, <code class="code-pill">Boolean</code>, <code class="code-pill">Date</code>, <code class="code-pill">RegExp</code>, <code class="code-pill">Set</code>.</li>
+                        <li><strong>Objetos de Alto Nivel / BOM y DOM (dependen del navegador):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">window</code>: Representa la ventana/pestaña global del navegador.</li>
+                                <li><code class="code-pill">document</code>: Representa el árbol HTML cargado en la página.</li>
+                                <li><code class="code-pill">navigator</code>: Información sobre el navegador, idioma y sistema operativo.</li>
+                                <li><code class="code-pill">location</code>: Información y control sobre la URL actual (<code class="code-pill">href</code>, <code class="code-pill">protocol</code>, <code class="code-pill">hostname</code>).</li>
+                                <li><code class="code-pill">history</code>: Permite navegar por el historial de sesión (<code class="code-pill">back()</code>, <code class="code-pill">forward()</code>).</li>
+                                <li><code class="code-pill">screen</code>: Dimensiones y profundidad de color de la pantalla física.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Constructores integrados (<code class="code-pill">new</code>):</strong> Permiten instanciar objetos estándar. En <code class="code-pill">new Date()</code>, <code class="code-pill">new Set()</code> y <code class="code-pill">new RegExp()</code> es habitual/obligatorio; en <code class="code-pill">String</code>, <code class="code-pill">Number</code>, <code class="code-pill">Boolean</code> y <code class="code-pill">Array</code> se prefiere la sintaxis literal para no crear objetos envoltorio innecesarios.</li>
+                    </ul>
+                `,
+                codeExample: `// Consulta de objetos de alto nivel del navegador (BOM)
+console.log("Idioma del navegador:", navigator.language);
+console.log("Agente de usuario (recortado):", navigator.userAgent.slice(0, 45) + "...");
+console.log("Resolución de pantalla:", \`\${screen.width}x\${screen.height} px\`);
+console.log("Protocolo actual:", location.protocol);
+
+// Primitivo vs Constructor integrado (new)
+let textoLiteral = "DAW";
+let textoObjeto = new String("DAW");
+console.log("Literal typeof:", typeof textoLiteral, "| Constructor typeof:", typeof textoObjeto);`
+            },
+            {
+                id: "b2-2",
+                block: "2",
+                blockTitle: "Bloque 2: Objetos Nativos y del Navegador",
+                code: "2.2",
+                title: "Objeto String: Propiedades y Todos sus Métodos al Detalle",
+                tags: ["String", "length", "charAt", "indexOf", "lastIndexOf", "search", "match", "localeCompare", "includes", "startsWith", "endsWith", "concat", "repeat", "slice", "substring", "split", "trim", "toUpperCase", "toLowerCase", "toString", "valueOf"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Propiedad <code class="code-pill">.length</code>:</strong> Devuelve el número total de caracteres (empezando a contar en 1, incluyendo espacios).</li>
+                        <li><strong>Métodos de Búsqueda (índices empiezan en 0):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">charAt(índice)</code>: Devuelve el carácter en esa posición (o <code class="code-pill">""</code> si se sale de rango).</li>
+                                <li><code class="code-pill">indexOf(texto, desde)</code>: Posición de la <strong>primera</strong> aparición, o <code class="code-pill">-1</code> si no existe.</li>
+                                <li><code class="code-pill">lastIndexOf(texto)</code>: Posición de la <strong>última</strong> aparición buscando desde el final, o <code class="code-pill">-1</code>.</li>
+                                <li><code class="code-pill">search(patrón)</code>: Devuelve la posición de la primera coincidencia (acepta expresiones regulares, pero no índice de inicio).</li>
+                                <li><code class="code-pill">match(regex)</code>: Devuelve un Array con los detalles de la coincidencia (o todas si lleva bandera global <code class="code-pill">/g</code>), o <code class="code-pill">null</code>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Verificación Booleana y Comparación Alfabética (distinguen mayúsculas/minúsculas):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">includes(texto)</code>, <code class="code-pill">startsWith(texto)</code>, <code class="code-pill">endsWith(texto)</code>: Devuelven <code class="code-pill">true</code> o <code class="code-pill">false</code>.</li>
+                                <li><code class="code-pill">localeCompare(otraCadena)</code>: Devuelve negativo (<code class="code-pill">-1</code>) si va antes en el diccionario, <code class="code-pill">0</code> si son iguales, o positivo (<code class="code-pill">1</code>) si va después.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Extracción, División, Repetición y Formato (todos son inmutables):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">slice(inicio, fin)</code>: Extrae desde <code class="code-pill">inicio</code> hasta antes de <code class="code-pill">fin</code>. <strong>Admite índices negativos</strong> para contar desde el final.</li>
+                                <li><code class="code-pill">substring(inicio, fin)</code>: Similar a <code class="code-pill">slice()</code>, pero no admite negativos e intercambia los argumentos si <code class="code-pill">inicio &gt; fin</code>.</li>
+                                <li><code class="code-pill">split(separador, límite)</code>: Trocea la cadena y devuelve un <strong>Array</strong> con los fragmentos.</li>
+                                <li><code class="code-pill">trim()</code>: Elimina espacios y saltos de línea al principio y al final.</li>
+                                <li><code class="code-pill">concat(cad1, cad2...)</code> y <code class="code-pill">repeat(n)</code>: Unen cadenas o repiten el texto <code class="code-pill">n</code> veces.</li>
+                                <li><code class="code-pill">toUpperCase()</code> / <code class="code-pill">toLowerCase()</code>: Convierten a mayúsculas o minúsculas.</li>
+                                <li><code class="code-pill">toString()</code> / <code class="code-pill">valueOf()</code>: Extraen el texto primitivo desde un objeto <code class="code-pill">new String()</code>.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const bruto = "   Desarrollo de Aplicaciones Web (DAW)   ";
+const daw = bruto.trim(); // Limpia espacios en los extremos
+
+console.log("1. length:", daw.length);
+console.log("2. charAt(0):", daw.charAt(0), "| charAt(99):", JSON.stringify(daw.charAt(99)));
+
+// Búsquedas
+console.log("3. indexOf('a'):", daw.indexOf("a"), "| lastIndexOf('a'):", daw.lastIndexOf("a"));
+console.log("4. search(/Web/):", daw.search(/Web/));
+console.log("5. match(/a/gi) (todas las 'a' sin importar mayús):", daw.match(/a/gi));
+
+// Verificación booleana y comparación local
+console.log("6. includes('Aplicaciones'):", daw.includes("Aplicaciones"));
+console.log("7. startsWith('Desarrollo'):", daw.startsWith("Desarrollo"));
+console.log("8. endsWith('(DAW)'):", daw.endsWith("(DAW)"));
+console.log("9. localeCompare ('dam' vs 'daw'):", "dam".localeCompare("daw")); // -1 (dam va antes)
+
+// Extracción, división y transformación
+console.log("10. slice(0, 10):", daw.slice(0, 10), "| slice(-5):", daw.slice(-5));
+console.log("11. substring(10, 0) (invierte índices):", daw.substring(10, 0));
+console.log("12. split(' ', 3):", daw.split(" ", 3));
+console.log("13. concat & repeat:", "DAW".concat(" - ", "2º").repeat(2));
+console.log("14. toLowerCase():", daw.toLowerCase());`
+            },
+            {
+                id: "b2-3",
+                block: "2",
+                blockTitle: "Bloque 2: Objetos Nativos y del Navegador",
+                code: "2.3",
+                title: "Objeto Number: Bases, Valores Especiales, Formato y Conversión",
+                tags: ["Number", "toFixed", "toPrecision", "toExponential", "toString", "Infinity", "NaN", "isNaN", "MAX_VALUE", "parseInt", "parseFloat"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Representación y Cambios de Base:</strong> Admite enteros (<code class="code-pill">34</code>), decimales (<code class="code-pill">34.05</code>), notación científica (<code class="code-pill">123e4</code> = 1230000; <code class="code-pill">123e-4</code> = 0.0123) y hexadecimales (<code class="code-pill">0xFF</code> = 255). El método <code class="code-pill">num.toString(base)</code> traduce a binario (<code class="code-pill">2</code>), octal (<code class="code-pill">8</code>) o hexadecimal (<code class="code-pill">16</code>).</li>
+                        <li><strong>Valores Especiales:</strong> <code class="code-pill">Infinity</code> / <code class="code-pill">-Infinity</code> (al dividir entre 0 o desbordar el límite) y <code class="code-pill">NaN</code> (<em>Not a Number</em>, cuando falla una operación matemática como <code class="code-pill">100 / "casa"</code>). Se comprueba con <code class="code-pill">isNaN(valor)</code> (curiosidad: <code class="code-pill">typeof NaN === "number"</code>).</li>
+                        <li><strong>Propiedades Estáticas (se llaman sobre <code class="code-pill">Number</code>):</strong> <code class="code-pill">Number.MAX_VALUE</code>, <code class="code-pill">Number.MIN_VALUE</code> (más cercano a 0), <code class="code-pill">Number.POSITIVE_INFINITY</code>, <code class="code-pill">Number.NEGATIVE_INFINITY</code>, <code class="code-pill">Number.NaN</code>.</li>
+                        <li><strong>Métodos de Formato (devuelven <code class="code-pill">string</code>):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">toFixed(decimales)</code>: Redondea a <code class="code-pill">n</code> decimales exactos rellenando con ceros si falta.</li>
+                                <li><code class="code-pill">toPrecision(cifras)</code>: Formatea a una longitud total exacta de dígitos significativos.</li>
+                                <li><code class="code-pill">toExponential(decimales)</code>: Convierte a notación científica con <code class="code-pill">n</code> decimales.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Conversión Global (devuelven <code class="code-pill">number</code>):</strong> <code class="code-pill">Number(val)</code> (estricto, falla con letras o espacios), <code class="code-pill">parseInt(str)</code> (extrae entero inicial hasta el primer carácter no numérico) y <code class="code-pill">parseFloat(str)</code> (extrae decimal inicial).</li>
+                    </ul>
+                `,
+                codeExample: `// 1. Notaciones y cambios de base con toString(base)
+console.log("Científica 123e-4:", 123e-4, "| Hex 0xFF:", 0xFF);
+let decimal = 255;
+console.log("255 -> Binario:", decimal.toString(2), "| Octal:", decimal.toString(8), "| Hex:", decimal.toString(16));
+
+// 2. Especiales e isNaN()
+console.log("10 / 0:", 10 / 0, "| 100 / '10':", 100 / "10", "| 100 / 'casa':", 100 / "casa");
+console.log("isNaN(100 / 'casa'):", isNaN(100 / "casa"), "| typeof NaN:", typeof NaN);
+
+// 3. Métodos de formato (devuelven STRING)
+let x = 9.4765;
+console.log("toFixed(2):", x.toFixed(2), "| toFixed(5):", x.toFixed(5));
+console.log("toPrecision(2):", x.toPrecision(2), "| toPrecision(4):", x.toPrecision(4));
+console.log("toExponential(2):", (123456789).toExponential(2));
+
+// 4. Comparativa Number() vs parseInt() vs parseFloat()
+const casos = ["10.6", "10 20", "10 casa", "casa 10", true];
+casos.forEach(c => {
+    console.log(\`Entrada [\${c}] -> Number: \${Number(c)} | parseInt: \${parseInt(c)} | parseFloat: \${parseFloat(c)}\`);
+});`
+            },
+            {
+                id: "b2-4",
+                block: "2",
+                blockTitle: "Bloque 2: Objetos Nativos y del Navegador",
+                code: "2.4",
+                title: "Objeto Math: Constantes, Aleatorios, Redondeos y Trigonometría",
+                tags: ["Math", "PI", "E", "LN2", "LN10", "random", "max", "min", "round", "ceil", "floor", "pow", "sqrt", "abs", "sin", "cos"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Objeto Estático:</strong> No es un constructor; intentar ejecutar <code class="code-pill">new Math()</code> lanza un <code class="code-pill">TypeError</code>. Todas sus propiedades y métodos se invocan directamente sobre <code class="code-pill">Math</code>.</li>
+                        <li><strong>Constantes Matemáticas:</strong> <code class="code-pill">Math.PI</code> (~3.14159), <code class="code-pill">Math.E</code> (~2.71828), <code class="code-pill">Math.LN2</code> (~0.693) y <code class="code-pill">Math.LN10</code> (~2.302).</li>
+                        <li><strong>Aleatorios y Extremos:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">Math.random()</code>: Decimal pseudoaleatorio en el intervalo <code class="code-pill">[0, 1)</code> (0 incluido, 1 excluido).</li>
+                                <li><code class="code-pill">Math.max(n1, n2...)</code> y <code class="code-pill">Math.min(n1, n2...)</code>: Devuelven el mayor o menor de una lista de argumentos (para arrays usar <code class="code-pill">Math.max(...array)</code>).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Métodos de Redondeo:</strong> <code class="code-pill">Math.round(x)</code> (estándar: .5 sube), <code class="code-pill">Math.ceil(x)</code> (siempre al entero superior), <code class="code-pill">Math.floor(x)</code> (siempre al entero inferior; ¡ojo con negativos: <code class="code-pill">Math.floor(-4.3) === -5</code>!).</li>
+                        <li><strong>Potencias, Raíces, Valor Absoluto y Trigonometría:</strong> <code class="code-pill">Math.pow(base, exp)</code>, <code class="code-pill">Math.sqrt(x)</code> (<code class="code-pill">NaN</code> si es negativo), <code class="code-pill">Math.abs(x)</code> (elimina signo negativo) y <code class="code-pill">Math.sin()</code> / <code class="code-pill">Math.cos()</code> / <code class="code-pill">Math.tan()</code> (operan en <strong>radianes</strong>: <code class="code-pill">grados * Math.PI / 180</code>).</li>
+                    </ul>
+                `,
+                codeExample: `// 1. Constantes
+console.log("PI:", Math.PI, "| E:", Math.E, "| LN2:", Math.LN2);
+
+// 2. Fórmulas habituales con Math.random()
+const ceroANueve = Math.floor(Math.random() * 10);        // Entero entre 0 y 9
+const dadoUnoASeis = Math.floor(Math.random() * 6) + 1;   // Entero entre 1 y 6
+console.log("Aleatorio 0-9:", ceroANueve, "| Dado 1-6:", dadoUnoASeis);
+
+// 3. Comparativa de redondeo con positivos y negativos
+for (let n of [4.1, 4.5, -4.3]) {
+    console.log(\`Número \${n} -> round: \${Math.round(n)} | ceil: \${Math.ceil(n)} | floor: \${Math.floor(n)}\`);
+}
+
+// 4. Potencias, raíces, absoluto y límites con Spread
+const lista = [14, -22, 88, 3, 35];
+console.log("Máximo:", Math.max(...lista), "| Mínimo:", Math.min(...lista));
+console.log("pow(2, 8):", Math.pow(2, 8), "| sqrt(81):", Math.sqrt(81), "| abs(-22):", Math.abs(-22));
+
+// 5. Trigonometría (convertir 45 grados a radianes)
+let rad45 = 45 * (Math.PI / 180);
+console.log("cos(45°):", Math.cos(rad45).toFixed(4));`
+            },
+            {
+                id: "b2-5",
+                block: "2",
+                blockTitle: "Bloque 2: Objetos Nativos y del Navegador",
+                code: "2.5",
+                title: "Objeto Date: Instanciación, Métodos get/set y Formato Local",
+                tags: ["Date", "new Date", "getFullYear", "getMonth", "getDate", "getDay", "setMonth", "setDate", "toLocaleDateString", "toLocaleString", "toUTCString", "toDateString"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Almacenamiento interno:</strong> Guarda cualquier fecha como los milisegundos transcurridos desde el 1 de enero de 1970 UTC (<em>Unix Epoch</em>).</li>
+                        <li><strong>4 Formas de crear <code class="code-pill">new Date()</code>:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Sin argumentos (<code class="code-pill">new Date()</code>): Fecha y hora actual del sistema.</li>
+                                <li>Cadena de texto ISO (<code class="code-pill">"2026-04-20"</code>) o en inglés (<code class="code-pill">"November 21, 2026"</code>). <strong>¡Trampa!</strong> El formato europeo <code class="code-pill">"20/06/2026"</code> produce <code class="code-pill">Invalid Date</code>.</li>
+                                <li>Milisegundos (<code class="code-pill">new Date(86400000)</code>): Suma esos ms al 1 de enero de 1970 (da 2 de enero de 1970).</li>
+                                <li>Argumentos numéricos (<code class="code-pill">año, mes, día, hora, min, seg</code>): <strong>Regla de oro: los meses van de 0 (Enero) a 11 (Diciembre)</strong>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Formateo estándar:</strong> <code class="code-pill">toString()</code> (local completa), <code class="code-pill">toUTCString()</code> (zona universal GMT/UTC) y <code class="code-pill">toDateString()</code> (solo fecha en inglés).</li>
+                        <li><strong>Métodos <code class="code-pill">get</code> (lectura):</strong> <code class="code-pill">getFullYear()</code> (4 dígitos), <code class="code-pill">getMonth()</code> (0-11), <code class="code-pill">getDate()</code> (día del mes 1-31), <code class="code-pill">getDay()</code> (día semana <strong>0=Domingo a 6=Sábado</strong>), <code class="code-pill">getHours()</code>, <code class="code-pill">getMinutes()</code>, <code class="code-pill">getSeconds()</code>.</li>
+                        <li><strong>Métodos <code class="code-pill">set</code> (mutables) y Locales:</strong> <code class="code-pill">setDate()</code>, <code class="code-pill">setMonth()</code> y <code class="code-pill">setFullYear()</code> modifican la fecha y desbordan automáticamente (sumar 3 meses a noviembre salta a febrero del año siguiente). <code class="code-pill">toLocaleDateString("es-ES", opciones)</code> y <code class="code-pill">toLocaleString("es-ES")</code> formatean al español.</li>
+                    </ul>
+                `,
+                codeExample: `// 1. Las 4 formas de instanciar Date
+const ahora = new Date();
+const fechaISO = new Date("2026-04-20");
+const fechaInvalida = new Date("20/06/2026"); // Formato europeo DD/MM/YYYY falla
+const fechaNumerica = new Date(2026, 10, 18, 17, 35, 0); // Mes 10 = Noviembre
+
+console.log("ISO:", fechaISO.toDateString());
+console.log("Formato europeo DD/MM/YYYY:", fechaInvalida.toString());
+console.log("UTC:", fechaNumerica.toUTCString());
+
+// 2. Extracción con métodos get
+const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+console.log(\`Año: \${fechaNumerica.getFullYear()} | Mes (0-11): \${fechaNumerica.getMonth()} | Día mes: \${fechaNumerica.getDate()} | Día semana: \${diasSemana[fechaNumerica.getDay()]}\`);
+
+// 3. Cálculos automáticos con métodos set (mutan el objeto)
+const vencimiento = new Date(2026, 10, 18); // 18 Nov 2026
+vencimiento.setMonth(vencimiento.getMonth() + 3); // Salta automáticamente a Feb 2027
+console.log("Vencimiento (+3 meses):", vencimiento.toLocaleDateString("es-ES"));
+
+// 4. Formato español personalizado con opciones
+const opciones = { weekday: "long", year: "numeric", month: "long", day: "2-digit" };
+console.log("Español largo:", fechaNumerica.toLocaleDateString("es-ES", opciones));
+console.log("Fecha + Hora es-ES:", fechaNumerica.toLocaleString("es-ES"));`
+            },
+
+            // ================= BLOQUE 3 =================
+            {
+                id: "b3-1",
+                block: "3",
+                blockTitle: "Bloque 3: Objetos Literales, Arrays, Spread/Rest y Set",
+                code: "3.1",
+                title: "Objetos Literales: Propiedades, Métodos (this), Recorrido y Clonación",
+                tags: ["objetos", "this", "propiedades", "métodos", "spread", "for...in", "clonar"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Propiedades y Métodos:</strong> Un objeto agrupa pares <code class="code-pill">clave: valor</code>. Cuando el valor es una función, se denomina <strong>método</strong>.</li>
+                        <li><strong>Acceso y modificación:</strong> Notación de punto (<code class="code-pill">obj.nombre</code>) o corchetes (<code class="code-pill">obj["nombre"]</code>, imprescindible cuando el nombre de la clave está dentro de una variable, como en un bucle <code class="code-pill">for...in</code>).</li>
+                        <li><strong>Uso de <code class="code-pill">this</code>:</strong> Dentro de un método declarado con <code class="code-pill">function()</code>, <code class="code-pill">this</code> apunta al propio objeto que invoca el método. (Evitar funciones flecha como métodos directos de un objeto porque no tienen <code class="code-pill">this</code> propio).</li>
+                        <li><strong>Clonación e inmutabilidad:</strong> Asignar <code class="code-pill">let b = a</code> copia la referencia en memoria; para clonar o actualizar propiedades sin mutar el original se usa <code class="code-pill">{ ...obj, clave: nuevoValor }</code>.</li>
+                    </ul>
+                `,
+                codeExample: `const curso = {
+    nombre: "Desarrollo Web en Entorno Cliente",
+    siglas: "DWEC",
+    horas: 160,
+    tecnologias: ["JavaScript", "DOM", "JSON"],
+    // Método tradicional usando 'this'
+    fichaResumen: function() {
+        return \`[\${this.siglas}] \${this.nombre} (\${this.horas}h) -> Stack: \${this.tecnologias.join(", ")}\`;
+    }
+};
+
+console.log(curso.fichaResumen());
+
+// Clonación segura con Spread (...) sobrescribiendo 'horas' y añadiendo 'turno'
+const cursoTarde = {
+    ...curso,
+    horas: 140,
+    turno: "Vespertino"
+};
+
+console.log("Original horas:", curso.horas, "| Clon horas:", cursoTarde.horas);
+
+// Recorrido dinámico de claves y valores con for...in
+for (let clave in cursoTarde) {
+    if (typeof cursoTarde[clave] !== "function") {
+        console.log(\`Propiedad '\${clave}' =>\`, cursoTarde[clave]);
+    }
+}`
+            },
+            {
+                id: "b3-2",
+                block: "3",
+                blockTitle: "Bloque 3: Objetos Literales, Arrays, Spread/Rest y Set",
+                code: "3.2",
+                title: "Arrays: Fundamentos, Mutables vs. Inmutables (Todos los Métodos)",
+                tags: ["Array", "isArray", "at", "push", "pop", "unshift", "shift", "splice", "sort", "reverse", "fill", "slice", "concat", "join", "toSorted", "toReversed"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Creación, acceso y verificación:</strong> Preferir siempre <code class="code-pill">[]</code> frente a <code class="code-pill">new Array(5)</code> (que crea 5 huecos vacíos). <code class="code-pill">arr.at(-1)</code> lee el último elemento. Se verifica con <code class="code-pill">Array.isArray(arr)</code> (ya que <code class="code-pill">typeof [] === "object"</code>).</li>
+                        <li><strong>Métodos Mutables (modifican el array original):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">push(e1, ...)</code> / <code class="code-pill">unshift(e1, ...)</code>: Añaden al <strong>final</strong> o al <strong>principio</strong> y devuelven la <strong>nueva longitud</strong>.</li>
+                                <li><code class="code-pill">pop()</code> / <code class="code-pill">shift()</code>: Eliminan y devuelven el <strong>último</strong> o el <strong>primer</strong> elemento (o <code class="code-pill">undefined</code> si está vacío).</li>
+                                <li><code class="code-pill">splice(inicio, borrar, ...nuevos)</code>: Desde <code class="code-pill">inicio</code>, elimina <code class="code-pill">borrar</code> elementos e inserta los nuevos. Devuelve un array con los elementos eliminados.</li>
+                                <li><code class="code-pill">sort(comparador)</code>: Ordena en el sitio. <strong>¡Trampa!</strong> Sin función comparadora ordena alfabéticamente (<code class="code-pill">"15"</code> antes que <code class="code-pill">"2"</code>); para números usar <code class="code-pill">(a, b) =&gt; a - b</code> (asc) o <code class="code-pill">(a, b) =&gt; b - a</code> (desc).</li>
+                                <li><code class="code-pill">reverse()</code> / <code class="code-pill">fill(valor, inicio, fin)</code>: Invierten el orden o rellenan posiciones con un valor estático.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Métodos Inmutables (devuelven copia nueva sin tocar el original):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">slice(inicio, fin)</code>: Extrae una porción desde <code class="code-pill">inicio</code> hasta antes de <code class="code-pill">fin</code> (<code class="code-pill">arr.slice(0)</code> clona todo el array).</li>
+                                <li><code class="code-pill">concat(arr2, ...)</code>: Combina arrays o elementos sueltos en uno nuevo.</li>
+                                <li><code class="code-pill">join(separador)</code>: Une todos los elementos en un único <code class="code-pill">String</code> (inverso a <code class="code-pill">split()</code>).</li>
+                                <li><code class="code-pill">toSorted(comparador)</code> y <code class="code-pill">toReversed()</code> (ES2023): Versiones inmutables de <code class="code-pill">sort()</code> y <code class="code-pill">reverse()</code>.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const precios = [88, 3, 34, 7, 23];
+console.log("Array.isArray:", Array.isArray(precios), "| Penúltimo con .at(-2):", precios.at(-2));
+
+// 1. Trampa de sort() vs toSorted() inmutable (ES2023)
+console.log("sort() sin función (alfabético):", [...precios].sort());
+const ordenAsc = precios.toSorted((a, b) => a - b);
+const ordenDesc = precios.toSorted((a, b) => b - a);
+console.log("Ascendente (toSorted):", ordenAsc, "| Descendente:", ordenDesc);
+console.log("Original intacto:", precios);
+
+// 2. Extremos mutables (push, unshift, pop, shift) y valores devueltos
+let cola = ["Ana", "Luis"];
+console.log("push devuelve nueva longitud:", cola.push("Marta")); // 3
+console.log("unshift devuelve nueva longitud:", cola.unshift("Jefe")); // 4
+console.log("shift devuelve eliminado:", cola.shift(), "| pop devuelve eliminado:", cola.pop());
+
+// 3. Navaja suiza splice(inicio, cuantosBorrar, ...insertar)
+let cervezas = ["Mahou", "Estrella", "Alhambra", "Cruzcampo"];
+let borradas = cervezas.splice(1, 2, "Corona", "Águila"); // Borra 2 desde pos 1 e inserta 2
+console.log("Eliminadas por splice:", borradas, "| Resultado:", cervezas.join(" | "));
+
+// 4. slice(), concat() y fill()
+console.log("slice(-2) (últimos 2):", cervezas.slice(-2));
+console.log("concat:", ["Agua"].concat(cervezas.slice(0, 2)));
+console.log("fill:", [1, 2, 3, 4].fill(0, 1, 3)); // [1, 0, 0, 4]`
+            },
+            {
+                id: "b3-3",
+                block: "3",
+                blockTitle: "Bloque 3: Objetos Literales, Arrays, Spread/Rest y Set",
+                code: "3.3",
+                title: "Arrays: Métodos Funcionales de Iteración, Transformación y Búsqueda",
+                tags: ["forEach", "map", "filter", "reduce", "find", "findIndex", "some", "every"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><code class="code-pill">forEach((elem, index, arr) =&gt; { ... })</code>: Ejecuta una acción por cada elemento. Siempre devuelve <code class="code-pill">undefined</code> y <strong>no admite <code class="code-pill">break</code> ni <code class="code-pill">continue</code></strong>.</li>
+                        <li><code class="code-pill">filter((elem, index, arr) =&gt; condición)</code>: Devuelve un <strong>nuevo array</strong> (de longitud menor o igual) con los elementos donde el callback devuelva <em>truthy</em> (o <code class="code-pill">[]</code> si ninguno cumple).</li>
+                        <li><code class="code-pill">map((elem, index, arr) =&gt; nuevoValor)</code>: Devuelve un <strong>nuevo array de exactamente la misma longitud</strong> transformando cada elemento (si olvidas el <code class="code-pill">return</code>, se llena de <code class="code-pill">undefined</code>).</li>
+                        <li><code class="code-pill">reduce((acum, elem, index, arr) =&gt; nuevoAcum, valorInicial)</code>: Reduce todo el array a un <strong>único valor final</strong> (número, string u objeto). Incluir siempre <code class="code-pill">valorInicial</code> (ej. <code class="code-pill">0</code>) evita fallos con arrays vacíos.</li>
+                        <li><strong>Búsqueda y Validación (se detienen en cuanto encuentran respuesta):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">find(condición)</code>: Devuelve el <strong>primer elemento completo</strong> que cumple, o <code class="code-pill">undefined</code>.</li>
+                                <li><code class="code-pill">findIndex(condición)</code>: Devuelve el <strong>índice numérico</strong> del primer elemento que cumple, o <code class="code-pill">-1</code>.</li>
+                                <li><code class="code-pill">some(condición)</code>: Devuelve <code class="code-pill">true</code> si <strong>al menos un</strong> elemento cumple.</li>
+                                <li><code class="code-pill">every(condición)</code>: Devuelve <code class="code-pill">true</code> solo si <strong>todos</strong> los elementos cumplen.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const cursos = [
+    { id: 1, nombre: "HTML5", horas: 60, precio: 30, activo: true },
+    { id: 2, nombre: "CSS3", horas: 80, precio: 45, activo: true },
+    { id: 3, nombre: "JavaScript", horas: 180, precio: 120, activo: true },
+    { id: 4, nombre: "PHP Legacy", horas: 90, precio: 20, activo: false }
+];
+
+// 1. Validaciones booleanas: some() y every()
+console.log("¿Hay alguno inactivo? (some):", cursos.some(c => !c.activo));
+console.log("¿Cuestan todos > 25€? (every):", cursos.every(c => c.precio > 25));
+
+// 2. Búsqueda puntual: find() vs findIndex()
+const cursoJS = cursos.find(c => c.id === 3);
+const idxInactivo = cursos.findIndex(c => !c.activo);
+console.log("find(id 3):", cursoJS.nombre, "| findIndex(inactivo):", idxInactivo);
+
+// 3. Pipeline encadenado: filter() -> map() -> join()
+const catalogoActivo = cursos
+    .filter(c => c.activo && c.precio >= 40)
+    .map(c => \`\${c.nombre} (\${c.precio}€)\`)
+    .join(" • ");
+console.log("Activos >= 40€:", catalogoActivo);
+
+// 4. Acumuladores con reduce(): suma total y búsqueda del curso con más horas
+const totalHorasActivas = cursos
+    .filter(c => c.activo)
+    .reduce((acum, c) => acum + c.horas, 0);
+
+const masLargo = cursos.reduce((max, c) => (c.horas > max.horas ? c : max));
+console.log(\`Horas activas: \${totalHorasActivas}h | Curso más extenso: \${masLargo.nombre} (\${masLargo.horas}h)\`);`
+            },
+            {
+                id: "b3-4",
+                block: "3",
+                blockTitle: "Bloque 3: Objetos Literales, Arrays, Spread/Rest y Set",
+                code: "3.4",
+                title: "Operadores Spread y Rest (...) en Arrays, Objetos y Funciones",
+                tags: ["spread", "rest", "...", "desestructuración", "combinar", "clonar"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Operador Spread (Expandir):</strong> Desempaqueta un array u objeto en elementos individuales.
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>En Arrays: Clonar (<code class="code-pill">[...arr]</code>) o combinar e intercalar elementos (<code class="code-pill">[...a, "medio", ...b]</code>).</li>
+                                <li>En llamadas a funciones: Pasar un array como argumentos sueltos (<code class="code-pill">Math.max(...notas)</code>).</li>
+                                <li>En Objetos: Clonar y sobrescribir/añadir propiedades (<code class="code-pill">{ ...obj, nuevaProp: 1 }</code>).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Operador Rest (Agrupar):</strong> Recoge múltiples valores sueltos y los empaqueta dentro de un único Array.
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>En definición de funciones: Recibe una cantidad variable de argumentos (<code class="code-pill">function f(primero, ...resto)</code>).</li>
+                                <li>En desestructuración: Captura los elementos sobrantes (<code class="code-pill">const [a, b, ...otros] = lista</code>).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `// 1. SPREAD con Arrays (clonar e intercalar sin mutar)
+const frontend = ["HTML", "CSS"];
+const backend = ["Node", "SQL"];
+const fullstack = [...frontend, "JavaScript", ...backend];
+console.log("Fullstack:", fullstack);
+
+// 2. SPREAD en llamadas a funciones
+const puntuaciones = [7.4, 9.8, 6.2, 8.9];
+console.log("Máxima puntuación:", Math.max(...puntuaciones));
+
+// 3. SPREAD con Objetos
+const baseConfig = { tema: "oscuro", idioma: "es", notificaciones: true };
+const userConfig = { ...baseConfig, tema: "claro", fuente: "Inter" };
+console.log("Config usuario:", userConfig);
+
+// 4. REST en parámetros de función
+function calcularMedia(asignatura, ...notas) {
+    const media = notas.reduce((acc, n) => acc + n, 0) / notas.length;
+    return \`\${asignatura}: media de \${media.toFixed(2)} sobre \${notas.length} exámenes\`;
+}
+console.log(calcularMedia("DWEC", 7, 8.5, 9, 6.5));
+
+// 5. REST en desestructuración
+const clasificacion = ["Oro", "Plata", "Bronce", "4º Puesto", "5º Puesto"];
+const [campeon, subcampeon, ...resto] = clasificacion;
+console.log("Campeón:", campeon, "| Subcampeón:", subcampeon, "| Resto:", resto);`
+            },
+            {
+                id: "b3-5",
+                block: "3",
+                blockTitle: "Bloque 3: Objetos Literales, Arrays, Spread/Rest y Set",
+                code: "3.5",
+                title: "Objeto Set: Colecciones de Valores Únicos",
+                tags: ["Set", "size", "add", "has", "delete", "clear", "union", "Array.from", "duplicados"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Características:</strong> Colección nativa que almacena valores únicos sin duplicados ni índices numéricos. Es <em>case-sensitive</em> (<code class="code-pill">"JS"</code> y <code class="code-pill">"js"</code> se consideran distintos).</li>
+                        <li><strong>Propiedad y Métodos principales:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">.size</code>: Propiedad que devuelve el número de elementos únicos (equivale a <code class="code-pill">.length</code>).</li>
+                                <li><code class="code-pill">.add(valor)</code>: Añade un elemento si no existe ya (si existe, lo ignora).</li>
+                                <li><code class="code-pill">.has(valor)</code>: Comprueba si existe en el conjunto (<code class="code-pill">true</code> / <code class="code-pill">false</code>).</li>
+                                <li><code class="code-pill">.delete(valor)</code>: Elimina un elemento concreto (devuelve <code class="code-pill">true</code> si existía).</li>
+                                <li><code class="code-pill">.clear()</code>: Vacía completamente el conjunto.</li>
+                                <li><code class="code-pill">.union(otroSet)</code>: Devuelve un nuevo <code class="code-pill">Set</code> combinando ambos conjuntos sin duplicados.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Conversión a Array:</strong> Usar <code class="code-pill">[...miSet]</code> o <code class="code-pill">Array.from(miSet)</code> para poder aplicar métodos de arrays (<code class="code-pill">map</code>, <code class="code-pill">filter</code>, <code class="code-pill">sort</code>).</li>
+                    </ul>
+                `,
+                codeExample: `const ciudades = ["MADRID", "SORIA", "MADRID", "CUENCA", "SORIA"];
+
+// 1. Creación y eliminación automática de duplicados
+const setCiudades = new Set(ciudades);
+setCiudades.add("TERUEL");
+setCiudades.add("MADRID"); // Ignorado
+
+console.log("Total únicas (.size):", setCiudades.size);
+console.log("¿Existe SORIA? (.has):", setCiudades.has("SORIA"));
+
+setCiudades.delete("CUENCA");
+console.log("Tras borrar CUENCA:", [...setCiudades]);
+
+// 2. Unión de conjuntos (.union) con fallback compatible
+const otrasCiudades = new Set(["TERUEL", "VALENCIA", "SEVILLA"]);
+const unionCiudades = typeof setCiudades.union === "function"
+    ? setCiudades.union(otrasCiudades)
+    : new Set([...setCiudades, ...otrasCiudades]);
+
+// 3. Conversión a Array (Spread y Array.from) para ordenar alfabéticamente
+const arrayOrdenado = Array.from(unionCiudades).sort();
+console.log("Unión ordenada como Array:", arrayOrdenado);`
+            },
+
+            // ================= BLOQUE 4 (NUEVO: DOM) =================
+            {
+                id: "b4-1",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.1",
+                title: "El Árbol del DOM, Tipos de Nodos y Navegación hacia Hijos",
+                isDomTopic: true,
+                tags: ["DOM", "traversing", "document", "documentElement", "doctype", "head", "body", "title", "childNodes", "children", "firstChild", "firstElementChild", "lastChild", "lastElementChild", "hasChildNodes"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>¿Qué es Traversing?:</strong> Es la acción de navegar por el árbol del DOM para desplazarnos entre nodos y manipularlos. Toda navegación parte del nodo raíz <code class="code-pill">document</code>: <code class="code-pill">document.documentElement</code> (<code class="code-pill">&lt;html&gt;</code>), <code class="code-pill">document.doctype</code>, <code class="code-pill">document.head</code>, <code class="code-pill">document.body</code> y <code class="code-pill">document.title</code>.</li>
+                        <li><strong>Los 5 Tipos de Nodos del DOM:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><strong>Documento (9):</strong> El objeto raíz <code class="code-pill">Document</code>.</li>
+                                <li><strong>Elemento (1):</strong> Cada etiqueta HTML (<code class="code-pill">&lt;div&gt;</code>, <code class="code-pill">&lt;h1&gt;</code>, <code class="code-pill">&lt;a&gt;</code>...).</li>
+                                <li><strong>Atributo (2):</strong> Los atributos de las etiquetas (<code class="code-pill">id</code>, <code class="code-pill">class</code>, <code class="code-pill">href</code>).</li>
+                                <li><strong>Texto (3):</strong> El contenido textual, <strong>incluyendo saltos de línea y espacios en blanco</strong> del código HTML.</li>
+                                <li><strong>Comentario (8):</strong> Comentarios <code class="code-pill">&lt;!-- ... --&gt;</code>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Todos los nodos vs. Solo Elementos HTML (Hijos):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">childNodes</code> (devuelve <code class="code-pill">NodeList</code> con textos, comentarios y etiquetas) vs. <code class="code-pill">children</code> (devuelve <code class="code-pill">HTMLCollection</code> <strong>únicamente con etiquetas HTML hijas</strong>).</li>
+                                <li><code class="code-pill">firstChild</code> / <code class="code-pill">lastChild</code> (pueden devolver un nodo de texto vacío por un salto de línea) vs. <code class="code-pill">firstElementChild</code> / <code class="code-pill">lastElementChild</code> (devuelven siempre la primera/última etiqueta HTML hija).</li>
+                                <li><code class="code-pill">hasChildNodes()</code>: Devuelve <code class="code-pill">true</code> si el nodo tiene algún hijo, o <code class="code-pill">false</code> si está vacío.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `// 1. Propiedades principales del nodo raíz 'document'
+console.log("Título del documento:", document.title);
+console.log("Etiqueta raíz:", document.documentElement.nodeName);
+console.log("Head:", document.head.nodeName, "| Body:", document.body.nodeName);
+
+// 2. childNodes (incluye espacios/saltos de línea y comentarios) vs children (solo etiquetas)
+console.log("body.childNodes (todos los nodos):", document.body.childNodes.length);
+console.log("body.children (solo etiquetas HTML):", document.body.children.length);
+
+// 3. Acceso directo a etiquetas hijas con children[indice]
+const wrapper = document.body.children[1]; // El <div id="wrapper">
+console.log("Segundo hijo elemento del body:", wrapper.nodeName, "con id:", wrapper.id);
+
+// 4. firstChild vs firstElementChild / lastChild vs lastElementChild
+console.log("wrapper.firstChild (nodo texto por salto de línea):", JSON.stringify(wrapper.firstChild.nodeName));
+console.log("wrapper.firstElementChild (primera etiqueta):", wrapper.firstElementChild.nodeName);
+console.log("wrapper.lastElementChild (última etiqueta):", wrapper.lastElementChild.nodeName);
+
+// 5. Comprobar si tiene nodos hijos
+console.log("¿wrapper tiene hijos? (hasChildNodes):", wrapper.hasChildNodes());`
+            },
+            {
+                id: "b4-2",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.2",
+                title: "Navegación entre Hermanos y hacia Padres (Sibling y Parent)",
+                isDomTopic: true,
+                tags: ["DOM", "nextSibling", "nextElementSibling", "previousSibling", "previousElementSibling", "parentNode", "parentElement"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Navegación Horizontal (entre hermanos al mismo nivel):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">nextSibling</code> vs. <code class="code-pill">nextElementSibling</code>: Avanza al siguiente nodo hermano (incluyendo nodos de texto) o directamente a la <strong>siguiente etiqueta HTML hermana</strong>.</li>
+                                <li><code class="code-pill">previousSibling</code> vs. <code class="code-pill">previousElementSibling</code>: Retrocede al nodo hermano anterior o directamente a la <strong>etiqueta HTML hermana anterior</strong>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Navegación Vertical Ascendente (hacia el padre):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">parentNode</code>: Devuelve el nodo padre (puede ser <code class="code-pill">document</code> si estamos en <code class="code-pill">&lt;html&gt;</code>).</li>
+                                <li><code class="code-pill">parentElement</code>: Devuelve el elemento HTML padre (devuelve <code class="code-pill">null</code> si el padre no es una etiqueta HTML, como ocurre con <code class="code-pill">document.documentElement.parentElement</code>).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const wrapper = document.body.children[1]; // <div id="wrapper">
+const divCaja = wrapper.children[1];       // <div class="box">Caja de contenido 1</div>
+
+console.log("Elemento actual:", divCaja.nodeName, "->", divCaja.textContent);
+
+// 1. Hermanos siguientes: nextSibling vs nextElementSibling
+console.log("nextSibling (salto de línea):", divCaja.nextSibling.nodeName);
+console.log("nextElementSibling (etiqueta <a>):", divCaja.nextElementSibling.nodeName);
+
+// 2. Hermanos anteriores: previousSibling vs previousElementSibling
+console.log("previousSibling:", divCaja.previousSibling.nodeName);
+const h1 = divCaja.previousElementSibling;
+console.log("previousElementSibling antes:", h1.nodeName, "->", h1.textContent);
+
+// Modificamos el hermano anterior encontrado
+h1.textContent = "Estoy siendo modificado desde el DOM";
+console.log("previousElementSibling después:", h1.textContent);
+
+// 3. Navegación hacia el padre: parentNode vs parentElement
+console.log("divCaja.parentNode:", divCaja.parentNode.id);
+console.log("divCaja.parentElement:", divCaja.parentElement.id);
+console.log("En <html> -> parentNode:", document.documentElement.parentNode.nodeName, "| parentElement:", document.documentElement.parentElement);`
+            },
+            {
+                id: "b4-3",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.3",
+                title: "Selectores del DOM y Diferencias entre HTMLCollection y NodeList",
+                isDomTopic: true,
+                tags: ["DOM", "getElementById", "getElementsByClassName", "getElementsByTagName", "getElementsByName", "querySelector", "querySelectorAll", "HTMLCollection", "NodeList"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Primer Grupo (Métodos clásicos):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">getElementById("id")</code>: Devuelve un único elemento (o <code class="code-pill">null</code>).</li>
+                                <li><code class="code-pill">getElementsByClassName("clase")</code> y <code class="code-pill">getElementsByTagName("etiqueta")</code>: Devuelven una <code class="code-pill">HTMLCollection</code>. Pueden invocarse sobre <code class="code-pill">document</code> o sobre un contenedor concreto (<code class="code-pill">wrapper.getElementsByClassName("link")</code>) para acotar la búsqueda.</li>
+                                <li><code class="code-pill">getElementsByName("name")</code>: Busca elementos por su atributo <code class="code-pill">name</code> (habitual en formularios) y devuelve una <code class="code-pill">NodeList</code>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Segundo Grupo (Selectores CSS modernos):</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">querySelector("selectorCSS")</code>: Devuelve el <strong>primer elemento</strong> que coincida con cualquier selector CSS (<code class="code-pill">#id</code>, <code class="code-pill">.clase</code>, <code class="code-pill">[atributo="val"]</code>, <code class="code-pill">.link.bold</code>, <code class="code-pill">:last-of-type</code>) o <code class="code-pill">null</code>.</li>
+                                <li><code class="code-pill">querySelectorAll("selectorCSS")</code>: Devuelve una <code class="code-pill">NodeList</code> con <strong>todos</strong> los elementos coincidentes.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Diferencias clave entre <code class="code-pill">HTMLCollection</code> y <code class="code-pill">NodeList</code>:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">NodeList</code> puede contener cualquier tipo de nodo y <strong>permite usar <code class="code-pill">.forEach()</code></strong> directamente.</li>
+                                <li><code class="code-pill">HTMLCollection</code> solo contiene etiquetas HTML, es una colección viva y <strong>no dispone de <code class="code-pill">.forEach()</code></strong> (se recorre con <code class="code-pill">for</code> clásico o <code class="code-pill">for...of</code>).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `// --- PRIMER GRUPO: SELECTORES CLÁSICOS ---
+const wrapper = document.getElementById("wrapper");
+const linksHTML = document.getElementsByClassName("link"); // HTMLCollection
+console.log("getElementsByClassName total:", linksHTML.length, "| Segundo link:", linksHTML[1].textContent);
+
+// Recorrido de HTMLCollection con for...of (no tiene .forEach)
+for (let enlace of linksHTML) {
+    console.log("Recorriendo HTMLCollection (for...of):", enlace.textContent);
+}
+
+// Búsqueda acotada solo dentro de 'wrapper'
+const divsInternos = wrapper.getElementsByTagName("div");
+console.log("Divs dentro de #wrapper:", divsInternos.length);
+
+// --- SEGUNDO GRUPO: SELECTORES CSS ---
+console.log("Por ID (#wrapper):", document.querySelector("#wrapper").tagName);
+console.log("Por clase (.wrapper):", document.querySelector(".wrapper").id);
+console.log("Por atributo ([id='wrapper']):", document.querySelector('[id="wrapper"]').id);
+console.log("Clases combinadas (.link.bold):", document.querySelector(".link.bold").textContent);
+console.log("Pseudoclase (.link:last-of-type):", document.querySelector(".link:last-of-type").textContent);
+
+// NodeList con querySelectorAll -> SÍ admite .forEach()
+const linksNode = document.querySelectorAll(".link");
+linksNode.forEach((link, idx) => {
+    console.log(\`NodeList.forEach [\${idx}]: \${link.textContent} -> \${link.getAttribute("href")}\`);
+});`
+            },
+            {
+                id: "b4-4",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.4",
+                title: "Inspección y Modificación de Contenido (innerHTML, outerHTML, textContent)",
+                isDomTopic: true,
+                tags: ["DOM", "console.dir", "className", "nodeName", "innerHTML", "outerHTML", "textContent", "href"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Inspección de propiedades:</strong> <code class="code-pill">console.dir(elemento)</code> muestra el objeto DOM con todas sus propiedades JavaScript en lugar de su representación HTML. <code class="code-pill">nodeName</code> devuelve el nombre de la etiqueta en mayúsculas (ej. <code class="code-pill">"DIV"</code>, <code class="code-pill">"H1"</code>).</li>
+                        <li><strong>Propiedades específicas y clases:</strong> <code class="code-pill">elemento.className</code> lee o reemplaza el atributo <code class="code-pill">class</code> completo. Cada etiqueta expone propiedades propias según su tipo (por ejemplo, un <code class="code-pill">&lt;a&gt;</code> tiene <code class="code-pill">.href</code>, mientras que en un <code class="code-pill">&lt;h1&gt;</code> vale <code class="code-pill">undefined</code>).</li>
+                        <li><strong>Lectura y escritura de contenido:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">innerHTML</code>: Lee o sobrescribe el código HTML <strong>interior</strong> del nodo. Interpreta etiquetas HTML (precaución: si insertas texto sin filtrar de un usuario puede provocar ataques XSS como <code class="code-pill">&lt;img src="x" onerror="..."&gt;</code>).</li>
+                                <li><code class="code-pill">outerHTML</code>: Lee o reemplaza el elemento <strong>incluyendo su propia etiqueta exterior</strong>.</li>
+                                <li><code class="code-pill">textContent</code>: Lee o escribe <strong>únicamente texto plano</strong>. Si le pasas etiquetas HTML, las muestra literalmente como texto sin ejecutarlas (es la opción segura).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const wrapper = document.querySelector("#wrapper");
+const title = document.querySelector(".title");
+const linkBold = document.querySelector(".link.bold");
+
+// 1. Inspección con console.dir, nodeName y propiedades específicas
+console.dir(linkBold);
+console.log("nodeName de title:", title.nodeName);
+console.log("linkBold.href:", linkBold.href, "| title.href:", title.href);
+
+// 2. Lectura y modificación de className
+console.log("className inicial de wrapper:", wrapper.className);
+wrapper.className = "wrapper activo";
+console.log("className modificado:", wrapper.className);
+
+// 3. textContent (solo texto plano, seguro contra HTML)
+console.log("title.textContent antes:", title.textContent);
+title.textContent = "Hola mundo (texto seguro)";
+console.log("title.textContent después:", title.textContent);
+
+// 4. innerHTML (interior) vs outerHTML (incluye la propia etiqueta)
+const caja = document.querySelector(".box");
+console.log("caja.outerHTML antes:", caja.outerHTML);
+caja.innerHTML = "<strong>Contenido en negrita con innerHTML</strong>";
+console.log("caja.innerHTML después:", caja.innerHTML);`
+            },
+            {
+                id: "b4-5",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.5",
+                title: "Gestión de Atributos HTML y Atributos Personalizados (data-*)",
+                isDomTopic: true,
+                tags: ["DOM", "getAttribute", "setAttribute", "hasAttribute", "removeAttribute", "attributes", "dataset", "data-"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Métodos estándar de atributos:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">getAttribute("nombre")</code>: Devuelve el valor literal escrito en el atributo HTML, o <code class="code-pill">null</code> si no existe.</li>
+                                <li><code class="code-pill">setAttribute("nombre", "valor")</code>: Añade el atributo si no existía o actualiza su valor si ya estaba presente.</li>
+                                <li><code class="code-pill">hasAttribute("nombre")</code>: Devuelve <code class="code-pill">true</code> o <code class="code-pill">false</code> indicando si el elemento posee ese atributo.</li>
+                                <li><code class="code-pill">removeAttribute("nombre")</code>: Elimina el atributo de la etiqueta.</li>
+                                <li><code class="code-pill">elemento.attributes</code>: Devuelve una colección (<code class="code-pill">NamedNodeMap</code>) con todos los atributos del nodo.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Atributos personalizados (<code class="code-pill">data-*</code>) y <code class="code-pill">dataset</code>:</strong> Para guardar metadatos propios en el HTML (ej. <code class="code-pill">data-identificator="img"</code>), se utiliza el prefijo <code class="code-pill">data-</code>. Desde JavaScript se seleccionan con <code class="code-pill">[data-identificator="img"]</code> y se leen o modifican cómodamente mediante la propiedad <code class="code-pill">elemento.dataset.identificator</code>.</li>
+                    </ul>
+                `,
+                codeExample: `const title = document.querySelector(".title");
+const img = document.querySelector("img");
+
+// 1. Lectura con getAttribute()
+console.log("title.getAttribute('href'):", title.getAttribute("href"));   // null
+console.log("title.getAttribute('class'):", title.getAttribute("class")); // "title"
+
+// 2. Creación y modificación con setAttribute() y propiedades directas
+title.id = "encabezado";
+title.setAttribute("id", "h1-principal");
+console.log("Nuevo ID de title:", title.getAttribute("id"));
+
+img.src = "https://www.google.com/logo.png";
+img.setAttribute("alt", "Logotipo corporativo");
+console.log("Total de atributos en <img>:", img.attributes.length);
+
+// 3. Comprobación (hasAttribute) y eliminación (removeAttribute)
+console.log("¿Tiene 'alt' antes?:", img.hasAttribute("alt")); // true
+img.removeAttribute("alt");
+console.log("¿Tiene 'alt' después?:", img.hasAttribute("alt")); // false
+
+// 4. Atributos personalizados data-* y objeto dataset
+const imgPersonalizada = document.querySelector('[data-identificator="img"]');
+console.log("Con getAttribute:", imgPersonalizada.getAttribute("data-identificator"));
+console.log("Con dataset:", imgPersonalizada.dataset.identificator);
+
+// Añadir un nuevo atributo data-curso desde JS
+imgPersonalizada.dataset.curso = "DAW2";
+console.log("Atributo creado en HTML:", imgPersonalizada.getAttribute("data-curso"));`
+            },
+            {
+                id: "b4-6",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.6",
+                title: "Creación, Inserción (insertAdjacent*), Clonación y Eliminación de Nodos",
+                isDomTopic: true,
+                tags: ["DOM", "createElement", "append", "appendChild", "prepend", "before", "after", "insertAdjacentHTML", "insertAdjacentElement", "cloneNode", "remove", "removeChild", "replaceWith", "replaceChildren"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Creación e Inserción Básica (Hijos vs. Hermanos):</strong> Siempre debemos localizar primero el nodo de referencia y saber si queremos insertar a <strong>nivel hijo</strong> o a <strong>nivel hermano</strong>:
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">document.createElement("etiqueta")</code>: Crea un nuevo nodo elemento en memoria (no aparece en pantalla hasta insertarlo).</li>
+                                <li><code class="code-pill">padre.append(nodo1, "texto"...)</code>: Inserta uno o varios nodos/textos como <strong>últimos hijos</strong>. (<code class="code-pill">appendChild(nodo)</code> solo admite un único nodo).</li>
+                                <li><code class="code-pill">padre.prepend(nodo)</code>: Inserta como <strong>primer hijo</strong> al inicio del contenedor.</li>
+                                <li><code class="code-pill">hermano.before(nodo)</code> / <code class="code-pill">hermano.after(nodo)</code>: Insertan al <strong>mismo nivel hermano</strong>, justo antes o después del elemento de referencia.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Inserción Adyacente (<code class="code-pill">insertAdjacentElement</code> e <code class="code-pill">insertAdjacentHTML</code>):</strong> Reciben dos parámetros: <code class="code-pill">(posición, elemento_o_stringHTML)</code>. Sus 4 posiciones equivalen exactamente a los métodos anteriores:
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">"beforebegin"</code> &equiv; <code class="code-pill">before()</code> (hermano anterior, fuera de la etiqueta).</li>
+                                <li><code class="code-pill">"afterbegin"</code> &equiv; <code class="code-pill">prepend()</code> (primer hijo, dentro al inicio).</li>
+                                <li><code class="code-pill">"beforeend"</code> &equiv; <code class="code-pill">append()</code> (último hijo, dentro al final).</li>
+                                <li><code class="code-pill">"afterend"</code> &equiv; <code class="code-pill">after()</code> (hermano siguiente, fuera de la etiqueta).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Clonación de Nodos (<code class="code-pill">cloneNode()</code>):</strong> Replica un elemento sin crearlo desde cero (<code class="code-pill">cloneNode()</code> copia solo la etiqueta; <code class="code-pill">cloneNode(true)</code> copia también todos sus hijos). <strong>3 reglas clave:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li>Si el nodo original tiene <code class="code-pill">id</code>, debes quitarlo o cambiarlo para evitar IDs duplicados.</li>
+                                <li>El clon no aparece en la página hasta insertarlo (<code class="code-pill">append</code>, <code class="code-pill">insertAdjacentElement</code>, etc.).</li>
+                                <li><strong>No copia eventos ni asignaciones</strong> (<code class="code-pill">addEventListener</code> ni <code class="code-pill">onclick</code>).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Eliminación y Reemplazo:</strong>
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">elemento.remove()</code>: Elimina el propio elemento y todo su contenido del DOM.</li>
+                                <li><code class="code-pill">padre.removeChild(hijo)</code>: Elimina un hijo concreto desde su nodo padre.</li>
+                                <li><code class="code-pill">elemento.replaceWith(nuevo)</code>: Sustituye el propio elemento por otro(s).</li>
+                                <li><code class="code-pill">padre.replaceChildren(nuevo)</code>: Reemplaza <strong>todos los hijos</strong> del contenedor por el nuevo elemento.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const wrapper = document.getElementById("wrapper");
+
+// 1. createElement + append (último hijo) y prepend (primer hijo)
+const nuevoParrafo = document.createElement("p");
+nuevoParrafo.textContent = "Soy un párrafo creado desde JS";
+wrapper.append(nuevoParrafo);
+
+const avisoTop = document.createElement("span");
+avisoTop.textContent = "[Inicio del wrapper]";
+wrapper.prepend(avisoTop);
+
+// 2. before / after (nivel hermano) e insertAdjacentHTML / insertAdjacentElement
+const subtitulo = document.createElement("h2");
+subtitulo.textContent = "Subtítulo hermano con after()";
+wrapper.firstElementChild.after(subtitulo);
+
+wrapper.insertAdjacentHTML("beforeend", '<div id="contenedor">Buenos días con insertAdjacentHTML</div>');
+const contenedor = document.getElementById("contenedor");
+console.log("Elemento insertado:", contenedor.outerHTML);
+
+// 3. cloneNode(true): clonar quitando el 'id' duplicado antes de insertar
+const clonContenedor = contenedor.cloneNode(true);
+clonContenedor.removeAttribute("id"); // Evitamos IDs duplicados
+clonContenedor.textContent = "Soy una copia clonada sin ID duplicado";
+wrapper.insertAdjacentElement("beforeend", clonContenedor);
+console.log("Total de hijos en #wrapper tras insertar y clonar:", wrapper.children.length);
+
+// 4. Eliminación (remove / removeChild) y reemplazo (replaceWith)
+clonContenedor.remove(); // Borra el clon
+const reemplazo = document.createElement("em");
+reemplazo.textContent = "Párrafo sustituido con replaceWith()";
+nuevoParrafo.replaceWith(reemplazo);
+console.log("Último hijo tras replaceWith:", wrapper.lastElementChild.outerHTML);`
+            },
+            {
+                id: "b4-7",
+                block: "4",
+                blockTitle: "Bloque 4: Manipulación y Navegación del DOM (Traversing y Atributos)",
+                code: "4.7",
+                title: "Estilos en Línea (style), Clases (classList) y Eventos (addEventListener)",
+                isDomTopic: true,
+                tags: ["DOM", "style", "classList", "add", "remove", "toggle", "contains", "addEventListener", "preventDefault", "click", "mouseenter", "mouseleave"],
+                theory: `
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Estilos CSS en Línea (<code class="code-pill">elemento.style</code>):</strong> Permite modificar estilos directamente desde JS escribiendo las propiedades CSS compuestas en formato <strong>camelCase</strong> (ej. <code class="code-pill">el.style.backgroundColor = "lightblue"</code>, <code class="code-pill">el.style.fontSize = "20px"</code>, <code class="code-pill">el.style.transform = "scale(1.5)"</code>).</li>
+                        <li><strong>Gestión Moderna de Clases (<code class="code-pill">elemento.classList</code>):</strong> A diferencia de <code class="code-pill">className</code> (que sobrescribe todas las clases), <code class="code-pill">classList</code> permite manipular clases individuales sin borrar las demás:
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><code class="code-pill">classList.add("clase")</code> / <code class="code-pill">classList.remove("clase")</code>: Añade o elimina una clase.</li>
+                                <li><code class="code-pill">classList.toggle("clase")</code>: Alterna la clase (si existe la quita; si no existe la añade).</li>
+                                <li><code class="code-pill">classList.contains("clase")</code>: Devuelve <code class="code-pill">true</code> o <code class="code-pill">false</code> según tenga esa clase.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Escucha de Eventos (<code class="code-pill">addEventListener</code>):</strong> Sintaxis: <code class="code-pill">elemento.addEventListener("evento", (e) =&gt; { ... })</code>.
+                            <ul class="list-disc list-inside ml-5 mt-1 space-y-1 text-slate-600 dark:text-slate-400">
+                                <li><strong>Eventos de ratón:</strong> <code class="code-pill">'click'</code> (clic), <code class="code-pill">'mouseenter'</code> (el puntero entra en el elemento) y <code class="code-pill">'mouseleave'</code> (el puntero sale del elemento).</li>
+                                <li><strong><code class="code-pill">e.preventDefault()</code>:</strong> Cancela el comportamiento por defecto del navegador (imprescindible en el clic/envío de un <code class="code-pill">&lt;form&gt;</code> para evitar que recargue la página y borre los datos en memoria).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `,
+                codeExample: `const wrapper = document.getElementById("wrapper");
+const titulo = document.querySelector(".title");
+
+// 1. Estilos en línea en camelCase (style)
+document.body.style.backgroundColor = "lightblue";
+titulo.style.color = "white";
+titulo.style.fontSize = "24px";
+console.log("Estilos aplicados -> bg:", document.body.style.backgroundColor, "| fontSize:", titulo.style.fontSize);
+
+// 2. Gestión de clases con classList (add, toggle, contains, remove)
+titulo.classList.add("destacado");
+console.log("Clases tras add('destacado'):", titulo.className);
+titulo.classList.toggle("alternativo"); // La añade
+console.log("¿Contiene 'alternativo'?:", titulo.classList.contains("alternativo"));
+titulo.classList.toggle("alternativo"); // La quita
+console.log("Clases tras segundo toggle:", titulo.className);
+
+// 3. Eventos con addEventListener ('click', 'mouseenter', 'mouseleave') y e.preventDefault()
+const btnAccion = document.createElement("button");
+btnAccion.textContent = "Reservar ya";
+wrapper.append(btnAccion);
+
+btnAccion.addEventListener("mouseenter", () => {
+    btnAccion.style.transform = "scale(1.5)";
+});
+btnAccion.addEventListener("mouseleave", () => {
+    btnAccion.style.transform = "scale(1)";
+});
+btnAccion.addEventListener("click", (e) => {
+    e.preventDefault(); // Evita envío/recarga si estuviera dentro de un form
+    btnAccion.classList.toggle("alternativo");
+    console.log("¡Clic capturado! Clase 'alternativo' activa:", btnAccion.classList.contains("alternativo"));
+});
+
+// Simulamos interacción en el sandbox para comprobar el resultado
+btnAccion.dispatchEvent(new Event("mouseenter"));
+console.log("Transform en mouseenter:", btnAccion.style.transform);
+btnAccion.dispatchEvent(new Event("click"));`
+            }
+        ];
+
+        // ============================================================================
+        // ESTADO DE LA APLICACIÓN Y ELEMENTOS DOM
+        // ============================================================================
+        let currentBlockFilter = "all";
+        let currentSearch = "";
+        let isCheatSheetActive = false;
+
+        const curriculumView = document.getElementById("curriculumView");
+        const cheatSheetView = document.getElementById("cheatSheetView");
+        const sidebarNav = document.getElementById("sidebarNav");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const resultCounter = document.getElementById("resultCounter");
+        const emptyState = document.getElementById("emptyState");
+
+        // ============================================================================
+        // ESTILOS REUTILIZABLES PARA PILLS DE CÓDIGO EN TEORÍA
+        // ============================================================================
+        function formatTheoryHTML(html) {
+            return html.replace(/class="code-pill"/g, 'class="px-1.5 py-0.5 mx-0.5 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-amber-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700"');
+        }
+
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        // ============================================================================
+        // RENDERIZADO DE NAVEGACIÓN LATERAL Y TARJETAS DE TEMARIO
+        // ============================================================================
+        function renderSidebar() {
+            const blocks = {};
+            SYLLABUS_DATA.forEach(item => {
+                if (!blocks[item.block]) {
+                    blocks[item.block] = { title: item.blockTitle, items: [] };
+                }
+                blocks[item.block].items.push(item);
+            });
+
+            sidebarNav.innerHTML = Object.entries(blocks).map(([blockNum, blockData]) => `
+                <div>
+                    <p class="text-xs font-bold text-slate-900 dark:text-slate-100 mb-2 px-2 leading-snug">${blockData.title}</p>
+                    <ul class="space-y-1">
+                        ${blockData.items.map(item => `
+                            <li>
+                                <a href="#${item.id}" onclick="handleNavClick('${item.id}')" class="sidebar-link flex items-start gap-2 px-2.5 py-1.5 rounded-lg text-xs text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">
+                                    <span class="font-mono font-semibold text-amber-600 dark:text-amber-400 shrink-0">${item.code}</span>
+                                    <span class="line-clamp-2">${item.title}</span>
+                                </a>
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+            `).join("");
+        }
+
+        function renderCurriculum() {
+            const query = currentSearch.trim().toLowerCase();
+
+            const filtered = SYLLABUS_DATA.filter(item => {
+                const matchesBlock = currentBlockFilter === "all" || item.block === currentBlockFilter;
+                if (!matchesBlock) return false;
+                if (!query) return true;
+
+                const searchableText = [
+                    item.code,
+                    item.title,
+                    item.blockTitle,
+                    item.theory,
+                    item.codeExample,
+                    ...item.tags
+                ].join(" ").toLowerCase();
+
+                return searchableText.includes(query);
+            });
+
+            resultCounter.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'tema' : 'temas'}`;
+
+            if (filtered.length === 0) {
+                curriculumView.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            curriculumView.innerHTML = filtered.map(item => `
+                <article id="${item.id}" class="scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden transition-all">
+                    <!-- Cabecera de la tarjeta -->
+                    <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 font-mono font-bold text-xs sm:text-sm border border-amber-500/25">
+                                ${item.code}
+                            </span>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                                ${item.title}
+                            </h3>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">Bloque ${item.block}</span>
+                    </div>
+
+                    <!-- Cuerpo Teórico -->
+                    <div class="px-5 sm:px-6 py-5 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                        ${formatTheoryHTML(item.theory)}
+                    </div>
+
+                    ${item.isDomTopic ? `
+                    <!-- Cajita colapsable con el HTML de prueba del Sandbox DOM -->
+                    <details class="mx-4 sm:mx-6 mb-4 rounded-xl border border-indigo-500/25 bg-indigo-500/5 overflow-hidden">
+                        <summary class="px-4 py-2.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 cursor-pointer select-none flex items-center justify-between hover:bg-indigo-500/10 transition-colors">
+                            <span>🌳 Ver estructura HTML del Sandbox DOM sobre la que opera este ejemplo</span>
+                            <span class="text-[11px] opacity-75">(Clic para desplegar)</span>
+                        </summary>
+                        <pre class="px-4 py-3 text-[11px] sm:text-xs font-mono text-slate-700 dark:text-slate-300 bg-slate-100/70 dark:bg-slate-950/80 border-t border-indigo-500/20 overflow-x-auto leading-relaxed">${escapeHTML(DEFAULT_DOM_SANDBOX_HTML)}</pre>
+                    </details>
+                    ` : ''}
+
+                    <!-- Bloque de Código Interactivo -->
+                    <div class="mx-4 sm:mx-6 mb-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+                        <!-- Barra de herramientas del código -->
+                        <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                <span class="ml-1 text-[11px] font-mono text-slate-400">ejemplo_${item.code.replace('.', '_')}.js (editable)</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button 
+                                    onclick="resetCode('${item.id}')" 
+                                    class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                                    title="Restaurar código original"
+                                >
+                                    ↺ Restaurar
+                                </button>
+                                <button 
+                                    onclick="copyCode('${item.id}')" 
+                                    class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors flex items-center gap-1.5"
+                                >
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    Copiar código
+                                </button>
+                                <button 
+                                    onclick="runExample('${item.id}')" 
+                                    class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors flex items-center gap-1 shadow-xs"
+                                >
+                                    ▶ Ejecutar ejemplo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Editor de código editable para experimentar -->
+                        <div class="p-4 overflow-x-auto">
+                            <textarea 
+                                id="code-${item.id}" 
+                                spellcheck="false" 
+                                rows="${item.codeExample.split('\n').length}"
+                                class="code-editor w-full bg-transparent text-slate-100 font-mono text-xs sm:text-[13px] leading-relaxed resize-y"
+                            >${item.codeExample}</textarea>
+                        </div>
+
+                        <!-- Consola de Salida en Vivo -->
+                        <div id="console-box-${item.id}" class="hidden border-t border-slate-800 bg-slate-900/95 px-4 py-3">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">Consola de salida:</span>
+                                <button onclick="clearConsole('${item.id}')" class="text-[11px] text-slate-400 hover:text-slate-200">Limpiar</button>
+                            </div>
+                            <pre id="console-out-${item.id}" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></pre>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // ============================================================================
+        // MOTOR DE EJECUCIÓN SEGURA DE EJEMPLOS (SANDBOX CONSOLA + DOMParser)
+        // ============================================================================
+        function runExample(id) {
+            const codeTextarea = document.getElementById(`code-${id}`);
+            const consoleBox = document.getElementById(`console-box-${id}`);
+            const consoleOut = document.getElementById(`console-out-${id}`);
+            const userCode = codeTextarea.value;
+            const topic = SYLLABUS_DATA.find(item => item.id === id);
+
+            const logs = [];
+
+            // Formateador inteligente para mostrar objetos, arrays, Sets y Nodos DOM legibles
+            const formatValue = (val) => {
+                if (val === undefined) return "undefined";
+                if (val === null) return "null";
+                if (typeof val === "function") return val.toString();
+                if (val instanceof Set) return `Set(${val.size}) { ${[...val].map(v => JSON.stringify(v)).join(", ")} }`;
+                if (val instanceof Date) return val.toString();
+                if (val && typeof val === "object" && "nodeType" in val) {
+                    const idPart = val.id ? `#${val.id}` : "";
+                    const classPart = val.className ? `.${String(val.className).trim().replace(/\s+/g, ".")}` : "";
+                    return `<${val.nodeName.toLowerCase()}${idPart}${classPart}>`;
+                }
+                if (typeof val === "object") {
+                    try {
+                        return JSON.stringify(val);
+                    } catch (e) {
+                        return String(val);
+                    }
+                }
+                return String(val);
+            };
+
+            // Formateador especial para console.dir() inspeccionando propiedades del nodo/objeto
+            const formatDir = (val) => {
+                if (!val || typeof val !== "object") return formatValue(val);
+                if ("nodeType" in val) {
+                    const summary = {
+                        nodeName: val.nodeName,
+                        nodeType: val.nodeType,
+                        id: val.id || "(sin id)",
+                        className: val.className || "(sin clase)",
+                        textContent: (val.textContent || "").trim().slice(0, 40)
+                    };
+                    if ("href" in val && val.getAttribute("href")) summary.href = val.getAttribute("href");
+                    if ("src" in val && val.getAttribute("src")) summary.src = val.getAttribute("src");
+                    if (val.dataset && Object.keys(val.dataset).length > 0) summary.dataset = { ...val.dataset };
+                    return `📂 [console.dir] ${JSON.stringify(summary)}`;
+                }
+                return `📂 [console.dir] ${formatValue(val)}`;
+            };
+
+            // Objeto console simulado que captura log, dir, warn, error, info
+            const customConsole = {
+                log: (...args) => logs.push(args.map(formatValue).join(" ")),
+                dir: (obj) => logs.push(formatDir(obj)),
+                info: (...args) => logs.push("ℹ️ " + args.map(formatValue).join(" ")),
+                warn: (...args) => logs.push("⚠️ " + args.map(formatValue).join(" ")),
+                error: (...args) => logs.push("❌ " + args.map(formatValue).join(" "))
+            };
+
+            try {
+                if (topic && topic.isDomTopic) {
+                    // Creamos un documento HTML completamente aislado mediante DOMParser
+                    const parser = new DOMParser();
+                    const sandboxDoc = parser.parseFromString(DEFAULT_DOM_SANDBOX_HTML, "text/html");
+                    const runner = new Function("console", "document", userCode);
+                    runner(customConsole, sandboxDoc);
+                } else {
+                    const runner = new Function("console", userCode);
+                    runner(customConsole);
+                }
+
+                consoleBox.classList.remove("hidden");
+                if (logs.length > 0) {
+                    consoleOut.className = "font-mono text-xs text-emerald-300 whitespace-pre-wrap leading-relaxed";
+                    consoleOut.textContent = logs.join("\n");
+                } else {
+                    consoleOut.className = "font-mono text-xs text-slate-400 italic";
+                    consoleOut.textContent = "(El código se ejecutó sin errores, pero no llamó a console.log)";
+                }
+            } catch (err) {
+                consoleBox.classList.remove("hidden");
+                consoleOut.className = "font-mono text-xs text-rose-400 whitespace-pre-wrap leading-relaxed";
+                consoleOut.textContent = `❌ ${err.name}: ${err.message}`;
+            }
+        }
+
+        function clearConsole(id) {
+            document.getElementById(`console-box-${id}`).classList.add("hidden");
+        }
+
+        function resetCode(id) {
+            const item = SYLLABUS_DATA.find(i => i.id === id);
+            if (item) {
+                const textarea = document.getElementById(`code-${id}`);
+                textarea.value = item.codeExample;
+                clearConsole(id);
+                showToast("Código restaurado al original");
+            }
+        }
+
+        function copyCode(id) {
+            const textarea = document.getElementById(`code-${id}`);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand("copy");
+                showToast("Código copiado al portapapeles");
+            } catch (err) {
+                showToast("No se pudo copiar el código");
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        // ============================================================================
+        // INTERACCIÓN, BÚSQUEDA, FILTROS Y TEMA CLARO/OSCURO
+        // ============================================================================
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 2200);
+        }
+
+        function setCheatSheetMode(active) {
+            isCheatSheetActive = active;
+            const btn = document.getElementById("toggleCheatSheetBtn");
+            const mainHeading = document.getElementById("mainHeading");
+            const viewBadge = document.getElementById("viewBadge");
+
+            if (active) {
+                curriculumView.classList.add("hidden");
+                emptyState.classList.add("hidden");
+                cheatSheetView.classList.remove("hidden");
+                resultCounter.classList.add("hidden");
+                mainHeading.textContent = "Chuleta y Tablas Comparativas";
+                viewBadge.textContent = "Consulta Rápida";
+                btn.classList.add("bg-amber-500", "text-slate-950");
+                btn.classList.remove("bg-amber-500/10", "text-amber-700", "dark:text-amber-400");
+            } else {
+                cheatSheetView.classList.add("hidden");
+                curriculumView.classList.remove("hidden");
+                resultCounter.classList.remove("hidden");
+                mainHeading.textContent = "Guía de Referencia JavaScript";
+                viewBadge.textContent = currentBlockFilter === "all" ? "Temario Completo" : `Bloque ${currentBlockFilter}`;
+                btn.classList.remove("bg-amber-500", "text-slate-950");
+                btn.classList.add("bg-amber-500/10", "text-amber-700", "dark:text-amber-400");
+                renderCurriculum();
+            }
+        }
+
+        function handleNavClick(id) {
+            if (isCheatSheetActive) setCheatSheetMode(false);
+            if (currentBlockFilter !== "all" || currentSearch !== "") {
+                currentBlockFilter = "all";
+                currentSearch = "";
+                searchInput.value = "";
+                clearSearchBtn.classList.add("hidden");
+                updateBlockFilterButtons();
+                renderCurriculum();
+            }
+            closeMobileSidebar();
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+            }, 50);
+        }
+
+        function updateBlockFilterButtons() {
+            document.querySelectorAll(".block-filter-btn").forEach(btn => {
+                const isAllBtn = btn.dataset.blockFilter === "all";
+                const colSpanClass = isAllBtn ? "col-span-2 " : "";
+                if (btn.dataset.blockFilter === currentBlockFilter) {
+                    btn.className = `block-filter-btn ${colSpanClass}px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 text-left transition-all`;
+                } else {
+                    btn.className = `block-filter-btn ${colSpanClass}px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-left transition-all`;
+                }
+            });
+            if (!isCheatSheetActive) {
+                document.getElementById("viewBadge").textContent = currentBlockFilter === "all" ? "Temario Completo" : `Bloque ${currentBlockFilter}`;
+            }
+        }
+
+        // Event Listeners
+        searchInput.addEventListener("input", (e) => {
+            currentSearch = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", currentSearch.length === 0);
+            if (isCheatSheetActive) setCheatSheetMode(false);
+            renderCurriculum();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            currentSearch = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderCurriculum();
+            searchInput.focus();
+        });
+
+        document.querySelectorAll(".block-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentBlockFilter = btn.dataset.blockFilter;
+                updateBlockFilterButtons();
+                if (isCheatSheetActive) setCheatSheetMode(false);
+                else renderCurriculum();
+            });
+        });
+
+        document.getElementById("resetAllBtn").addEventListener("click", () => {
+            currentBlockFilter = "all";
+            currentSearch = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            updateBlockFilterButtons();
+            renderCurriculum();
+        });
+
+        document.getElementById("toggleCheatSheetBtn").addEventListener("click", () => {
+            setCheatSheetMode(!isCheatSheetActive);
+        });
+
+        document.getElementById("backToNotesBtn").addEventListener("click", () => {
+            setCheatSheetMode(false);
+        });
+
+        // Cambio de tema Claro / Oscuro
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+            document.documentElement.classList.toggle("dark");
+        });
+
+        // Menú móvil
+        const sidebar = document.getElementById("sidebar");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        function openMobileSidebar() {
+            sidebar.classList.remove("-translate-x-full");
+            sidebarBackdrop.classList.remove("hidden");
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add("-translate-x-full");
+            sidebarBackdrop.classList.add("hidden");
+        }
+
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+            if (sidebar.classList.contains("-translate-x-full")) openMobileSidebar();
+            else closeMobileSidebar();
+        });
+
+        sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+        // Inicialización
+        window.addEventListener("DOMContentLoaded", () => {
+            renderSidebar();
+            renderCurriculum();
+        });
+    </script>
+</body>
+</html>

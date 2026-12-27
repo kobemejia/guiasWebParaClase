@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esquema Visual JavaScript | DWEC (DAW)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Conectores visuales jerárquicos para el Mapa Mental */
+        .tree-branch {
+            position: relative;
+        }
+        .tree-branch::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 1.25rem;
+            left: 1.15rem;
+            width: 2px;
+            background: currentColor;
+            opacity: 0.28;
+            border-radius: 9999px;
+        }
+        .tree-node {
+            position: relative;
+        }
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            top: 1.35rem;
+            left: -1.35rem;
+            width: 1.15rem;
+            height: 2px;
+            background: currentColor;
+            opacity: 0.35;
+        }
+        .tree-node::after {
+            content: '';
+            position: absolute;
+            top: 1.18rem;
+            left: -0.35rem;
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 9999px;
+            background: currentColor;
+            opacity: 0.85;
+        }
+
+        /* Estilos de impresión / guardar PDF */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            .subtopic-body { display: block !important; }
+            .shadow-lg, .shadow-md, .shadow-sm { box-shadow: none !important; }
+            article, section { break-inside: avoid; }
+        }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- BARRA SUPERIOR FIJA -->
+    <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Marca -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-sm">
+                    JS
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">
+                        Esquema Visual JavaScript
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        Mapa Mental &amp; Diagramas Rápidos • DWEC (DAW)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pestañas Visuales Principales -->
+            <nav class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700/70 overflow-x-auto max-w-full">
+                <button data-tab="mindmap" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-950 text-slate-900 dark:text-amber-400 shadow-xs transition-all whitespace-nowrap">
+                    1. Mapa Mental del Temario
+                </button>
+                <button data-tab="diagrams" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all whitespace-nowrap">
+                    2. Diagramas y Árboles Visuales
+                </button>
+                <button data-tab="traps" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all whitespace-nowrap">
+                    3. Fórmulas y Trampas de Examen
+                </button>
+            </nav>
+
+            <!-- Acciones Globales: Imprimir/PDF y Tema Claro/Oscuro -->
+            <div class="flex items-center gap-2">
+                <button id="printBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors flex items-center gap-1.5" title="Imprimir o Guardar como PDF">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span class="hidden sm:inline">Imprimir / PDF</span>
+                </button>
+
+                <button id="themeToggleBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors" title="Alternar Modo Claro / Oscuro">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 1: MAPA MENTAL DEL TEMARIO                                    -->
+        <!-- ===================================================================== -->
+        <div id="tab-mindmap" class="tab-panel space-y-6">
+            
+            <!-- Barra de controles del Mapa Mental -->
+            <div class="no-print bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                <!-- Buscador en tiempo real -->
+                <div class="relative flex-1 min-w-[260px] max-w-xl">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input 
+                        type="text" 
+                        id="mindmapSearch" 
+                        placeholder="Filtrar y resaltar nodos al instante (ej. splice, dataset, toFixed, Set, ===)..." 
+                        class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-amber-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl outline-none transition-all"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
+                </div>
+
+                <!-- Leyenda de colores y controles Expandir / Colapsar -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div class="hidden xl:flex items-center gap-2 text-xs font-semibold mr-2">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">B1: Fundamentos</span>
+                        <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">B2: Nativos/BOM</span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">B3: Arrays/Objetos</span>
+                        <span class="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-500/30">B4: DOM</span>
+                    </div>
+
+                    <button id="expandAllBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/30 transition-colors">
+                        + Expandir todo
+                    </button>
+                    <button id="collapseAllBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+                        − Colapsar todo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nodo Raíz Central del Mapa Mental -->
+            <div class="flex flex-col items-center">
+                <div class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 text-white border-2 border-amber-400/80 shadow-lg text-center">
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 block">Núcleo del Lenguaje • Cliente Web</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">JAVASCRIPT ES6+ &amp; DOM (DAW)</h2>
+                </div>
+                <!-- Conector vertical desde el nodo raíz -->
+                <div class="w-0.5 h-6 bg-slate-300 dark:bg-slate-700"></div>
+                <div class="w-3/4 h-0.5 bg-slate-300 dark:bg-slate-700 rounded-full hidden lg:block"></div>
+            </div>
+
+            <!-- Grid de los 4 Bloques Jerárquicos -->
+            <div id="mindmapGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                <!-- Se renderiza dinámicamente desde JS -->
+            </div>
+
+            <!-- Estado vacío si el filtro no encuentra coincidencias -->
+            <div id="mindmapEmpty" class="hidden text-center py-14 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800">
+                <p class="text-base font-bold text-slate-700 dark:text-slate-300">No hay nodos que coincidan con tu filtro</p>
+                <p class="text-xs text-slate-500 mt-1">Prueba buscando otro método, operador o propiedad.</p>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 2: DIAGRAMAS Y ÁRBOLES VISUALES                               -->
+        <!-- ===================================================================== -->
+        <div id="tab-diagrams" class="tab-panel hidden space-y-10">
+
+            <!-- DIAGRAMA 1: ÁRBOL DOM INTERACTIVO -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-violet-500/30 overflow-hidden shadow-sm">
+                <div class="px-6 py-4 bg-violet-500/10 border-b border-violet-500/20 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Diagrama Interactivo 1 • Bloque 4</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Explorador Visual del Árbol DOM (Traversing)</h2>
+                    </div>
+                    <span class="text-xs font-medium px-3 py-1 rounded-full bg-violet-500/20 text-violet-700 dark:text-violet-300">
+                        👆 Haz clic en cualquier nodo del árbol para inspeccionar sus relaciones
+                    </span>
+                </div>
+
+                <div class="p-6 grid lg:grid-cols-12 gap-6 items-start">
+                    <!-- Representación Visual del Árbol HTML -->
+                    <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 font-mono text-xs sm:text-sm space-y-3 select-none">
+                        <!-- Nivel 0: document -->
+                        <div class="flex flex-col items-center">
+                            <button data-dom-node="document" class="dom-node-btn px-4 py-2 rounded-xl border-2 border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold shadow-xs hover:scale-105 transition-transform">
+                                document <span class="text-[10px] font-sans font-normal text-slate-400">(Nodo Raíz #9)</span>
+                            </button>
+                            <div class="w-0.5 h-4 bg-violet-400"></div>
+                            <button data-dom-node="html" class="dom-node-btn px-4 py-1.5 rounded-xl border-2 border-violet-500/60 bg-violet-500/10 text-violet-700 dark:text-violet-300 font-bold hover:scale-105 transition-transform">
+                                &lt;html&gt; <span class="text-[10px] font-sans font-normal">(documentElement)</span>
+                            </button>
+                            <div class="w-0.5 h-4 bg-violet-400"></div>
+                            <div class="w-48 h-0.5 bg-violet-400"></div>
+                        </div>
+
+                        <!-- Nivel 1: head y body -->
+                        <div class="grid grid-cols-2 gap-4 pt-1">
+                            <div class="flex flex-col items-center">
+                                <button data-dom-node="head" class="dom-node-btn px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold hover:border-violet-500 transition-all">
+                                    &lt;head&gt;
+                                </button>
+                                <div class="w-0.5 h-3 bg-slate-300 dark:bg-slate-700"></div>
+                                <button data-dom-node="title" class="dom-node-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-xs hover:border-violet-500 transition-all">
+                                    &lt;title&gt;
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <button data-dom-node="body" class="dom-node-btn px-3.5 py-1.5 rounded-xl border-2 border-violet-500/60 bg-violet-500/10 text-violet-700 dark:text-violet-300 font-bold hover:scale-105 transition-transform">
+                                    &lt;body&gt;
+                                </button>
+                                <div class="w-0.5 h-3 bg-violet-400"></div>
+                                <div class="w-36 h-0.5 bg-violet-400"></div>
+                                <div class="grid grid-cols-2 gap-2 pt-2 w-full">
+                                    <div class="flex flex-col items-center">
+                                        <button data-dom-node="header" class="dom-node-btn px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs hover:border-violet-500">
+                                            &lt;header&gt;
+                                        </button>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <button data-dom-node="wrapper" class="dom-node-btn px-2.5 py-1 rounded-lg border-2 border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-xs ring-2 ring-amber-500/30">
+                                            &lt;div#wrapper&gt;
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nivel 2: Hijos de #wrapper -->
+                        <div class="mt-4 pt-4 border-t border-dashed border-slate-300 dark:border-slate-800">
+                            <p class="text-[11px] font-sans text-center text-slate-400 mb-3">
+                                Hijos directos dentro de <code class="text-violet-400">&lt;div id="wrapper"&gt;</code> (con saltos de línea entre etiquetas):
+                            </p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                                <button data-dom-node="h1" class="dom-node-btn p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-violet-500 transition-all">
+                                    <span class="block font-bold text-violet-500">&lt;h1.title&gt;</span>
+                                    <span class="text-[10px] font-sans text-slate-400">children[0]</span>
+                                </button>
+                                <button data-dom-node="box" class="dom-node-btn p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-violet-500 transition-all">
+                                    <span class="block font-bold text-violet-500">&lt;div.box&gt;</span>
+                                    <span class="text-[10px] font-sans text-slate-400">children[1]</span>
+                                </button>
+                                <button data-dom-node="link1" class="dom-node-btn p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-violet-500 transition-all">
+                                    <span class="block font-bold text-violet-500">&lt;a.link.bold&gt;</span>
+                                    <span class="text-[10px] font-sans text-slate-400">children[2]</span>
+                                </button>
+                                <button data-dom-node="img" class="dom-node-btn p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-violet-500 transition-all">
+                                    <span class="block font-bold text-violet-500">&lt;img data-*&gt;</span>
+                                    <span class="text-[10px] font-sans text-slate-400">children[3]</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Inspección Dinámica del Nodo Seleccionado -->
+                    <div id="domInspectorPanel" class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                        <!-- Se rellena dinámicamente al hacer clic -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIAGRAMA 2: ÁRBOL DE DECISIÓN VISUAL "¿QUÉ MÉTODO DE ARRAY USO?" -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-500/30 overflow-hidden shadow-sm">
+                <div class="px-6 py-4 bg-emerald-500/10 border-b border-emerald-500/20">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Diagrama de Flujo 2 • Bloque 3</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Árbol de Decisión: ¿Qué método de Array debo elegir?</h2>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Pregunta Raíz -->
+                    <div class="flex flex-col items-center">
+                        <div class="px-5 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-sm text-center">
+                            ¿Quiero MODIFICAR el array original o crear uno NUEVO?
+                        </div>
+                        <div class="w-0.5 h-5 bg-emerald-500/50"></div>
+                        <div class="w-1/2 h-0.5 bg-emerald-500/50 hidden md:block"></div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- RAMA IZQUIERDA: MUTABLES -->
+                        <div class="rounded-2xl border-2 border-rose-500/30 bg-rose-500/5 p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs uppercase">SÍ → Métodos Mutables</span>
+                                <span class="text-xs text-rose-600 dark:text-rose-400 font-medium">Alteran el original</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs sm:text-sm">
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <p class="font-bold text-slate-900 dark:text-white mb-1.5">1. Añadir / Quitar en los extremos:</p>
+                                    <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">push() <span class="font-sans text-[11px]">final +</span></span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">pop() <span class="font-sans text-[11px]">final −</span></span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">unshift() <span class="font-sans text-[11px]">inicio +</span></span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">shift() <span class="font-sans text-[11px]">inicio −</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <p class="font-bold text-slate-900 dark:text-white mb-1.5">2. Borrar, insertar o sustituir en medio:</p>
+                                    <code class="px-2 py-1 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 font-mono text-xs block">
+                                        arr.splice(inicio, cuantosBorrar, ...nuevos)
+                                    </code>
+                                    <p class="text-[11px] text-slate-500 mt-1">Devuelve un array con los elementos eliminados.</p>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <p class="font-bold text-slate-900 dark:text-white mb-1.5">3. Ordenar, invertir o rellenar en el sitio:</p>
+                                    <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">sort((a,b) =&gt; a - b)</span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">reverse()</span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300">fill(val)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RAMA DERECHA: INMUTABLES -->
+                        <div class="rounded-2xl border-2 border-emerald-500/30 bg-emerald-500/5 p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs uppercase">NO → Métodos Inmutables</span>
+                                <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Copia / Valor nuevo</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs sm:text-sm">
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <p class="font-bold text-slate-900 dark:text-white mb-1.5">1. Filtrar o Transformar listas:</p>
+                                    <ul class="space-y-1 text-xs">
+                                        <li><code class="font-mono text-emerald-500 font-bold">filter(cond)</code> → Subconjunto que cumple (longitud &le; original).</li>
+                                        <li><code class="font-mono text-emerald-500 font-bold">map(fn)</code> → Transforma 1 a 1 (<strong>exactamente misma longitud</strong>).</li>
+                                        <li><code class="font-mono text-emerald-500 font-bold">reduce((acc, el) =&gt; ..., ini)</code> → Resume todo a <strong>1 único valor</strong>.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <p class="font-bold text-slate-900 dark:text-white mb-1.5">2. Buscar o Validar condiciones:</p>
+                                    <ul class="space-y-1 text-xs">
+                                        <li><code class="font-mono text-emerald-500 font-bold">find(cond)</code> → Primer <strong>elemento</strong> encontrado (o <code>undefined</code>).</li>
+                                        <li><code class="font-mono text-emerald-500 font-bold">findIndex(cond)</code> → Primera <strong>posición</strong> (o <code>-1</code>).</li>
+                                        <li><code class="font-mono text-emerald-500 font-bold">some(cond)</code> / <code class="font-mono text-emerald-500 font-bold">every(cond)</code> → Booleano (alguno vs todos).</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                    <p class="font-bold text-slate-900 dark:text-white mb-1.5">3. Extraer, Unir, Ordenar sin mutar o Pasar a Texto:</p>
+                                    <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">slice(ini, fin)</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">[...arr1, ...arr2]</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">toSorted()</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">toReversed()</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">join(", ")</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIAGRAMA 4: MAPA POSICIONAL DE INSERCIÓN EN EL DOM -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-violet-500/30 overflow-hidden shadow-sm">
+                <div class="px-6 py-4 bg-violet-500/10 border-b border-violet-500/20">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Diagrama Visual 4 • Bloque 4</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Mapa Posicional de Inserción en el DOM (<code>insertAdjacent*</code> vs. Métodos Directos)</h2>
+                </div>
+
+                <div class="p-6 grid lg:grid-cols-12 gap-6 items-center">
+                    <!-- Esquema Visual de Cajas -->
+                    <div class="lg:col-span-7 font-mono text-xs space-y-2 select-none">
+                        <div class="p-2.5 rounded-xl bg-amber-500/15 border border-dashed border-amber-500 text-amber-700 dark:text-amber-300 flex items-center justify-between">
+                            <span>↑ <strong>"beforebegin"</strong> &equiv; <code>nodo.before(nuevo)</code></span>
+                            <span class="font-sans text-[11px] opacity-80">Hermano anterior</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl border-2 border-violet-500 bg-violet-500/5 space-y-2.5">
+                            <div class="font-bold text-violet-600 dark:text-violet-300">&lt;div id="contenedor"&gt;</div>
+
+                            <div class="ml-4 p-2.5 rounded-xl bg-emerald-500/15 border border-dashed border-emerald-500 text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
+                                <span>↳ <strong>"afterbegin"</strong> &equiv; <code>nodo.prepend(nuevo)</code></span>
+                                <span class="font-sans text-[11px] opacity-80">Primer hijo</span>
+                            </div>
+
+                            <div class="ml-4 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-500 text-center">
+                                ... Hijos existentes del contenedor ...
+                            </div>
+
+                            <div class="ml-4 p-2.5 rounded-xl bg-emerald-500/15 border border-dashed border-emerald-500 text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
+                                <span>↳ <strong>"beforeend"</strong> &equiv; <code>nodo.append(nuevo)</code></span>
+                                <span class="font-sans text-[11px] opacity-80">Último hijo</span>
+                            </div>
+
+                            <div class="font-bold text-violet-600 dark:text-violet-300">&lt;/div&gt;</div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-amber-500/15 border border-dashed border-amber-500 text-amber-700 dark:text-amber-300 flex items-center justify-between">
+                            <span>↓ <strong>"afterend"</strong> &equiv; <code>nodo.after(nuevo)</code></span>
+                            <span class="font-sans text-[11px] opacity-80">Hermano siguiente</span>
+                        </div>
+                    </div>
+
+                    <!-- Notas de Clonación, Eliminación y Eventos -->
+                    <div class="lg:col-span-5 space-y-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                            <p class="font-bold text-slate-900 dark:text-white">🧬 Reglas de <code>cloneNode(profundo)</code></p>
+                            <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1">
+                                <li>Sin <code>true</code> clona solo la etiqueta vacía; con <code>true</code> incluye hijos.</li>
+                                <li>Elimina o cambia su <code>id</code> antes de insertarlo.</li>
+                                <li><strong>No copia eventos</strong> (<code>addEventListener</code> / <code>onclick</code>).</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                            <p class="font-bold text-slate-900 dark:text-white">🗑️ Borrado y Reemplazo</p>
+                            <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1">
+                                <li><code>el.remove()</code> vs. <code>padre.removeChild(hijo)</code></li>
+                                <li><code>el.replaceWith(nuevo)</code> (sustituye el nodo)</li>
+                                <li><code>padre.replaceChildren(nuevo)</code> (vacía y sustituye hijos)</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                            <p class="font-bold text-slate-900 dark:text-white">⚡ Clases y Eventos</p>
+                            <p class="text-slate-600 dark:text-slate-400"><code>classList.add/remove/toggle</code> gestiona clases sin pisar otras. En formularios usa siempre <code>e.preventDefault()</code> dentro de <code>addEventListener('click', ...)</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIAGRAMA 3: FLUJO DE VALIDACIÓN PROMPT() + TABLA NUMBER/PARSEINT/PARSEFLOAT -->
+            <section class="grid lg:grid-cols-12 gap-6">
+                <!-- Flujo de validación prompt() -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-amber-500/30 p-6 space-y-4 shadow-sm">
+                    <div>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Esquema de Seguridad • Bloque 1</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Validación Blindada de <code>prompt()</code></h3>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs font-mono">
+                        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-bold">
+                            let entrada = prompt("Introduce un número:");
+                        </div>
+                        <div class="text-center text-amber-500 font-bold">↓</div>
+                        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+                            <p class="font-bold text-rose-600 dark:text-rose-400 mb-1">1. ¿Pulsó Cancelar? → <code>entrada === null</code></p>
+                            <p class="font-sans text-slate-600 dark:text-slate-300">Comprobar ANTES de hacer <code>.trim()</code> o lanzará <code>TypeError</code>.</p>
+                        </div>
+                        <div class="text-center text-amber-500 font-bold">↓</div>
+                        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+                            <p class="font-bold text-rose-600 dark:text-rose-400 mb-1">2. ¿Está vacío? → <code>entrada.trim() === ""</code></p>
+                            <p class="font-sans text-slate-600 dark:text-slate-300">Evita que <code>Number("")</code> se convierta silenciosamente en <code>0</code>.</p>
+                        </div>
+                        <div class="text-center text-amber-500 font-bold">↓</div>
+                        <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+                            <p class="font-bold text-rose-600 dark:text-rose-400 mb-1">3. ¿No es número? → <code>isNaN(entrada)</code></p>
+                            <p class="font-sans text-slate-600 dark:text-slate-300">Si devuelve <code>true</code>, contiene letras o símbolos no válidos.</p>
+                        </div>
+                        <div class="text-center text-emerald-500 font-bold">↓</div>
+                        <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold text-center">
+                            ✅ Dato seguro: Number(entrada) / parseInt() / parseFloat()
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla comparativa Number() vs parseInt() vs parseFloat() -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-cyan-500/30 overflow-hidden shadow-sm flex flex-col">
+                    <div class="px-6 py-4 bg-cyan-500/10 border-b border-cyan-500/20">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Tabla Comparativa • Bloque 2</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Conversión Numérica: <code>Number()</code> vs <code>parseInt()</code> vs <code>parseFloat()</code></h3>
+                    </div>
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100 dark:bg-slate-800/80 font-mono text-slate-700 dark:text-slate-300">
+                                <tr>
+                                    <th class="px-4 py-3">Entrada</th>
+                                    <th class="px-4 py-3">Number()</th>
+                                    <th class="px-4 py-3">parseInt()</th>
+                                    <th class="px-4 py-3">parseFloat()</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs">
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">"10.6"</td><td class="px-4 py-3 text-emerald-500">10.6</td><td class="px-4 py-3">10 <span class="font-sans text-slate-400">(corta decimal)</span></td><td class="px-4 py-3 text-emerald-500">10.6</td></tr>
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">"10 20"</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3">10 <span class="font-sans text-slate-400">(hasta espacio)</span></td><td class="px-4 py-3">10</td></tr>
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">"10 casa"</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3">10 <span class="font-sans text-slate-400">(lee inicio)</span></td><td class="px-4 py-3">10</td></tr>
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">"casa 10"</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3 text-rose-500">NaN</td></tr>
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">true / false</td><td class="px-4 py-3 text-emerald-500">1 / 0</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3 text-rose-500">NaN</td></tr>
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">"" (vacío)</td><td class="px-4 py-3 text-rose-500 font-bold">0 (¡Trampa!)</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3 text-rose-500">NaN</td></tr>
+                                <tr><td class="px-4 py-3 text-amber-500 font-bold">new Date()</td><td class="px-4 py-3">ms desde 1970</td><td class="px-4 py-3 text-rose-500">NaN</td><td class="px-4 py-3 text-rose-500">NaN</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 3: FÓRMULAS Y TRAMPAS DE EXAMEN                               -->
+        <!-- ===================================================================== -->
+        <div id="tab-traps" class="tab-panel hidden space-y-6">
+            <div class="bg-rose-500/10 border border-rose-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-rose-600 dark:text-rose-400">⚠️ Radar de Trampas Clásicas de Examen (DWEC)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Los 10 errores más frecuentes que hacen fallar ejercicios prácticos y cómo evitarlos.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Trampa 1 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">Arrays • Ordenación</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #1</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white"><code>sort()</code> sin función comparadora ordena como texto</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Por defecto convierte los números a <code>String</code> y compara código UTF-16, colocando <code>100</code> antes que <code>20</code>.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ [100, 20, 5].sort() → [100, 20, 5]</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ [100, 20, 5].toSorted((a, b) =&gt; a - b) → [5, 20, 100]</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 2 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-500">Objeto Date</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #2</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Los meses en <code>Date</code> van de <code>0</code> a <code>11</code> y formato europeo falla</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Enero es <code>0</code> y Diciembre es <code>11</code>. Además, pasar <code>"20/06/2026"</code> devuelve <code>Invalid Date</code>.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ new Date("20/06/2026") → Invalid Date</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ new Date("2026-06-20") o new Date(2026, 5, 20)</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 3 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/15 text-violet-500">DOM • Colecciones</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #3</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white"><code>HTMLCollection</code> NO tiene <code>.forEach()</code></h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400"><code>getElementsByClassName()</code> y <code>children</code> devuelven una <code>HTMLCollection</code>. Llamar a <code>.forEach()</code> lanza un <code>TypeError</code>.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ document.getElementsByClassName("item").forEach(...)</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ document.querySelectorAll(".item").forEach(...) o for...of</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 4 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">Arrays • Borrado</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #4</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Usar <code>splice(indice, 1)</code> sin comprobar <code>indice !== -1</code></h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Si <code>findIndex()</code> no encuentra el elemento devuelve <code>-1</code>. Y <code>splice(-1, 1)</code> borra el <strong>último</strong> elemento del array.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ let i = arr.findIndex(...); arr.splice(i, 1);</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ if (i !== -1) arr.splice(i, 1);</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 5 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500">Entrada • prompt()</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #5</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white"><code>Number("")</code> y <code>Number("   ")</code> devuelven <code>0</code></h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Si el usuario pulsa Aceptar dejando el cuadro vacío, <code>Number()</code> devuelve <code>0</code> (cierra menús si <code>0</code> es Salir).</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ let op = Number(prompt("Opción:")); // Vacío = 0</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ if (entrada === null || entrada.trim() === "") ...</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 6 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/15 text-violet-500">DOM • Seguridad</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #6</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white"><code>innerHTML</code> interpreta etiquetas vs <code>textContent</code></h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Si insertas texto del usuario con <code>innerHTML</code>, puede ejecutar código malicioso (XSS). Usa <code>textContent</code> para texto plano.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ div.innerHTML = inputUsuario; // Riesgo XSS</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ div.textContent = inputUsuario; // Texto plano seguro</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 7 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">Arrays • Memoria</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #7</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Copiar arrays u objetos con <code>=</code> copia la referencia</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Si haces <code>let b = a</code> y modificas <code>b</code>, también estás modificando <code>a</code>.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ let copia = original; // Misma dirección de memoria</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ let copia = [...original]; // o { ...objOriginal }</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 8 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-500">Number &amp; Math</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #8</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white"><code>typeof NaN === "number"</code> y precedencia en concatenación</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Para detectar <code>NaN</code> usa <code>isNaN(x)</code>. Y al concatenar comparaciones con <code>+</code>, rodea siempre con paréntesis.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ console.log("Igual: " + a == b); // Concatena antes</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ console.log("Igual: " + (a == b));</div>
+                    </div>
+                </article>
+                <!-- Trampa 9 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/15 text-violet-500">DOM • Clonación</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #9</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white"><code>cloneNode()</code> no copia eventos ni limpia IDs duplicados</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Al clonar un elemento con <code>cloneNode(true)</code>, los <code>addEventListener</code> del original no se copian y debes cambiar su <code>id</code> antes de insertarlo.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ const clon = caja.cloneNode(true); body.append(clon);</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ clon.removeAttribute("id"); clon.addEventListener(...);</div>
+                    </div>
+                </article>
+
+                <!-- Trampa 10 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/15 text-violet-500">DOM • Formularios</span>
+                        <span class="text-xs font-mono text-slate-400">Trampa #10</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Olvidar <code>e.preventDefault()</code> al pulsar un botón en <code>&lt;form&gt;</code></h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Por defecto, un <code>&lt;button&gt;</code> dentro de un formulario envía y recarga la página, borrando todos los elementos creados dinámicamente con JS.</p>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20">❌ btn.addEventListener("click", () =&gt; ul.append(li));</div>
+                        <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">✅ btn.addEventListener("click", (e) =&gt; { e.preventDefault(); ... });</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ============================================================================
+        // 1. DATOS ESTRUCTURADOS DEL MAPA MENTAL (4 BLOQUES CODIFICADOS POR COLOR)
+        // ============================================================================
+        const MINDMAP_BLOCKS = [
+            {
+                id: "block-1",
+                number: "Bloque 1",
+                title: "Fundamentos, Operadores, Control de Flujo y Funciones",
+                theme: {
+                    border: "border-amber-500/40",
+                    headerBg: "bg-amber-500/10",
+                    badgeBg: "bg-amber-500 text-slate-950",
+                    connector: "text-amber-500",
+                    pillBg: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25"
+                },
+                branches: [
+                    {
+                        id: "b1-sintaxis",
+                        title: "1.1 Integración HTML, Entrada/Salida y Variables",
+                        summary: "Vinculación al final del body si manipula DOM. camelCase y ';'.",
+                        pills: [
+                            '<script src="app.js">',
+                            "console.log()",
+                            "alert()",
+                            "prompt() -> String|null",
+                            "isNaN()",
+                            "let (bloque)",
+                            "const (inmutable)",
+                            "typeof"
+                        ],
+                        note: "Primitivos (5): string, number, boolean, undefined, null."
+                    },
+                    {
+                        id: "b1-operadores",
+                        title: "1.2 Operadores, Identidad, Falsy y Ternario",
+                        summary: "=== compara valor y tipo; == convierte tipos antes de comparar.",
+                        pills: [
+                            "+ - * / % **",
+                            "++x / x++",
+                            "+= -= *= /= %= **=",
+                            "== vs ===",
+                            "!= vs !==",
+                            "Prioridad: ! > && > ||",
+                            "cond ? true : false"
+                        ],
+                        note: 'Valores Falsy (5): 0, null, undefined, "", NaN.'
+                    },
+                    {
+                        id: "b1-flujo",
+                        title: "1.3 Condicionales y Bucles de Iteración",
+                        summary: "for...in recorre claves de objetos; for...of recorre valores de iterables.",
+                        pills: [
+                            "if / else if / else",
+                            "switch / case / break",
+                            "for (init; cond; paso)",
+                            "while / do...while",
+                            "for (k in objeto)",
+                            "for (v of iterable)",
+                            "break / continue"
+                        ],
+                        note: "for...of NO funciona con objetos literales (lanza TypeError)."
+                    },
+                    {
+                        id: "b1-funciones",
+                        title: "1.4 Funciones, Parámetros (...rest) y Scope",
+                        summary: "Ciudadanos de primera clase; las flecha heredan 'this' exterior.",
+                        pills: [
+                            "function f() {} (hoisting)",
+                            "const f = function() {}",
+                            "const f = x => x * 2",
+                            "new Function()",
+                            "param = defecto",
+                            "arguments vs ...rest",
+                            "Scope local vs global"
+                        ],
+                        note: "Asignar variable sin let/const la vuelve global automáticamente."
+                    }
+                ]
+            },
+            {
+                id: "block-2",
+                number: "Bloque 2",
+                title: "Objetos Nativos y del Navegador (BOM)",
+                theme: {
+                    border: "border-cyan-500/40",
+                    headerBg: "bg-cyan-500/10",
+                    badgeBg: "bg-cyan-500 text-slate-950",
+                    connector: "text-cyan-500",
+                    pillBg: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/25"
+                },
+                branches: [
+                    {
+                        id: "b2-clasificacion",
+                        title: "2.1 Nativos vs. Alto Nivel (Navegador)",
+                        summary: "Nativos pertenecen al estándar JS; Alto Nivel dependen del navegador.",
+                        pills: [
+                            "Nativos: Array, String, Number, Math, Date, Set, RegExp",
+                            "Alto Nivel: window, document, navigator, location, history, screen",
+                            "new Date() (obligatorio)"
+                        ],
+                        note: "Evitar new String() / new Number(); preferir literales."
+                    },
+                    {
+                        id: "b2-string",
+                        title: "2.2 Objeto String (Inmutable, índices desde 0)",
+                        summary: "Todos los métodos devuelven una cadena nueva sin modificar la original.",
+                        pills: [
+                            ".length",
+                            "charAt()",
+                            "indexOf() / lastIndexOf()",
+                            "search() / match(/g)",
+                            "localeCompare()",
+                            "includes() / startsWith() / endsWith()",
+                            "slice(ini, fin) (admite -)",
+                            "substring() / split(sep, lim)",
+                            "trim() / concat() / repeat()",
+                            "toUpperCase() / toLowerCase()"
+                        ],
+                        note: "split() convierte String -> Array; join() convierte Array -> String."
+                    },
+                    {
+                        id: "b2-number",
+                        title: "2.3 Objeto Number y Conversión Global",
+                        summary: "toFixed/toPrecision devuelven String; Number/parseInt devuelven Number.",
+                        pills: [
+                            "num.toString(2 | 8 | 16)",
+                            "Infinity / -Infinity",
+                            "NaN / isNaN()",
+                            "Number.MAX_VALUE / MIN_VALUE",
+                            "toFixed(dec)",
+                            "toPrecision(cifras)",
+                            "toExponential(dec)",
+                            "Number() vs parseInt() vs parseFloat()"
+                        ],
+                        note: 'Number("10 casa") -> NaN | parseInt("10 casa") -> 10.'
+                    },
+                    {
+                        id: "b2-math",
+                        title: "2.4 Objeto Math (Estático, sin new)",
+                        summary: "Funciones trigonométricas trabajan en radianes: grados * Math.PI / 180.",
+                        pills: [
+                            "Math.PI / Math.E",
+                            "Math.round() (estándar)",
+                            "Math.ceil() (al alza)",
+                            "Math.floor() (a la baja)",
+                            "Math.random() [0, 1)",
+                            "Math.max(...arr) / Math.min(...arr)",
+                            "Math.pow() / Math.sqrt() / Math.abs()",
+                            "Math.sin() / Math.cos() / Math.tan()"
+                        ],
+                        note: "Entero aleatorio [0..9]: Math.floor(Math.random() * 10)."
+                    },
+                    {
+                        id: "b2-date",
+                        title: "2.5 Objeto Date (Milisegundos desde 1/1/1970 UTC)",
+                        summary: "Meses van de 0 (Enero) a 11 (Diciembre). Días semana: 0 (Dom) a 6 (Sáb).",
+                        pills: [
+                            "new Date()",
+                            'new Date("YYYY-MM-DD")',
+                            "new Date(año, mes0_11, día, h, m, s)",
+                            "getFullYear() / getMonth() / getDate() / getDay()",
+                            "setMonth() / setDate() (mutan)",
+                            'toLocaleDateString("es-ES", opts)',
+                            'toLocaleString("es-ES") / toUTCString()'
+                        ],
+                        note: 'Evitar formato europeo "DD/MM/YYYY" en constructor (Invalid Date).'
+                    }
+                ]
+            },
+            {
+                id: "block-3",
+                number: "Bloque 3",
+                title: "Objetos Literales, Arrays, Spread/Rest y Set",
+                theme: {
+                    border: "border-emerald-500/40",
+                    headerBg: "bg-emerald-500/10",
+                    badgeBg: "bg-emerald-500 text-slate-950",
+                    connector: "text-emerald-500",
+                    pillBg: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25"
+                },
+                branches: [
+                    {
+                        id: "b3-objetos",
+                        title: "3.1 Objetos Literales y Palabra Clave this",
+                        summary: "Agrupan pares clave: valor. 'this' apunta al objeto que invoca el método.",
+                        pills: [
+                            "{ clave: valor, metodo() {} }",
+                            "this.propiedad",
+                            "obj.clave vs obj[claveVar]",
+                            "Clonar/Editar: { ...obj, k: v }"
+                        ],
+                        note: "No usar arrow functions como métodos directos si necesitas 'this'."
+                    },
+                    {
+                        id: "b3-arrays-mut",
+                        title: "3.2 Arrays: Fundamentos y Métodos Mutables",
+                        summary: "Alteran directamente el array original en memoria.",
+                        pills: [
+                            "Array.isArray(arr)",
+                            "arr.at(-1) (último)",
+                            "push() / pop() (final)",
+                            "unshift() / shift() (inicio)",
+                            "splice(ini, borrar, ...nuevos)",
+                            "sort((a,b) => a - b)",
+                            "reverse() / fill()"
+                        ],
+                        note: "Clonar siempre con [...arr] o arr.slice(0), nunca con let b = a."
+                    },
+                    {
+                        id: "b3-arrays-inmut",
+                        title: "3.3 Arrays: Inmutables, Funcionales y Búsqueda",
+                        summary: "Devuelven un nuevo array o un resultado sin modificar el original.",
+                        pills: [
+                            "slice(ini, fin) / concat() / join()",
+                            "toSorted() / toReversed() (ES2023)",
+                            "forEach((el, i) => ...) -> undefined",
+                            "filter(cond) -> subconjunto",
+                            "map(fn) -> misma longitud",
+                            "reduce((acc, el) => ..., ini)",
+                            "find() -> elem | undefined",
+                            "findIndex() -> idx | -1",
+                            "some() / every() -> boolean"
+                        ],
+                        note: "Incluir siempre valorInicial (ej. 0) en reduce()."
+                    },
+                    {
+                        id: "b3-spread-set",
+                        title: "3.4 Operador (...) Spread/Rest y Objeto Set",
+                        summary: "Set almacena valores únicos sin duplicados (case-sensitive).",
+                        pills: [
+                            "Spread: [...a, ...b] / Math.max(...a)",
+                            "Rest: function(...args) / [a, ...resto]",
+                            "new Set(arrayConDuplicados)",
+                            ".size / .add() / .has()",
+                            ".delete() / .clear() / .union()",
+                            "Set -> Array: [...miSet] / Array.from()"
+                        ],
+                        note: "Truco rápido sin duplicados: [...new Set(array)]."
+                    }
+                ]
+            },
+            {
+                id: "block-4",
+                number: "Bloque 4",
+                title: "DOM Traversing, Selectores, Contenido y Atributos",
+                theme: {
+                    border: "border-violet-500/40",
+                    headerBg: "bg-violet-500/10",
+                    badgeBg: "bg-violet-500 text-white",
+                    connector: "text-violet-500",
+                    pillBg: "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25"
+                },
+                branches: [
+                    {
+                        id: "b4-nodos",
+                        title: "4.1 Nodo Raíz document y 5 Tipos de Nodos",
+                        summary: "Toda navegación parte de document. Los espacios/saltos son nodos Texto.",
+                        pills: [
+                            "document.documentElement (<html>)",
+                            "document.doctype / head / body / title",
+                            "1. Documento (#9)",
+                            "2. Elemento (#1 - etiquetas)",
+                            "3. Atributo (#2 - id, class, href)",
+                            "4. Texto (#3)",
+                            "5. Comentario (#8)"
+                        ],
+                        note: "Conocer la diferencia entre Elemento (#1) y Texto (#3) evita errores."
+                    },
+                    {
+                        id: "b4-traversing",
+                        title: "4.2 Traversing: Solo Etiquetas vs. Todos los Nodos",
+                        summary: "Usa las variantes con 'Element' para saltar nodos de texto vacíos.",
+                        pills: [
+                            "children vs childNodes",
+                            "firstElementChild vs firstChild",
+                            "lastElementChild vs lastChild",
+                            "nextElementSibling vs nextSibling",
+                            "previousElementSibling vs previousSibling",
+                            "parentElement vs parentNode",
+                            "hasChildNodes()"
+                        ],
+                        note: "html.parentNode === document | html.parentElement === null."
+                    },
+                    {
+                        id: "b4-selectores",
+                        title: "4.3 Selectores Tradicionales vs. Modernos (CSS)",
+                        summary: "HTMLCollection (viva, sin forEach) vs NodeList (estática, con forEach).",
+                        pills: [
+                            "getElementById('id')",
+                            "getElementsByClassName('clase')",
+                            "getElementsByTagName('div')",
+                            "getElementsByName('campo')",
+                            "querySelector('selectorCSS')",
+                            "querySelectorAll('selectorCSS')",
+                            "NodeList.forEach() (SÍ)"
+                        ],
+                        note: "Puedes acotar búsqueda en un contenedor: wrapper.querySelectorAll('.link')."
+                    },
+                    {
+                        id: "b4-contenido",
+                        title: "4.4 Propiedades de Contenido, Atributos y data-*",
+                        summary: "textContent es seguro (texto plano); innerHTML interpreta etiquetas.",
+                        pills: [
+                            "console.dir(el) / el.nodeName",
+                            "el.className",
+                            "innerHTML vs outerHTML vs textContent",
+                            "getAttribute() / setAttribute()",
+                            "hasAttribute() / removeAttribute()",
+                            "el.attributes",
+                            'data-clave -> el.dataset.clave'
+                        ],
+                        note: "Selector por atributo data: document.querySelector('[data-identificator=\"img\"]')."
+                    },
+                    {
+                        id: "b4-creacion",
+                        title: "4.5 Creación, Inserción, Clonación y Eliminación de Nodos",
+                        summary: "createElement crea en memoria; insertAdjacent* posiciona con precisión.",
+                        pills: [
+                            "document.createElement('tag')",
+                            "append() / appendChild() / prepend()",
+                            "before() / after() (hermanos)",
+                            "insertAdjacentHTML / Element",
+                            "beforebegin / afterbegin / beforeend / afterend",
+                            "cloneNode(true) (no copia eventos)",
+                            "remove() / removeChild()",
+                            "replaceWith() / replaceChildren()"
+                        ],
+                        note: "Al clonar con cloneNode(), quita o cambia el 'id' para evitar duplicados."
+                    },
+                    {
+                        id: "b4-eventos",
+                        title: "4.6 Estilos en Línea (style), Clases (classList) y Eventos",
+                        summary: "Propiedades CSS en camelCase y escucha de eventos con addEventListener.",
+                        pills: [
+                            "el.style.backgroundColor / fontSize",
+                            "classList.add() / remove() / toggle()",
+                            "addEventListener('click', (e) => ...)",
+                            "e.preventDefault() (evita recarga form)",
+                            "'mouseenter' / 'mouseleave'"
+                        ],
+                        note: "Usa e.preventDefault() al pulsar botones dentro de un <form> para no recargar."
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // 2. DATOS DEL EXPLORADOR INTERACTIVO DEL ÁRBOL DOM (PESTAÑA 2)
+        // ============================================================================
+        const DOM_NODE_DETAILS = {
+            document: {
+                tag: "document (Nodo Raíz #9)",
+                parentElement: "null (es la raíz del árbol)",
+                parentNode: "null",
+                children: "[<html>]",
+                firstElementChild: "<html> (document.documentElement)",
+                lastElementChild: "<html>",
+                previousElementSibling: "null",
+                nextElementSibling: "null",
+                tip: "Punto de partida obligatorio para cualquier búsqueda o navegación en el DOM."
+            },
+            html: {
+                tag: "<html> (document.documentElement)",
+                parentElement: "null (el padre no es etiqueta HTML)",
+                parentNode: "document (#9)",
+                children: "[<head>, <body>]",
+                firstElementChild: "<head>",
+                lastElementChild: "<body>",
+                previousElementSibling: "null",
+                nextElementSibling: "null",
+                tip: "¡Trampa clásica! parentNode devuelve document, pero parentElement devuelve null."
+            },
+            head: {
+                tag: "<head> (document.head)",
+                parentElement: "<html>",
+                parentNode: "<html>",
+                children: "[<title>]",
+                firstElementChild: "<title>",
+                lastElementChild: "<title>",
+                previousElementSibling: "null (es el primer hijo)",
+                nextElementSibling: "<body>",
+                tip: "Contiene metadatos, enlaces CSS y título; no se renderiza visualmente en el viewport."
+            },
+            title: {
+                tag: "<title>",
+                parentElement: "<head>",
+                parentNode: "<head>",
+                children: "[] (solo contiene un nodo Texto)",
+                firstElementChild: "null",
+                lastElementChild: "null",
+                previousElementSibling: "null",
+                nextElementSibling: "null",
+                tip: "hasChildNodes() devuelve true (tiene el nodo de texto), pero children.length es 0."
+            },
+            body: {
+                tag: "<body> (document.body)",
+                parentElement: "<html>",
+                parentNode: "<html>",
+                children: "[<header>, <div#wrapper>]",
+                firstElementChild: "<header>",
+                lastElementChild: "<div#wrapper>",
+                previousElementSibling: "<head>",
+                nextElementSibling: "null",
+                tip: "childNodes incluye también el comentario <!-- --> y los saltos de línea como nodos Texto."
+            },
+            header: {
+                tag: "<header id='cabecera'>",
+                parentElement: "<body>",
+                parentNode: "<body>",
+                children: "[]",
+                firstElementChild: "null",
+                lastElementChild: "null",
+                previousElementSibling: "null",
+                nextElementSibling: "<div#wrapper>",
+                tip: "nextSibling devolvería el salto de línea (#text); nextElementSibling salta directo a <div#wrapper>."
+            },
+            wrapper: {
+                tag: "<div id='wrapper' class='wrapper'>",
+                parentElement: "<body>",
+                parentNode: "<body>",
+                children: "[<h1.title>, <div.box>, <a.link.bold>, <img data-*>]",
+                firstElementChild: "<h1.title>",
+                lastElementChild: "<img data-*>",
+                previousElementSibling: "<header>",
+                nextElementSibling: "null",
+                tip: "Podemos buscar solo dentro de él con wrapper.querySelectorAll('.link')."
+            },
+            h1: {
+                tag: "<h1 class='title'>",
+                parentElement: "<div#wrapper>",
+                parentNode: "<div#wrapper>",
+                children: "[]",
+                firstElementChild: "null",
+                lastElementChild: "null",
+                previousElementSibling: "null (primer hijo elemento)",
+                nextElementSibling: "<div.box>",
+                tip: "title.href devuelve undefined porque <h1> no tiene atributo href; usa getAttribute()."
+            },
+            box: {
+                tag: "<div class='box'>",
+                parentElement: "<div#wrapper>",
+                parentNode: "<div#wrapper>",
+                children: "[]",
+                firstElementChild: "null",
+                lastElementChild: "null",
+                previousElementSibling: "<h1.title>",
+                nextElementSibling: "<a.link.bold>",
+                tip: "Ejemplo directo de los apuntes: desde div.box, previousElementSibling accede al <h1>."
+            },
+            link1: {
+                tag: "<a class='link bold' href='...'>",
+                parentElement: "<div#wrapper>",
+                parentNode: "<div#wrapper>",
+                children: "[]",
+                firstElementChild: "null",
+                lastElementChild: "null",
+                previousElementSibling: "<div.box>",
+                nextElementSibling: "<img data-*>",
+                tip: "Seleccionable combinando clases sin espacio: document.querySelector('.link.bold')."
+            },
+            img: {
+                tag: "<img src='...' data-identificator='img'>",
+                parentElement: "<div#wrapper>",
+                parentNode: "<div#wrapper>",
+                children: "[] (etiqueta autocerrada)",
+                firstElementChild: "null",
+                lastElementChild: "null",
+                previousElementSibling: "<a.link.bold>",
+                nextElementSibling: "null (último hijo elemento)",
+                tip: "Atributo personalizado accesible vía img.dataset.identificator o getAttribute('data-identificator')."
+            }
+        };
+
+        // ============================================================================
+        // 3. RENDERIZADO DEL MAPA MENTAL Y BÚSQUEDA EN TIEMPO REAL
+        // ============================================================================
+        const mindmapGrid = document.getElementById("mindmapGrid");
+        const mindmapEmpty = document.getElementById("mindmapEmpty");
+        const mindmapSearch = document.getElementById("mindmapSearch");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+        function highlightText(text, query) {
+            if (!query) return escapeHTML(text);
+            const safeText = escapeHTML(text);
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return safeText.replace(regex, '<mark class="bg-amber-400 text-slate-950 px-1 rounded font-bold">$1</mark>');
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function renderMindMap(query = "") {
+            const q = query.trim().toLowerCase();
+            let visibleBlocks = 0;
+
+            mindmapGrid.innerHTML = MINDMAP_BLOCKS.map(block => {
+                // Filtrar ramas si hay búsqueda
+                const matchingBranches = block.branches.filter(branch => {
+                    if (!q) return true;
+                    const haystack = [
+                        block.title,
+                        branch.title,
+                        branch.summary,
+                        branch.note,
+                        ...branch.pills
+                    ].join(" ").toLowerCase();
+                    return haystack.includes(q);
+                });
+
+                if (matchingBranches.length === 0) return "";
+                visibleBlocks++;
+
+                return `
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border-2 ${block.theme.border} shadow-sm overflow-hidden transition-all">
+                        <!-- Cabecera del Bloque -->
+                        <div class="px-5 py-3.5 ${block.theme.headerBg} border-b ${block.theme.border} flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-0.5 rounded-lg font-mono font-extrabold text-xs ${block.theme.badgeBg}">
+                                    ${block.number}
+                                </span>
+                                <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                                    ${highlightText(block.title, query.trim())}
+                                </h3>
+                            </div>
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+                                ${matchingBranches.length} nodos
+                            </span>
+                        </div>
+
+                        <!-- Árbol Jerárquico de Subtemas -->
+                        <div class="p-5 pl-10 tree-branch ${block.theme.connector} space-y-4">
+                            ${matchingBranches.map(branch => `
+                                <article class="tree-node bg-slate-50 dark:bg-slate-950/80 rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-slate-800 dark:text-slate-200 shadow-2xs">
+                                    <!-- Título colapsable del subtema -->
+                                    <button 
+                                        type="button"
+                                        onclick="toggleBranch('${branch.id}')" 
+                                        class="w-full flex items-center justify-between gap-2 text-left group"
+                                    >
+                                        <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:underline">
+                                            ${highlightText(branch.title, query.trim())}
+                                        </h4>
+                                        <span id="icon-${branch.id}" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                                            −
+                                        </span>
+                                    </button>
+
+                                    <!-- Cuerpo desplegable del nodo -->
+                                    <div id="body-${branch.id}" class="subtopic-body mt-2.5 space-y-2.5">
+                                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                            ${highlightText(branch.summary, query.trim())}
+                                        </p>
+
+                                        <!-- Pills de sintaxis exacta -->
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${branch.pills.map(pill => `
+                                                <code class="px-2 py-0.5 rounded-md font-mono text-[11px] font-medium border ${block.theme.pillBg}">
+                                                    ${highlightText(pill, query.trim())}
+                                                </code>
+                                            `).join("")}
+                                        </div>
+
+                                        <!-- Nota clave / Trampa -->
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-800">
+                                            💡 ${highlightText(branch.note, query.trim())}
+                                        </div>
+                                    </div>
+                                </article>
+                            `).join("")}
+                        </div>
+                    </section>
+                `;
+            }).join("");
+
+            mindmapEmpty.classList.toggle("hidden", visibleBlocks > 0);
+        }
+
+        function toggleBranch(branchId) {
+            const body = document.getElementById(`body-${branchId}`);
+            const icon = document.getElementById(`icon-${branchId}`);
+            if (!body || !icon) return;
+            const isHidden = body.classList.toggle("hidden");
+            icon.textContent = isHidden ? "+" : "−";
+        }
+
+        document.getElementById("expandAllBtn").addEventListener("click", () => {
+            document.querySelectorAll(".subtopic-body").forEach(el => el.classList.remove("hidden"));
+            document.querySelectorAll("[id^='icon-']").forEach(el => el.textContent = "−");
+        });
+
+        document.getElementById("collapseAllBtn").addEventListener("click", () => {
+            document.querySelectorAll(".subtopic-body").forEach(el => el.classList.add("hidden"));
+            document.querySelectorAll("[id^='icon-']").forEach(el => el.textContent = "+");
+        });
+
+        mindmapSearch.addEventListener("input", (e) => {
+            const val = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", val.length === 0);
+            renderMindMap(val);
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            mindmapSearch.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderMindMap("");
+            mindmapSearch.focus();
+        });
+
+        // ============================================================================
+        // 4. EXPLORADOR INTERACTIVO DEL ÁRBOL DOM (PESTAÑA 2)
+        // ============================================================================
+        function selectDomNode(nodeKey) {
+            const info = DOM_NODE_DETAILS[nodeKey];
+            if (!info) return;
+
+            // Resaltar visualmente el botón seleccionado
+            document.querySelectorAll(".dom-node-btn").forEach(btn => {
+                if (btn.dataset.domNode === nodeKey) {
+                    btn.classList.add("ring-2", "ring-amber-500", "border-amber-500");
+                } else {
+                    btn.classList.remove("ring-2", "ring-amber-500", "border-amber-500");
+                }
+            });
+
+            const panel = document.getElementById("domInspectorPanel");
+            panel.innerHTML = `
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <span class="text-[11px] font-mono uppercase text-violet-500 font-bold">Nodo Seleccionado</span>
+                    <h4 class="font-mono font-extrabold text-base text-slate-900 dark:text-white mt-0.5">${escapeHTML(info.tag)}</h4>
+                </div>
+
+                <div class="space-y-2 text-xs font-mono">
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">parentElement:</span>
+                        <span class="font-bold text-violet-600 dark:text-violet-400 text-right">${escapeHTML(info.parentElement)}</span>
+                    </div>
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">parentNode:</span>
+                        <span class="font-bold text-slate-700 dark:text-slate-300 text-right">${escapeHTML(info.parentNode)}</span>
+                    </div>
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">children:</span>
+                        <span class="font-bold text-emerald-600 dark:text-emerald-400 text-right">${escapeHTML(info.children)}</span>
+                    </div>
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">firstElementChild:</span>
+                        <span class="font-bold text-cyan-600 dark:text-cyan-400 text-right">${escapeHTML(info.firstElementChild)}</span>
+                    </div>
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">lastElementChild:</span>
+                        <span class="font-bold text-cyan-600 dark:text-cyan-400 text-right">${escapeHTML(info.lastElementChild)}</span>
+                    </div>
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">previousElementSibling:</span>
+                        <span class="font-bold text-amber-600 dark:text-amber-400 text-right">${escapeHTML(info.previousElementSibling)}</span>
+                    </div>
+                    <div class="flex justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-500">nextElementSibling:</span>
+                        <span class="font-bold text-amber-600 dark:text-amber-400 text-right">${escapeHTML(info.nextElementSibling)}</span>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                    💡 <strong>Apunte clave:</strong> ${escapeHTML(info.tip)}
+                </div>
+            `;
+        }
+
+        document.querySelectorAll(".dom-node-btn").forEach(btn => {
+            btn.addEventListener("click", () => selectDomNode(btn.dataset.domNode));
+        });
+
+        // ============================================================================
+        // 5. NAVEGACIÓN ENTRE PESTAÑAS, TEMA CLARO/OSCURO E IMPRESIÓN
+        // ============================================================================
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.tab;
+
+                // Actualizar estado visual de pestañas
+                document.querySelectorAll(".tab-btn").forEach(b => {
+                    if (b.dataset.tab === target) {
+                        b.className = "tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-950 text-slate-900 dark:text-amber-400 shadow-xs transition-all whitespace-nowrap";
+                    } else {
+                        b.className = "tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all whitespace-nowrap";
+                    }
+                });
+
+                // Mostrar panel correspondiente
+                document.querySelectorAll(".tab-panel").forEach(panel => {
+                    panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+                });
+            });
+        });
+
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+            document.documentElement.classList.toggle("dark");
+        });
+
+        document.getElementById("printBtn").addEventListener("click", () => {
+            window.print();
+        });
+
+        // Inicialización al cargar la página
+        window.addEventListener("DOMContentLoaded", () => {
+            renderMindMap();
+            selectDomNode("wrapper");
+        });
+    </script>
+</body>
+</html>

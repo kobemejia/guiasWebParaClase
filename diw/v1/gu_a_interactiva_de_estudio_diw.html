@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Estudio: Diseño de Interfaces Web (DIW)</title>
+    <!-- Tailwind CSS para utilidades de layout y tipografía moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configuración de Tailwind para habilitar modo oscuro por clase y paleta personalizada
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        diw: {
+                            green: '#085E2C',      // Verde oscuro acento (Reloj Climático)
+                            navy: '#23346C',       // Azul marino cabecera/nav
+                            blue: '#344DA1',       // Azul interactivo enlaces/hover
+                            mint: '#EFF9F0',       // Verde muy claro fondos suaves
+                            gray: '#676767',       // Gris neutro textos secundarios
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados y animaciones CSS3 para las demos interactivas */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animación de scrollbar discreta */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+
+        /* Clases para el Laboratorio de Selectores */
+        .selector-match {
+            outline: 3px solid #085E2C !important;
+            background-color: #d1fae5 !important;
+            color: #064e3b !important;
+            border-radius: 4px;
+            transition: all 0.25s ease;
+        }
+        .dark .selector-match {
+            outline: 3px solid #34d399 !important;
+            background-color: #064e3b !important;
+            color: #ecfdf5 !important;
+        }
+
+        /* Animaciones CSS3 de demostración */
+        @keyframes demoParpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        @keyframes demoLatido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .anim-parpadeo {
+            animation: demoParpadeo 1.6s infinite ease-in-out;
+        }
+        .anim-latido {
+            animation: demoLatido 1.4s infinite ease-in-out;
+        }
+        .anim-paused {
+            animation-play-state: paused !important;
+        }
+
+        /* Estilos del Formulario Validado (Demo Bloque 5 y Ejercicio 4) */
+        .diw-input-demo {
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .diw-input-demo:focus {
+            background-color: #f0f4ff;
+        }
+        .dark .diw-input-demo:focus {
+            background-color: #1e293b;
+        }
+        .diw-input-demo:focus:valid {
+            border-color: #16a34a !important;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+        }
+        .diw-input-demo:focus:invalid {
+            border-color: #dc2626 !important;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        /* Estilos fieles al Ejercicio 1 de clase */
+        .ej1-btn {
+            background-color: navy;
+            color: yellow;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            border: none;
+            width: 160px;
+            padding: 10px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .ej1-btn:hover {
+            background-color: yellow;
+            color: navy;
+        }
+
+        /* Estilos fieles al Ejercicio 2 de clase (Dado) */
+        .ej2-dado {
+            width: 160px;
+            height: 160px;
+            border: 3px solid #1e293b;
+            border-radius: 15px;
+            position: relative;
+            background-color: #ffffff;
+            margin: 0 auto;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+        .ej2-punto {
+            width: 26px;
+            height: 26px;
+            background-color: #0f172a;
+            border-radius: 50%;
+            position: absolute;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        /* Posiciones exactas del dado */
+        .p-tl { top: 18px; left: 18px; }
+        .p-tr { top: 18px; right: 18px; }
+        .p-ml { top: 50%; left: 18px; transform: translateY(-50%); }
+        .p-mr { top: 50%; right: 18px; transform: translateY(-50%); }
+        .p-bl { bottom: 18px; left: 18px; }
+        .p-br { bottom: 18px; right: 18px; }
+        .p-c  { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        /* Estilos del Ejercicio 3 */
+        .ej3-hide {
+            display: none;
+        }
+        .ej3-circulo {
+            width: 80px;
+            height: 80px;
+            background-color: #2563eb;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .ej3-circulo:hover {
+            transform: scale(1.08);
+            background-color: #1d4ed8;
+        }
+
+        /* Estilos del Ejercicio 4 */
+        .ej4-tarjeta {
+            max-width: 580px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            background: linear-gradient(135deg, #23346C 0%, #344DA1 55%, #085E2C 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(35, 52, 108, 0.3);
+        }
+        .ej4-etiqueta {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background-color: #facc15;
+            color: #0f172a;
+            font-weight: bold;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            animation: demoParpadeo 1.8s infinite;
+        }
+        .ej4-boton {
+            display: inline-block;
+            background-color: #EFF9F0;
+            color: #085E2C;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .ej4-boton:hover {
+            background-color: #ffffff;
+            transform: scale(1.1);
+        }
+        .ej4-caja-proy {
+            display: inline-block;
+            width: 30%;
+            min-width: 100px;
+            margin: 4px;
+            padding: 14px 8px;
+            border: 2px solid #23346C;
+            border-radius: 8px;
+            background-color: #EFF9F0;
+            color: #23346C;
+            font-weight: bold;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .ej4-caja-proy:hover {
+            transform: rotate(2deg);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+        }
+        .dark .ej4-caja-proy {
+            background-color: #1e293b;
+            border-color: #60a5fa;
+            color: #EFF9F0;
+        }
+
+        /* Patrón geométrico CSS puro (UT2 Parte 2) */
+        .patron-css3 {
+            background:
+                radial-gradient(circle at 0% 50%, rgba(96, 16, 48, 0) 9px, #613 10px, rgba(96, 16, 48, 0) 11px) 0px 10px,
+                radial-gradient(at 100% 100%, rgba(96, 16, 48, 0) 9px, #613 10px, rgba(96, 16, 48, 0) 11px),
+                #8a3;
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+    <!-- Notificación Toast para copiar código / HEX -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-diw-green text-white px-5 py-3 rounded-xl shadow-lg font-medium flex items-center gap-2 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-msg">¡Copiado al portapapeles!</span>
+    </div>
+
+    <!-- Barra Superior (Header) -->
+    <header class="sticky top-0 z-40 bg-diw-navy text-white shadow-md">
+        <div class="flex items-center justify-between px-4 lg:px-6 h-16">
+            <!-- Botón menú móvil + Título -->
+            <div class="flex items-center gap-3">
+                <button id="menu-toggle" class="lg:hidden p-2 rounded-lg hover:bg-diw-blue focus:outline-none" aria-label="Abrir menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <a href="#inicio" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-diw-green text-white font-extrabold text-sm">DIW</span>
+                    <span class="hidden sm:inline">Guía Interactiva de Estudio</span>
+                    <span class="sm:hidden">Guía DIW</span>
+                </a>
+            </div>
+
+            <!-- Buscador rápido + Toggle Modo Oscuro -->
+            <div class="flex items-center gap-3 flex-1 justify-end max-w-md ml-4">
+                <div class="relative w-full max-w-xs">
+                    <svg class="w-4 h-4 text-slate-300 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input id="global-search" type="text" placeholder="Buscar tema o propiedad..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-white/10 text-white placeholder-slate-300 border border-white/20 text-sm focus:outline-none focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 transition-colors">
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-lg bg-white/10 hover:bg-diw-blue transition-colors" title="Alternar modo claro/oscuro" aria-label="Cambiar tema">
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal: Sidebar Fija + Contenido -->
+    <div class="flex min-h-[calc(100vh-4rem)]">
+        <!-- Overlay móvil para cerrar sidebar -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+        <!-- Barra Lateral de Navegación -->
+        <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 w-72 h-[calc(100vh-4rem)] bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-diw-gray dark:text-slate-400 px-3 mb-2">Índice del Temario</p>
+            <nav class="space-y-1 text-sm font-medium" id="sidebar-nav">
+                <a href="#inicio" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-diw-green"></span>
+                    Inicio y Erratas
+                </a>
+                <a href="#bloque1" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-diw-mint text-diw-green dark:bg-slate-700 dark:text-emerald-400">B1</span>
+                    Planificación y Guía de Estilos
+                </a>
+                <a href="#bloque2" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-diw-mint text-diw-green dark:bg-slate-700 dark:text-emerald-400">B2</span>
+                    Cascada y Selectores CSS3
+                </a>
+                <a href="#bloque3" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-diw-mint text-diw-green dark:bg-slate-700 dark:text-emerald-400">B3</span>
+                    Box Model, Bordes y Fondos
+                </a>
+                <a href="#bloque4" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-diw-mint text-diw-green dark:bg-slate-700 dark:text-emerald-400">B4</span>
+                    Posicionamiento y Layout
+                </a>
+                <a href="#bloque5" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-diw-mint text-diw-green dark:bg-slate-700 dark:text-emerald-400">B5</span>
+                    Efectos CSS3 y Animaciones
+                </a>
+                <a href="#bloque6" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-diw-navy dark:text-slate-200 hover:bg-diw-mint hover:text-diw-green dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-diw-navy text-white dark:bg-blue-600">B6</span>
+                    Ejercicios Resueltos (4)
+                </a>
+            </nav>
+
+            <!-- Leyenda cromática Reloj Climático -->
+            <div class="mt-8 p-3.5 rounded-xl bg-diw-mint dark:bg-slate-700/50 border border-emerald-100 dark:border-slate-600">
+                <p class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">Paleta del Caso Práctico</p>
+                <p class="text-xs text-diw-gray dark:text-slate-300 leading-relaxed">Inspirada en <strong>Reloj Climático</strong>: contraste alto y descanso visual para estudiar.</p>
+                <div class="flex gap-1.5 mt-2.5">
+                    <span class="w-5 h-5 rounded-full bg-diw-green border border-white" title="#085E2C"></span>
+                    <span class="w-5 h-5 rounded-full bg-diw-navy border border-white" title="#23346C"></span>
+                    <span class="w-5 h-5 rounded-full bg-diw-blue border border-white" title="#344DA1"></span>
+                    <span class="w-5 h-5 rounded-full bg-diw-mint border border-slate-300" title="#EFF9F0"></span>
+                    <span class="w-5 h-5 rounded-full bg-diw-gray border border-white" title="#676767"></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área de Contenido Principal -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto w-full space-y-14">
+
+            <!-- =================================================================== -->
+            <!-- SECCIÓN 0: INICIO / PANEL DE CONTROL Y ERRATAS                       -->
+            <!-- =================================================================== -->
+            <section id="inicio" class="doc-section scroll-mt-20">
+                <div class="bg-gradient-to-br from-diw-navy via-diw-blue to-diw-green text-white rounded-2xl p-6 sm:p-10 shadow-lg mb-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-3">UT1 & UT2 · HTML5 + CSS3</span>
+                    <h1 class="text-2xl sm:text-4xl font-bold leading-tight mb-3">Guía Interactiva de Estudio: Diseño de Interfaces Web (DIW)</h1>
+                    <p class="text-slate-100 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        Repasa de forma visual y práctica todo el temario de clase: planificación de interfaces, fundamentos y cascada de CSS3, modelo de caja, posicionamiento, efectos avanzados y los ejercicios resueltos con vista en vivo.
+                    </p>
+                </div>
+
+                <!-- Grid de tarjetas navegables de los 6 bloques -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                    <a href="#bloque1" class="group p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-diw-green dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">BLOQUE 1 · UT1</div>
+                        <h3 class="font-bold text-diw-navy dark:text-white group-hover:text-diw-blue dark:group-hover:text-blue-400 mb-1">Planificación y Guía de Estilos</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-400">Wireframe, Mockup, Prototipo, herramientas y caso Reloj Climático.</p>
+                    </a>
+                    <a href="#bloque2" class="group p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-diw-green dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">BLOQUE 2 · UT2 Parte 1</div>
+                        <h3 class="font-bold text-diw-navy dark:text-white group-hover:text-diw-blue dark:group-hover:text-blue-400 mb-1">Cascada y Selectores</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-400">Sintaxis, prioridad, laboratorio de selectores, pseudo-clases (LVHA) y herencia.</p>
+                    </a>
+                    <a href="#bloque3" class="group p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-diw-green dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">BLOQUE 3</div>
+                        <h3 class="font-bold text-diw-navy dark:text-white group-hover:text-diw-blue dark:group-hover:text-blue-400 mb-1">Box Model, Bordes y Fondos</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-400">Simulador interactivo de caja, border-image, colores, fondos y @font-face.</p>
+                    </a>
+                    <a href="#bloque4" class="group p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-diw-green dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">BLOQUE 4</div>
+                        <h3 class="font-bold text-diw-navy dark:text-white group-hover:text-diw-blue dark:group-hover:text-blue-400 mb-1">Posicionamiento y Layout</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-400">Display, none vs hidden, position, z-index, float, clear y overflow.</p>
+                    </a>
+                    <a href="#bloque5" class="group p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-diw-green dark:hover:border-emerald-400 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">BLOQUE 5 · UT2 Parte 2</div>
+                        <h3 class="font-bold text-diw-navy dark:text-white group-hover:text-diw-blue dark:group-hover:text-blue-400 mb-1">Efectos CSS3 y Animaciones</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-400">Sombras, gradientes, transformaciones, @keyframes, formularios y prefijos.</p>
+                    </a>
+                    <a href="#bloque6" class="group p-5 rounded-xl bg-diw-mint dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 hover:border-diw-green shadow-sm hover:shadow-md transition-all">
+                        <div class="text-xs font-bold text-diw-green dark:text-emerald-400 mb-1">BLOQUE 6 · PRÁCTICA</div>
+                        <h3 class="font-bold text-diw-navy dark:text-white group-hover:text-diw-green mb-1">Ejercicios Resueltos</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-300">Botones, dado con position, toggle JS y tarjeta animada con vista en vivo.</p>
+                    </a>
+                </div>
+
+                <!-- Sección destacada de Erratas Corregidas -->
+                <div class="rounded-2xl border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/30 p-6 shadow-sm">
+                    <h2 class="text-lg font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2 mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Erratas corregidas respecto a los apuntes de clase (PDFs originales)
+                    </h2>
+                    <ul class="space-y-2.5 text-sm text-amber-950 dark:text-amber-100 list-disc pl-5">
+                        <li><strong>Selector universal:</strong> En el PDF aparece sin asterisco. La sintaxis correcta es añadir <code>*</code> delante: <code class="bg-amber-200/70 dark:bg-amber-900 px-1.5 py-0.5 rounded font-mono text-xs">* { border: 1px solid black; }</code>.</li>
+                        <li><strong>Cascada <code>&lt;style&gt;</code> vs <code>&lt;link&gt;</code>:</strong> No siempre gana <code>&lt;style&gt;</code>. Ambos tienen la misma prioridad de origen; a igual especificidad, <strong>gana el que aparezca último en el <code>&lt;head&gt;</code></strong>.</li>
+                        <li><strong>Gradientes:</strong> Se aplican con <code class="bg-amber-200/70 dark:bg-amber-900 px-1.5 py-0.5 rounded font-mono text-xs">background</code> o <code class="bg-amber-200/70 dark:bg-amber-900 px-1.5 py-0.5 rounded font-mono text-xs">background-image</code>, <strong>NO</strong> con <code>background-color</code> (los gradientes se tratan como imágenes de fondo).</li>
+                        <li><strong>Erratas tipográficas corregidas en los PDFs:</strong>
+                            <code>text-transform</code> (no <em>text-trasform</em>),
+                            <code>max-height</code> (no <em>max-heigth</em>),
+                            <code>border-style: groove</code> (no <em>grrobe</em>),
+                            <code>justify</code> (no <em>justity</em>).
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- =================================================================== -->
+            <!-- BLOQUE 1: PLANIFICACIÓN DE INTERFACES Y GUÍA DE ESTILOS (UT1)        -->
+            <!-- =================================================================== -->
+            <section id="bloque1" class="doc-section scroll-mt-20 space-y-8">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-diw-green dark:text-emerald-400">Bloque 1 · UT1</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-diw-navy dark:text-white mt-1">Planificación de Interfaces y Guía de Estilos</h2>
+                </div>
+
+                <!-- Selector interactivo de las 3 Fases -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-diw-navy dark:text-white mb-4">1.1 Fases en el Desarrollo de Interfaces</h3>
+                    <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+                        <button onclick="switchPhase('wireframe')" id="tab-wireframe" class="phase-tab px-4 py-2 rounded-lg text-sm font-semibold bg-diw-navy text-white transition-colors">1. Wireframe (Baja Fidelidad)</button>
+                        <button onclick="switchPhase('mockup')" id="tab-mockup" class="phase-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200 hover:bg-diw-mint transition-colors">2. Mockup (Media/Alta)</button>
+                        <button onclick="switchPhase('prototipo')" id="tab-prototipo" class="phase-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200 hover:bg-diw-mint transition-colors">3. Prototipo (Interactivo)</button>
+                    </div>
+
+                    <div id="phase-content" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <!-- Texto descriptivo dinámico -->
+                        <div id="phase-text" class="space-y-3 text-sm leading-relaxed">
+                            <div class="inline-block px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-700 text-xs font-bold text-diw-navy dark:text-slate-200">Esquemático e incoloro</div>
+                            <p><strong>Propósito:</strong> Representación esquemática e incolora de la interfaz.</p>
+                            <p><strong>Objetivo:</strong> Definir la arquitectura de información, jerarquía de contenido y distribución espacial (<em>layout</em>) sin distraer con elementos estéticos.</p>
+                        </div>
+                        <!-- Mini-diagrama visual evolutivo -->
+                        <div id="phase-visual" class="p-5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center">
+                            <!-- Wireframe SVG/HTML -->
+                            <div class="w-full max-w-xs border-2 border-dashed border-slate-400 bg-white dark:bg-slate-800 p-4 rounded-lg space-y-3">
+                                <div class="w-full h-24 border-2 border-slate-400 flex items-center justify-center text-slate-400 font-mono text-xs relative">
+                                    [ Imagen X ]
+                                </div>
+                                <div class="h-4 w-3/4 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                <div class="space-y-1.5">
+                                    <div class="h-2.5 w-full bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                    <div class="h-2.5 w-5/6 bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                </div>
+                                <div class="h-8 w-28 border-2 border-slate-500 rounded flex items-center justify-center text-xs font-mono text-slate-600 dark:text-slate-300">Botón</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matriz Comparativa de Herramientas con Filtro -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-lg font-bold text-diw-navy dark:text-white">1.2 Matriz Comparativa de Herramientas</h3>
+                        <input id="tool-filter" type="text" placeholder="Filtrar herramienta o licencia..." class="px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-diw-blue">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-diw-navy text-white">
+                                    <th class="p-3 rounded-tl-lg">Herramienta</th>
+                                    <th class="p-3">Entornos de Uso</th>
+                                    <th class="p-3">Plataforma</th>
+                                    <th class="p-3">Licencia</th>
+                                    <th class="p-3 rounded-tr-lg">Ventajas Técnicas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tools-tbody" class="divide-y divide-slate-200 dark:divide-slate-700">
+                                <!-- Se llena dinámicamente con JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Caso Práctico: Reloj Climático -->
+                <div class="bg-diw-mint dark:bg-slate-800 rounded-2xl border border-emerald-200 dark:border-slate-700 p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-diw-green dark:text-emerald-400 mb-2">1.3 Caso Práctico: Guía de Estilos "Reloj Climático"</h3>
+                    <p class="text-sm text-diw-gray dark:text-slate-300 mb-5">Objetivo: Sensibilizar sobre la urgencia del cambio climático mostrando en tiempo real el tiempo restante para no superar los 1,5 °C. <em>(Haz clic en cualquier color para copiar su HEX).</em></p>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+                        <button onclick="copyText('#085E2C')" class="text-left rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600 hover:scale-105 transition-transform bg-white dark:bg-slate-900">
+                            <div class="h-14" style="background-color:#085E2C"></div>
+                            <div class="p-2.5">
+                                <div class="font-mono text-xs font-bold">#085E2C</div>
+                                <div class="text-[11px] text-diw-gray dark:text-slate-400">Header / Acento</div>
+                            </div>
+                        </button>
+                        <button onclick="copyText('#23346C')" class="text-left rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600 hover:scale-105 transition-transform bg-white dark:bg-slate-900">
+                            <div class="h-14" style="background-color:#23346C"></div>
+                            <div class="p-2.5">
+                                <div class="font-mono text-xs font-bold">#23346C</div>
+                                <div class="text-[11px] text-diw-gray dark:text-slate-400">Footer / Nav</div>
+                            </div>
+                        </button>
+                        <button onclick="copyText('#344DA1')" class="text-left rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600 hover:scale-105 transition-transform bg-white dark:bg-slate-900">
+                            <div class="h-14" style="background-color:#344DA1"></div>
+                            <div class="p-2.5">
+                                <div class="font-mono text-xs font-bold">#344DA1</div>
+                                <div class="text-[11px] text-diw-gray dark:text-slate-400">Enlaces / :hover</div>
+                            </div>
+                        </button>
+                        <button onclick="copyText('#EFF9F0')" class="text-left rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600 hover:scale-105 transition-transform bg-white dark:bg-slate-900">
+                            <div class="h-14 border-b border-slate-200" style="background-color:#EFF9F0"></div>
+                            <div class="p-2.5">
+                                <div class="font-mono text-xs font-bold">#EFF9F0</div>
+                                <div class="text-[11px] text-diw-gray dark:text-slate-400">Fondo suave</div>
+                            </div>
+                        </button>
+                        <button onclick="copyText('#676767')" class="text-left rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600 hover:scale-105 transition-transform bg-white dark:bg-slate-900">
+                            <div class="h-14" style="background-color:#676767"></div>
+                            <div class="p-2.5">
+                                <div class="font-mono text-xs font-bold">#676767</div>
+                                <div class="text-[11px] text-diw-gray dark:text-slate-400">Texto secundario</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                        <div class="text-xs font-bold uppercase text-diw-gray dark:text-slate-400">Jerarquía Tipográfica: Noto Sans</div>
+                        <p class="text-xl font-bold text-diw-navy dark:text-white">Titulares (&lt;h1&gt;, &lt;h2&gt;) — Noto Sans Bold</p>
+                        <p class="text-base font-medium text-diw-blue dark:text-blue-400">Subtítulos (&lt;h3&gt;) — Noto Sans Medium</p>
+                        <p class="text-sm font-normal text-diw-gray dark:text-slate-300">Cuerpo de texto (&lt;p&gt;) — Noto Sans Regular para máxima legibilidad en pantallas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================== -->
+            <!-- BLOQUE 2: FUNDAMENTOS DE CSS3, CASCADA Y SELECTORES (UT2 PARTE 1)   -->
+            <!-- =================================================================== -->
+            <section id="bloque2" class="doc-section scroll-mt-20 space-y-8">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-diw-green dark:text-emerald-400">Bloque 2 · UT2 Parte 1</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-diw-navy dark:text-white mt-1">Fundamentos de CSS3, Cascada y Selectores</h2>
+                </div>
+
+                <!-- Sintaxis y Cascada -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h3 class="font-bold text-diw-navy dark:text-white mb-3">2.1 Sintaxis Base</h3>
+                        <p class="text-sm text-diw-gray dark:text-slate-300 mb-3">Una regla consta de un <strong>selector</strong> y un bloque de <strong>declaraciones</strong> (<code>propiedad: valor;</code>) entre llaves.</p>
+                        <div class="relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>/* Comentario en CSS */
+h1 {
+  color: #23346C;       /* propiedad: valor; */
+  text-align: center;
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h3 class="font-bold text-diw-navy dark:text-white mb-3">2.2 Prioridad de Cascada</h3>
+                        <div class="p-3 rounded-lg bg-diw-mint dark:bg-slate-700 text-xs font-mono font-bold text-center text-diw-green dark:text-emerald-300 mb-3">
+                            style="" (En línea) &gt; &lt;style&gt; / &lt;link&gt; (por orden y especificidad)
+                        </div>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 leading-relaxed mb-3">
+                            Cuando se vinculan hojas externas (<code>&lt;link&gt;</code>) e internas (<code>&lt;style&gt;</code>), comparten el mismo nivel de origen: <strong>a igual especificidad gana la que aparezca más abajo en el HTML</strong>.
+                        </p>
+                        <code class="block text-xs bg-slate-100 dark:bg-slate-900 p-2 rounded font-mono">@import url("colores.css");</code>
+                    </div>
+                </div>
+
+                <!-- Laboratorio Interactivo de Selectores -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <h3 class="text-lg font-bold text-diw-navy dark:text-white mb-2">2.3 Laboratorio Interactivo de Selectores</h3>
+                    <p class="text-sm text-diw-gray dark:text-slate-300 mb-4">Pulsa un botón o escribe tu propio selector para ver en tiempo real qué elementos del DOM coinciden:</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4" id="selector-buttons">
+                        <button onclick="testSelector('*')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">*</button>
+                        <button onclick="testSelector('p')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">p</button>
+                        <button onclick="testSelector('.destacar')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">.destacar</button>
+                        <button onclick="testSelector('#titulo-lab')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">#titulo-lab</button>
+                        <button onclick="testSelector('img[alt]')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">img[alt]</button>
+                        <button onclick="testSelector('a[href^=&quot;mailto:&quot;]')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">a[href^="mailto:"]</button>
+                        <button onclick="testSelector('a[href$=&quot;.pdf&quot;]')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">a[href$=".pdf"]</button>
+                        <button onclick="testSelector('a[href*=&quot;daw&quot;]')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">a[href*="daw"]</button>
+                        <button onclick="testSelector('p a')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">p a</button>
+                        <button onclick="testSelector('p > a')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">p &gt; a</button>
+                        <button onclick="testSelector('h1 + h2')" class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-green hover:text-white transition-colors">h1 + h2</button>
+                        <button onclick="testSelector('')" class="px-2.5 py-1 text-xs font-semibold rounded bg-red-100 text-red-700 hover:bg-red-600 hover:text-white transition-colors">Limpiar</button>
+                    </div>
+
+                    <div class="flex items-center gap-2 mb-4">
+                        <input id="custom-selector" type="text" placeholder="Ej: div p, h1 + h2, .destacar" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-mono text-sm">
+                        <button onclick="testSelector(document.getElementById('custom-selector').value)" class="px-4 py-1.5 rounded-lg bg-diw-blue text-white text-sm font-semibold hover:bg-diw-navy transition-colors">Probar</button>
+                    </div>
+
+                    <!-- Contenedor HTML de prueba -->
+                    <div id="selector-sandbox" class="p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 space-y-2.5 text-sm">
+                        <h1 id="titulo-lab" class="text-lg font-bold p-1">Título Principal (&lt;h1 id="titulo-lab"&gt;)</h1>
+                        <h2 class="text-base font-semibold p-1">Subtítulo adyacente (&lt;h2&gt; hermano de h1)</h2>
+                        <p class="p-1">Párrafo normal con un <a href="mailto:profe@ejemplo.com" class="underline text-diw-blue dark:text-blue-400">enlace mailto:</a> hijo directo.</p>
+                        <div class="p-2 border border-slate-300 dark:border-slate-700 rounded">
+                            <p class="destacar p-1">Párrafo con clase <code>.destacar</code> y un <span><a href="apuntes.pdf" class="underline text-diw-blue dark:text-blue-400">enlace .pdf</a></span> dentro de un &lt;span&gt;.</p>
+                        </div>
+                        <div class="flex items-center gap-3 p-1">
+                            <a href="https://instituto.es/daw-info" class="underline text-diw-blue dark:text-blue-400">Enlace que contiene "daw"</a>
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='28'><rect width='64' height='28' rx='4' fill='%2323346C'/><text x='50%' y='55%' font-size='10' fill='white' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'>img[alt]</text></svg>" alt="Etiqueta de ejemplo" class="rounded">
+                        </div>
+                    </div>
+                    <p id="selector-status" class="mt-2 text-xs text-diw-gray dark:text-slate-400 font-mono">Esperando selector...</p>
+                </div>
+
+                <!-- Pseudo-clases (LVHA + Cebra) y Pseudo-elementos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-diw-navy dark:text-white">2.4 Pseudo-clases (LVHA y Tabla Cebra)</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-300">Orden obligatorio en enlaces para evitar sobrescrituras: <strong>:link → :visited → :hover → :active</strong>.</p>
+                        <table class="w-full text-xs border border-slate-200 dark:border-slate-700 rounded overflow-hidden">
+                            <thead>
+                                <tr class="bg-diw-navy text-white"><th class="p-2 text-left">Selector</th><th class="p-2 text-left">Efecto</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="odd:bg-white even:bg-diw-mint dark:odd:bg-slate-800 dark:even:bg-slate-700"><td class="p-2 font-mono">tr:nth-child(odd)</td><td class="p-2">Fila impar</td></tr>
+                                <tr class="odd:bg-white even:bg-diw-mint dark:odd:bg-slate-800 dark:even:bg-slate-700"><td class="p-2 font-mono">tr:nth-child(even)</td><td class="p-2">Fila par (estilo cebra)</td></tr>
+                                <tr class="odd:bg-white even:bg-diw-mint dark:odd:bg-slate-800 dark:even:bg-slate-700"><td class="p-2 font-mono">input:focus</td><td class="p-2">Cuando el campo tiene el foco</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                        <h3 class="font-bold text-diw-navy dark:text-white">Pseudo-elementos (<code>::</code>)</h3>
+                        <p class="text-sm text-diw-gray dark:text-slate-300 first-letter:text-4xl first-letter:font-bold first-letter:text-diw-green first-letter:float-left first-letter:mr-2 first-letter:leading-none hover:first-letter:text-diw-blue">
+                            Este párrafo aplica <code>::first-letter</code> para destacar la letra capital en verde oscuro, y cambia a azul al pasar el ratón con <code>:hover::first-letter</code>. También existe <code>::first-line</code> para estilizar la primera línea.
+                        </p>
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-xs space-y-1">
+                            <p class="font-bold text-diw-navy dark:text-white">Buenas prácticas CSS:</p>
+                            <p class="text-diw-gray dark:text-slate-400">• Usar comentarios y nombres semánticos en minúsculas con guiones.<br>• Agrupar selectores iguales y definir etiquetas al inicio.<br>• Recordar que <code>border</code> no se hereda (tipografía y color sí).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================== -->
+            <!-- BLOQUE 3: MODELO DE CAJA, BORDES, COLOR Y FONDOS                     -->
+            <!-- =================================================================== -->
+            <section id="bloque3" class="doc-section scroll-mt-20 space-y-8">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-diw-green dark:text-emerald-400">Bloque 3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-diw-navy dark:text-white mt-1">Modelo de Caja (Box Model), Bordes y Fondos</h2>
+                </div>
+
+                <!-- Simulador Interactivo del Box Model -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <h3 class="text-lg font-bold text-diw-navy dark:text-white">3.1 Simulador Interactivo del Box Model</h3>
+                        <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer bg-diw-mint dark:bg-slate-700 px-3 py-1.5 rounded-lg">
+                            <span>box-sizing:</span>
+                            <select id="bm-sizing" onchange="updateBoxModel()" class="bg-transparent font-mono text-diw-green dark:text-emerald-400 focus:outline-none">
+                                <option value="content-box">content-box</option>
+                                <option value="border-box">border-box</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <!-- Controles deslizantes -->
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-1"><span>width</span><span id="val-width">200px</span></div>
+                                <input id="bm-width" type="range" min="100" max="300" value="200" oninput="updateBoxModel()" class="w-full accent-diw-blue">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-1"><span>height</span><span id="val-height">100px</span></div>
+                                <input id="bm-height" type="range" min="60" max="160" value="100" oninput="updateBoxModel()" class="w-full accent-diw-blue">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-1"><span>padding</span><span id="val-padding">20px</span></div>
+                                <input id="bm-padding" type="range" min="0" max="40" value="20" oninput="updateBoxModel()" class="w-full accent-emerald-600">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-1"><span>border</span><span id="val-border">6px</span></div>
+                                <input id="bm-border" type="range" min="0" max="20" value="6" oninput="updateBoxModel()" class="w-full accent-amber-500">
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-mono text-xs mb-1"><span>margin</span><span id="val-margin">15px</span></div>
+                                <input id="bm-margin" type="range" min="0" max="35" value="15" oninput="updateBoxModel()" class="w-full accent-orange-500">
+                            </div>
+                            <!-- Resultados numéricos -->
+                            <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1">
+                                <div>Ancho Total Visible: <span id="bm-total-w" class="text-emerald-400 font-bold">252px</span></div>
+                                <div>Alto Total Visible: <span id="bm-total-h" class="text-emerald-400 font-bold">152px</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Diagrama visual concéntrico -->
+                        <div class="flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 rounded-xl overflow-auto min-h-[280px]">
+                            <div id="bm-margin-box" class="bg-orange-200/80 dark:bg-orange-900/50 border border-dashed border-orange-500 relative transition-all" style="padding:15px;">
+                                <span class="absolute top-0.5 left-1 text-[9px] font-bold text-orange-800 dark:text-orange-200 uppercase">margin</span>
+                                <div id="bm-border-box" class="bg-amber-400/80 dark:bg-amber-600/60 transition-all" style="padding:6px;">
+                                    <div id="bm-padding-box" class="bg-emerald-200 dark:bg-emerald-900/70 relative transition-all" style="padding:20px;">
+                                        <span class="absolute top-0.5 left-1 text-[9px] font-bold text-emerald-800 dark:text-emerald-200 uppercase">padding</span>
+                                        <div id="bm-content-box" class="bg-diw-navy text-white flex items-center justify-center font-mono text-xs text-center rounded-sm transition-all" style="width:200px; height:100px;">
+                                            CONTENT
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bordes, Color, Fondos y @font-face -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+                    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-diw-navy dark:text-white mb-2">3.2 Bordes y <code>border-image</code></h4>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 leading-relaxed mb-2">Estilos: <code>solid</code>, <code>dashed</code>, <code>dotted</code>, <code>double</code>, <code>groove</code>. Esquinas con <code>border-radius</code>.</p>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 leading-relaxed"><strong>border-image:</strong> <code>round</code> (escala sin cortar), <code>stretch</code> (estira), <code>repeat</code> (repite tal cual).</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-diw-navy dark:text-white mb-2">3.3 Color y Fondos</h4>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 leading-relaxed mb-2">Formatos: Nombre (<code>navy</code>), HEX (<code>#23346C</code>), <code>rgb()</code>, <code>rgba()</code> (canal alfa), <code>hsl()</code> y <code>opacity</code>.</p>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 leading-relaxed"><strong>background-size:</strong> <code>cover</code> (cubre todo) vs <code>contain</code> (muestra entera sin cortar).</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-diw-navy dark:text-white mb-2">3.4 Fuentes (<code>@font-face</code>)</h4>
+                        <pre class="bg-slate-900 text-slate-100 p-2.5 rounded-lg text-[10px] font-mono overflow-x-auto">@font-face {
+  font-family: "MiFuente";
+  src: url("fuente.ttf");
+}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================== -->
+            <!-- BLOQUE 4: POSICIONAMIENTO, DISPLAY, FLOAT Y LAYOUT                   -->
+            <!-- =================================================================== -->
+            <section id="bloque4" class="doc-section scroll-mt-20 space-y-8">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-diw-green dark:text-emerald-400">Bloque 4</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-diw-navy dark:text-white mt-1">Posicionamiento, Display, Float y Layout</h2>
+                </div>
+
+                <!-- Tabla display + Demo none vs hidden -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-diw-navy dark:text-white mb-3">4.1 Tabla comparativa de <code>display</code></h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-diw-navy text-white">
+                                        <th class="p-2 text-left">Valor</th>
+                                        <th class="p-2 text-center">Salto línea</th>
+                                        <th class="p-2 text-center">width/height</th>
+                                        <th class="p-2 text-left">Uso típico</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                                    <tr><td class="p-2 font-mono font-bold">block</td><td class="p-2 text-center">Sí</td><td class="p-2 text-center">Sí</td><td class="p-2">div, p, h1, ul</td></tr>
+                                    <tr><td class="p-2 font-mono font-bold">inline</td><td class="p-2 text-center">No</td><td class="p-2 text-center">No</td><td class="p-2">span, a, b, i</td></tr>
+                                    <tr><td class="p-2 font-mono font-bold">inline-block</td><td class="p-2 text-center">No</td><td class="p-2 text-center">Sí</td><td class="p-2">Botones, tarjetas</td></tr>
+                                    <tr><td class="p-2 font-mono font-bold">none</td><td class="p-2 text-center">N/A</td><td class="p-2 text-center">N/A</td><td class="p-2">Oculta y colapsa</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h3 class="font-bold text-diw-navy dark:text-white mb-3">4.2 <code>display: none</code> vs <code>visibility: hidden</code></h3>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button onclick="setMidBox('visible')" class="px-3 py-1 text-xs font-semibold rounded bg-diw-green text-white">Mostrar</button>
+                            <button onclick="setMidBox('none')" class="px-3 py-1 text-xs font-semibold rounded bg-red-600 text-white">display: none</button>
+                            <button onclick="setMidBox('hidden')" class="px-3 py-1 text-xs font-semibold rounded bg-amber-500 text-white">visibility: hidden</button>
+                        </div>
+                        <div class="flex gap-3 p-3 bg-slate-100 dark:bg-slate-900 rounded-xl h-20 items-center justify-center">
+                            <div class="w-16 h-12 bg-diw-navy text-white rounded flex items-center justify-center text-xs font-bold">1</div>
+                            <div id="mid-box" class="w-16 h-12 bg-diw-green text-white rounded flex items-center justify-center text-xs font-bold">2</div>
+                            <div class="w-16 h-12 bg-diw-blue text-white rounded flex items-center justify-center text-xs font-bold">3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laboratorio de position y z-index -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <h3 class="text-lg font-bold text-diw-navy dark:text-white mb-4">4.3 Laboratorio de <code>position</code> y <code>z-index</code></h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Position -->
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap gap-2 items-center text-xs">
+                                <span class="font-bold">Caja hija:</span>
+                                <select id="pos-type" onchange="updatePosDemo()" class="px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-mono">
+                                    <option value="static">static</option>
+                                    <option value="relative">relative</option>
+                                    <option value="absolute" selected>absolute</option>
+                                </select>
+                                <label>top: <input id="pos-top" type="range" min="0" max="80" value="20" oninput="updatePosDemo()" class="w-20 align-middle"></label>
+                                <label>left: <input id="pos-left" type="range" min="0" max="120" value="40" oninput="updatePosDemo()" class="w-20 align-middle"></label>
+                            </div>
+                            <div class="relative h-36 border-2 border-diw-navy dark:border-slate-500 rounded-xl bg-diw-mint dark:bg-slate-900 p-3 text-xs">
+                                <span class="font-mono text-diw-green dark:text-emerald-400">Padre (position: relative)</span>
+                                <div id="pos-child" class="w-24 h-12 bg-diw-blue text-white rounded-lg shadow flex items-center justify-center font-bold" style="position:absolute; top:20px; left:40px;">Hija</div>
+                            </div>
+                        </div>
+                        <!-- z-index -->
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap gap-3 text-xs font-mono">
+                                <label>A: <input id="z-a" type="number" value="1" min="-1" max="10" oninput="updateZIndex()" class="w-12 px-1 py-0.5 border rounded dark:bg-slate-900"></label>
+                                <label>B: <input id="z-b" type="number" value="2" min="-1" max="10" oninput="updateZIndex()" class="w-12 px-1 py-0.5 border rounded dark:bg-slate-900"></label>
+                                <label>C: <input id="z-c" type="number" value="3" min="-1" max="10" oninput="updateZIndex()" class="w-12 px-1 py-0.5 border rounded dark:bg-slate-900"></label>
+                            </div>
+                            <div class="relative h-36 rounded-xl bg-slate-100 dark:bg-slate-900">
+                                <div id="box-za" class="w-20 h-20 rounded-lg bg-red-500 text-white font-bold flex items-center justify-center shadow" style="position:absolute; top:16px; left:24px; z-index:1;">A</div>
+                                <div id="box-zb" class="w-20 h-20 rounded-lg bg-diw-green text-white font-bold flex items-center justify-center shadow" style="position:absolute; top:34px; left:54px; z-index:2;">B</div>
+                                <div id="box-zc" class="w-20 h-20 rounded-lg bg-diw-navy text-white font-bold flex items-center justify-center shadow" style="position:absolute; top:52px; left:84px; z-index:3;">C</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overflow interactivo -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <h3 class="font-bold text-diw-navy dark:text-white">4.4 Control de Desbordamiento (<code>overflow</code>)</h3>
+                        <select id="overflow-select" onchange="document.getElementById('overflow-box').style.overflow = this.value" class="px-3 py-1 text-xs font-mono rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900">
+                            <option value="visible">visible</option>
+                            <option value="hidden">hidden</option>
+                            <option value="scroll">scroll</option>
+                            <option value="auto" selected>auto</option>
+                        </select>
+                    </div>
+                    <div id="overflow-box" class="w-full max-w-md h-20 p-3 border-2 border-diw-navy dark:border-slate-500 rounded-lg bg-slate-50 dark:bg-slate-900 text-xs leading-relaxed" style="overflow:auto;">
+                        Este es un texto largo de prueba para comprobar cómo responde el contenedor cuando el contenido supera su altura fijada de 80px. Con <strong>visible</strong> se sale fuera de la caja; con <strong>hidden</strong> se recorta; con <strong>scroll</strong> siempre aparecen barras y con <strong>auto</strong> solo si hace falta.
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================== -->
+            <!-- BLOQUE 5: EFECTOS CSS3 (UT2 PARTE 2)                                 -->
+            <!-- =================================================================== -->
+            <section id="bloque5" class="doc-section scroll-mt-20 space-y-8">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-diw-green dark:text-emerald-400">Bloque 5 · UT2 Parte 2</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-diw-navy dark:text-white mt-1">Efectos CSS3, Animaciones y Formularios</h2>
+                </div>
+
+                <!-- Mini Generador de Sombras + Gradientes -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <h3 class="font-bold text-diw-navy dark:text-white">5.1 Sombras (<code>box-shadow</code> y <code>text-shadow</code>)</h3>
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <label>X: <input id="sh-x" type="range" min="-15" max="15" value="6" oninput="updateShadow()" class="w-full"></label>
+                            <label>Y: <input id="sh-y" type="range" min="-15" max="15" value="6" oninput="updateShadow()" class="w-full"></label>
+                            <label>Blur: <input id="sh-b" type="range" min="0" max="25" value="12" oninput="updateShadow()" class="w-full"></label>
+                            <label>Color: <input id="sh-c" type="color" value="#23346C" oninput="updateShadow()" class="w-full h-6 rounded cursor-pointer"></label>
+                        </div>
+                        <div class="p-6 flex items-center justify-center bg-slate-50 dark:bg-slate-900 rounded-xl">
+                            <div id="shadow-preview" class="px-6 py-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 font-bold text-diw-navy dark:text-white" style="box-shadow:6px 6px 12px #23346C; text-shadow:1px 1px 2px #23346C;">Vista Previa</div>
+                        </div>
+                        <code id="shadow-code" class="block text-[11px] bg-slate-900 text-emerald-400 p-2 rounded font-mono">box-shadow: 6px 6px 12px #23346C;</code>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+                        <h3 class="font-bold text-diw-navy dark:text-white">5.2 Gradientes en Vivo</h3>
+                        <div class="grid grid-cols-2 gap-3 text-xs text-white font-bold">
+                            <div class="h-20 rounded-xl p-3 flex items-end" style="background: linear-gradient(to bottom left, #085E2C 0%, #23346C 100%);">linear-gradient</div>
+                            <div class="h-20 rounded-xl p-3 flex items-end" style="background: radial-gradient(circle, #facc15, #ea580c, #991b1b);">radial-gradient</div>
+                            <div class="h-20 rounded-xl p-3 flex items-end" style="background: repeating-linear-gradient(45deg, #23346C, #23346C 10px, #344DA1 10px, #344DA1 20px);">repeating-linear</div>
+                            <div class="h-20 rounded-xl p-3 flex items-end patron-css3">Patrón CSS3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transiciones, Transformaciones y Animaciones -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <h3 class="font-bold text-diw-navy dark:text-white">5.3 Transformaciones (<code>transform</code>)</h3>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button onclick="applyTransform('scale(1.25)')" class="px-3 py-1 rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-blue hover:text-white font-mono">scale(1.25)</button>
+                            <button onclick="applyTransform('rotate(15deg)')" class="px-3 py-1 rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-blue hover:text-white font-mono">rotate(15deg)</button>
+                            <button onclick="applyTransform('translate(20px, -6px)')" class="px-3 py-1 rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-blue hover:text-white font-mono">translate()</button>
+                            <button onclick="applyTransform('skew(12deg, 4deg)')" class="px-3 py-1 rounded bg-slate-100 dark:bg-slate-700 hover:bg-diw-blue hover:text-white font-mono">skew()</button>
+                            <button onclick="applyTransform('none')" class="px-3 py-1 rounded bg-slate-200 dark:bg-slate-600 font-semibold">Reset</button>
+                        </div>
+                        <div class="h-24 bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center">
+                            <div id="transform-box" class="px-5 py-3 rounded-lg bg-diw-green text-white font-bold text-sm transition-transform duration-300">Caja Transformable</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-diw-navy dark:text-white">5.4 Animaciones (<code>@keyframes</code>)</h3>
+                            <button id="anim-toggle-btn" onclick="toggleAnimations()" class="px-3 py-1 text-xs font-semibold rounded bg-diw-navy text-white hover:bg-diw-blue">Pausar</button>
+                        </div>
+                        <div class="h-24 bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-around">
+                            <span class="demo-anim anim-parpadeo px-4 py-2 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">Parpadeo</span>
+                            <span class="demo-anim anim-latido px-4 py-2 rounded-full bg-diw-blue text-white font-bold text-xs">Latido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formularios con pseudoclases -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-diw-navy dark:text-white mb-2">5.5 Formularios Validados (<code>:focus:valid</code> / <code>:focus:invalid</code>)</h3>
+                    <p class="text-xs text-diw-gray dark:text-slate-300 mb-4">Haz clic en los campos y escribe para ver el borde verde/rojo usando <code>outline: none;</code>.</p>
+                    <form class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" onsubmit="event.preventDefault(); showToast('¡Formulario válido enviado!');">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Nombre (obligatorio):</label>
+                            <input type="text" required placeholder="Tu nombre" class="diw-input-demo w-full px-3 py-2 rounded-lg border-2 border-slate-300 dark:border-slate-600 dark:bg-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Email (obligatorio):</label>
+                            <input type="email" required placeholder="usuario@dominio.com" class="diw-input-demo w-full px-3 py-2 rounded-lg border-2 border-slate-300 dark:border-slate-600 dark:bg-slate-900">
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Siguientes temas (Acordeón informativo) -->
+                <details class="bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-2xl p-5">
+                    <summary class="font-bold text-diw-navy dark:text-white cursor-pointer select-none">
+                        Siguientes temas (aún no vistos en clase): Diseño Responsivo, Flexbox y CSS Grid
+                    </summary>
+                    <div class="mt-4 text-sm text-diw-gray dark:text-slate-300 space-y-2 leading-relaxed">
+                        <p><strong>• Diseño Responsivo:</strong> Uso de <code>&lt;meta name="viewport"&gt;</code>, Grid-View de 12 columnas y <code>@media</code> queries para adaptar la interfaz a móviles y tablets.</p>
+                        <p><strong>• Flexbox:</strong> Sistema unidimensional (<code>display: flex</code>) para alinear elementos en filas o columnas distribuyendo el espacio sobrante con <code>justify-content</code> y <code>align-items</code>.</p>
+                        <p><strong>• CSS Grid:</strong> Sistema bidimensional (<code>display: grid</code>) ideal para maquetaciones complejas mediante filas, columnas y <code>grid-template-areas</code>.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- =================================================================== -->
+            <!-- BLOQUE 6: EJERCICIOS RESUELTOS DE CLASE (VISTA EN VIVO + CÓDIGO)     -->
+            <!-- =================================================================== -->
+            <section id="bloque6" class="doc-section scroll-mt-20 space-y-8">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-diw-green dark:text-emerald-400">Bloque 6 · Práctica de Clase</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-diw-navy dark:text-white mt-1">Ejercicios Resueltos (Vista Previa en Vivo + Código)</h2>
+                </div>
+
+                <!-- EJERCICIO 1 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+                    <div class="p-5 bg-diw-mint dark:bg-slate-700/60 border-b border-emerald-100 dark:border-slate-600">
+                        <h3 class="font-bold text-diw-navy dark:text-white">Ejercicio 1: Menú de Botones Interactivo (<code>inline-block</code> + <code>:hover</code>)</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 mt-1">Botones "Inicio" y "Contacto" con inversión de colores al pasar el ratón.</p>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex gap-2 border-b border-slate-200 dark:border-slate-700 pb-3 mb-4 text-xs font-semibold">
+                            <button onclick="switchExTab('ej1', 'preview')" class="ej1-tab px-3 py-1.5 rounded-lg bg-diw-navy text-white">Vista en Vivo</button>
+                            <button onclick="switchExTab('ej1', 'html')" class="ej1-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700">HTML</button>
+                            <button onclick="switchExTab('ej1', 'css')" class="ej1-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700">CSS</button>
+                        </div>
+                        <div id="ej1-preview" class="ej1-panel p-6 rounded-xl bg-slate-50 dark:bg-slate-900 flex flex-wrap gap-4 justify-center">
+                            <button class="ej1-btn">Inicio</button>
+                            <button class="ej1-btn">Contacto</button>
+                        </div>
+                        <div id="ej1-html" class="ej1-panel hidden relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>&lt;menu&gt;
+  &lt;button class="principal"&gt;Inicio&lt;/button&gt;
+  &lt;button class="principal"&gt;Contacto&lt;/button&gt;
+&lt;/menu&gt;</pre>
+                        </div>
+                        <div id="ej1-css" class="ej1-panel hidden relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>.principal {
+  background-color: navy;
+  color: yellow;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: none;
+  width: 200px;
+  padding: 10px;
+  display: inline-block;
+  cursor: pointer;
+}
+.principal:hover {
+  background-color: yellow;
+  color: navy;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EJERCICIO 2 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+                    <div class="p-5 bg-diw-mint dark:bg-slate-700/60 border-b border-emerald-100 dark:border-slate-600">
+                        <h3 class="font-bold text-diw-navy dark:text-white">Ejercicio 2: Cara de un Dado (<code>position: relative</code> + <code>absolute</code>)</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 mt-1">Usa el selector para probar las caras del 1 al 6 manteniendo el contexto relativo en el dado.</p>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex gap-2 border-b border-slate-200 dark:border-slate-700 pb-3 mb-4 text-xs font-semibold">
+                            <button onclick="switchExTab('ej2', 'preview')" class="ej2-tab px-3 py-1.5 rounded-lg bg-diw-navy text-white">Vista en Vivo</button>
+                            <button onclick="switchExTab('ej2', 'html')" class="ej2-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700">HTML</button>
+                            <button onclick="switchExTab('ej2', 'css')" class="ej2-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700">CSS</button>
+                        </div>
+                        <div id="ej2-preview" class="ej2-panel p-6 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-5">
+                            <div class="flex justify-center gap-2">
+                                <button onclick="setDice(1)" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs hover:bg-diw-blue hover:text-white">1</button>
+                                <button onclick="setDice(2)" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs hover:bg-diw-blue hover:text-white">2</button>
+                                <button onclick="setDice(3)" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs hover:bg-diw-blue hover:text-white">3</button>
+                                <button onclick="setDice(4)" class="w-8 h-8 rounded-lg bg-diw-navy text-white font-bold text-xs">4</button>
+                                <button onclick="setDice(5)" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs hover:bg-diw-blue hover:text-white">5</button>
+                                <button onclick="setDice(6)" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs hover:bg-diw-blue hover:text-white">6</button>
+                            </div>
+                            <div class="ej2-dado">
+                                <div id="dp-tl" class="ej2-punto p-tl"></div>
+                                <div id="dp-tr" class="ej2-punto p-tr"></div>
+                                <div id="dp-ml" class="ej2-punto p-ml" style="opacity:0"></div>
+                                <div id="dp-c"  class="ej2-punto p-c"  style="opacity:0"></div>
+                                <div id="dp-mr" class="ej2-punto p-mr" style="opacity:0"></div>
+                                <div id="dp-bl" class="ej2-punto p-bl"></div>
+                                <div id="dp-br" class="ej2-punto p-br"></div>
+                            </div>
+                        </div>
+                        <div id="ej2-html" class="ej2-panel hidden relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>&lt;div class="dado"&gt;
+  &lt;div class="punto uno"&gt;&lt;/div&gt;
+  &lt;div class="punto dos"&gt;&lt;/div&gt;
+  &lt;div class="punto tres"&gt;&lt;/div&gt;
+  &lt;div class="punto cuatro"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                        </div>
+                        <div id="ej2-css" class="ej2-panel hidden relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>.dado {
+  width: 200px; height: 200px;
+  border: 2px solid black;
+  border-radius: 15px;
+  position: relative;
+}
+.punto {
+  width: 30px; height: 30px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+}
+.uno { top: 20px; left: 20px; }
+.dos { top: 20px; right: 20px; }
+.tres { bottom: 20px; left: 20px; }
+.cuatro { bottom: 20px; right: 20px; }</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EJERCICIO 3 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+                    <div class="p-5 bg-diw-mint dark:bg-slate-700/60 border-b border-emerald-100 dark:border-slate-600">
+                        <h3 class="font-bold text-diw-navy dark:text-white">Ejercicio 3: Manipulación del DOM (<code>classList.toggle</code>)</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 mt-1">Pulsa el botón o el círculo azul para alternar la clase <code>.hide { display: none; }</code>.</p>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex gap-2 border-b border-slate-200 dark:border-slate-700 pb-3 mb-4 text-xs font-semibold">
+                            <button onclick="switchExTab('ej3', 'preview')" class="ej3-tab px-3 py-1.5 rounded-lg bg-diw-navy text-white">Vista en Vivo</button>
+                            <button onclick="switchExTab('ej3', 'html')" class="ej3-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700">HTML</button>
+                            <button onclick="switchExTab('ej3', 'js')" class="ej3-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700">JavaScript</button>
+                        </div>
+                        <div id="ej3-preview" class="ej3-panel p-6 rounded-xl bg-slate-50 dark:bg-slate-900 flex flex-col items-center gap-4">
+                            <h4 id="targetElement" class="text-xl font-bold text-diw-navy dark:text-white">Texto Interactivo</h4>
+                            <button id="toggleButton" class="px-4 py-2 rounded-lg bg-diw-green text-white font-semibold text-sm hover:opacity-90">Alternar Estado</button>
+                            <div id="circulo-azul" class="ej3-circulo" title="Haz clic para ocultar/mostrar el texto"></div>
+                        </div>
+                        <div id="ej3-html" class="ej3-panel hidden relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>&lt;h1 id="targetElement"&gt;Texto Interactivo&lt;/h1&gt;
+&lt;button id="toggleButton"&gt;Alternar Estado&lt;/button&gt;
+&lt;div id="circulo-azul" class="circulo-azul"&gt;&lt;/div&gt;</pre>
+                        </div>
+                        <div id="ej3-js" class="ej3-panel hidden relative rounded-xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+                            <button onclick="copyCode(this)" class="absolute top-2 right-2 px-2 py-1 text-[10px] rounded bg-slate-700 hover:bg-diw-green text-white">Copiar</button>
+<pre>const target = document.getElementById('targetElement');
+const button = document.getElementById('toggleButton');
+const circle = document.getElementById('circulo-azul');
+
+button.addEventListener('click', () =&gt; target.classList.toggle('hide'));
+circle.addEventListener('click', () =&gt; target.classList.toggle('hide'));</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EJERCICIO 4 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+                    <div class="p-5 bg-diw-mint dark:bg-slate-700/60 border-b border-emerald-100 dark:border-slate-600">
+                        <h3 class="font-bold text-diw-navy dark:text-white">Ejercicio 4 (Repaso UT2): Tarjeta de Perfil Animada y Formulario Validado</h3>
+                        <p class="text-xs text-diw-gray dark:text-slate-300 mt-1">Integra gradiente lineal, sombras, <code>position: absolute</code>, <code>@keyframes parpadeo</code>, <code>scale(1.1)</code> y <code>rotate(2deg)</code>.</p>
+                    </div>
+                    <div class="p-6 space-y-6 bg-slate-50 dark:bg-slate-900">
+                        <div class="ej4-tarjeta">
+                            <span class="ej4-etiqueta">Nuevo</span>
+                            <h4 class="text-xl font-bold mb-2" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.4);">Desarrollo de Interfaces</h4>
+                            <p class="text-sm text-slate-100 mb-4 leading-relaxed">Practicando modelo de caja, posicionamiento, gradientes, transformaciones y animaciones en CSS3.</p>
+                            <a href="#bloque6" class="ej4-boton">Ver más</a>
+                        </div>
+                        <div class="text-center">
+                            <div class="ej4-caja-proy">Proyecto 1</div>
+                            <div class="ej4-caja-proy">Proyecto 2</div>
+                            <div class="ej4-caja-proy">Proyecto 3</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pie de página -->
+            <footer class="pt-6 border-t border-slate-200 dark:border-slate-700 text-center text-xs text-diw-gray dark:text-slate-400">
+                Guía Interactiva de Estudio DIW · Contenido basado en UT1 y UT2 (HTML5 & CSS3).
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. MODO OSCURO Y MENÚ MÓVIL
+           ========================================================= */
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+        menuToggle.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+
+        // Cerrar sidebar en móvil al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) toggleSidebar();
+            });
+        });
+
+        /* =========================================================
+           2. UTILIDADES: TOAST Y COPIAR AL PORTAPAPELES
+           ========================================================= */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(`Copiado: ${text}`);
+        }
+
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.innerText;
+            copyText(code);
+        }
+
+        /* =========================================================
+           3. BUSCADOR GLOBAL RÁPIDO
+           ========================================================= */
+        document.getElementById('global-search').addEventListener('input', function () {
+            const q = this.value.toLowerCase().trim();
+            document.querySelectorAll('.doc-section').forEach(sec => {
+                if (!q || sec.innerText.toLowerCase().includes(q)) {
+                    sec.style.display = '';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+        });
+
+        /* =========================================================
+           4. BLOQUE 1: FASES Y MATRIZ DE HERRAMIENTAS
+           ========================================================= */
+        const phasesData = {
+            wireframe: {
+                badge: 'Baja Fidelidad · Esquemático e incoloro',
+                desc: '<p><strong>Propósito:</strong> Representación esquemática e incolora de la interfaz.</p><p><strong>Objetivo:</strong> Definir la arquitectura de información, jerarquía de contenido y distribución espacial (<em>layout</em>) sin distraer con elementos estéticos.</p>',
+                visual: `<div class="w-full max-w-xs border-2 border-dashed border-slate-400 bg-white dark:bg-slate-800 p-4 rounded-lg space-y-3">
+                    <div class="w-full h-24 border-2 border-slate-400 flex items-center justify-center text-slate-400 font-mono text-xs">[ Imagen X ]</div>
+                    <div class="h-4 w-3/4 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                    <div class="space-y-1.5"><div class="h-2.5 w-full bg-slate-200 dark:bg-slate-700 rounded"></div><div class="h-2.5 w-5/6 bg-slate-200 dark:bg-slate-700 rounded"></div></div>
+                    <div class="h-8 w-28 border-2 border-slate-500 rounded flex items-center justify-center text-xs font-mono text-slate-600 dark:text-slate-300">Botón</div>
+                </div>`
+            },
+            mockup: {
+                badge: 'Media/Alta Fidelidad · Estático con estilos',
+                desc: '<p><strong>Propósito:</strong> Representación visual y estática del diseño final.</p><p><strong>Objetivo:</strong> Aplicar la guía de estilos (paleta de colores, tipografía corporativa, espaciados, bibliotecas de componentes e iconografía).</p>',
+                visual: `<div class="w-full max-w-xs bg-diw-mint dark:bg-slate-800 border border-emerald-200 dark:border-slate-600 p-4 rounded-xl shadow space-y-3">
+                    <div class="w-full h-24 rounded-lg bg-gradient-to-br from-diw-navy to-diw-green flex items-center justify-center text-white font-bold text-sm">Reloj Climático</div>
+                    <div class="font-bold text-diw-navy dark:text-white text-sm">1,5 °C Límite Global</div>
+                    <p class="text-[11px] text-diw-gray dark:text-slate-300">Tipografía Noto Sans aplicada con paleta corporativa.</p>
+                    <div class="inline-block px-4 py-1.5 rounded-lg bg-diw-green text-white text-xs font-bold">Actuar ahora</div>
+                </div>`
+            },
+            prototipo: {
+                badge: 'Alta Fidelidad · Interactivo y navegable',
+                desc: '<p><strong>Propósito:</strong> Modelo funcional e interactivo que simula la experiencia real de usuario (UX).</p><p><strong>Objetivo:</strong> Validar flujos de navegación, microinteracciones, estados de botones y transiciones entre pantallas.</p>',
+                visual: `<div class="w-full max-w-xs bg-diw-mint dark:bg-slate-800 border-2 border-diw-blue p-4 rounded-xl shadow-md space-y-3 relative">
+                    <span class="absolute -top-2 -right-2 bg-diw-blue text-white text-[10px] px-2 py-0.5 rounded-full font-bold anim-latido">Interactivo</span>
+                    <div class="w-full h-24 rounded-lg bg-gradient-to-br from-diw-navy to-diw-green flex items-center justify-center text-white font-bold text-sm">Haz clic en el botón ↓</div>
+                    <button onclick="showToast('¡Flujo de prototipo validado!')" class="w-full py-2 rounded-lg bg-diw-blue hover:bg-diw-navy text-white text-xs font-bold transition-transform hover:scale-105 active:scale-95">Simular Acción UX</button>
+                </div>`
+            }
+        };
+
+        function switchPhase(key) {
+            document.querySelectorAll('.phase-tab').forEach(btn => {
+                btn.className = 'phase-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200 hover:bg-diw-mint transition-colors';
+            });
+            document.getElementById(`tab-${key}`).className = 'phase-tab px-4 py-2 rounded-lg text-sm font-semibold bg-diw-navy text-white transition-colors';
+            const d = phasesData[key];
+            document.getElementById('phase-text').innerHTML = `<div class="inline-block px-2.5 py-1 rounded bg-diw-mint dark:bg-slate-700 text-xs font-bold text-diw-green dark:text-emerald-400">${d.badge}</div>${d.desc}`;
+            document.getElementById('phase-visual').innerHTML = d.visual;
+        }
+
+        const tools = [
+            { n: 'Figma', e: 'Wireframe, Mockup, Prototipo', p: 'Web, Escritorio, Móvil', l: 'Gratuito / Suscripción', v: 'Estándar colaborativo en tiempo real con autolayout y sistemas de diseño.' },
+            { n: 'Balsamiq', e: 'Wireframe, Prototipo básico', p: 'Web, Escritorio', l: 'De pago (Prueba)', v: 'Bocetado rápido (sketching) con curva de aprendizaje muy baja.' },
+            { n: 'Penpot', e: 'Wireframe, Mockup, Prototipo', p: 'Web', l: 'Gratis (Open Source)', v: 'Basada en estándares web (SVG, CSS Grid/Flexbox nativo).' },
+            { n: 'Whimsical', e: 'Wireframe, Diagramas', p: 'Web', l: 'Gratuito / Pago', v: 'Creación ultrarrápida de diagramas de flujo y mapas de sitio.' },
+            { n: 'Sketch', e: 'Mockup, Prototipo', p: 'macOS exclusivo', l: 'De pago', v: 'Alto rendimiento nativo para el ecosistema Apple.' },
+            { n: 'Adobe XD', e: 'Wireframe, Mockup, Prototipo', p: 'Escritorio', l: 'De pago', v: 'Integración nativa con Photoshop e Illustrator.' },
+            { n: 'Axure RP', e: 'Prototipo avanzado', p: 'Escritorio', l: 'De pago', v: 'Condicionales lógicos, variables y gestión de datos.' },
+            { n: 'Miro', e: 'Wireframe, Tableros', p: 'Web, Escritorio, Móvil', l: 'Gratuito / Pago', v: 'Pizarra infinita para brainstorming y user journey maps.' }
+        ];
+
+        function renderTools(filter = '') {
+            const q = filter.toLowerCase();
+            const tbody = document.getElementById('tools-tbody');
+            tbody.innerHTML = tools
+                .filter(t => `${t.n} ${t.e} ${t.p} ${t.l} ${t.v}`.toLowerCase().includes(q))
+                .map(t => `<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                    <td class="p-3 font-bold text-diw-navy dark:text-white">${t.n}</td>
+                    <td class="p-3 text-xs">${t.e}</td>
+                    <td class="p-3 text-xs">${t.p}</td>
+                    <td class="p-3 text-xs">${t.l}</td>
+                    <td class="p-3 text-xs text-diw-gray dark:text-slate-300">${t.v}</td>
+                </tr>`).join('');
+        }
+        renderTools();
+        document.getElementById('tool-filter').addEventListener('input', e => renderTools(e.target.value));
+
+        /* =========================================================
+           5. BLOQUE 2: LABORATORIO DE SELECTORES
+           ========================================================= */
+        function testSelector(sel) {
+            const sandbox = document.getElementById('selector-sandbox');
+            const status = document.getElementById('selector-status');
+            sandbox.querySelectorAll('.selector-match').forEach(el => el.classList.remove('selector-match'));
+            document.getElementById('custom-selector').value = sel;
+            if (!sel.trim()) {
+                status.textContent = 'Selección limpiada.';
+                return;
+            }
+            try {
+                const matches = sandbox.querySelectorAll(sel);
+                matches.forEach(el => el.classList.add('selector-match'));
+                status.textContent = `Selector "${sel}" → ${matches.length} coincidencia(s).`;
+            } catch (err) {
+                status.textContent = `Error de sintaxis en el selector "${sel}".`;
+            }
+        }
+
+        /* =========================================================
+           6. BLOQUE 3: SIMULADOR BOX MODEL
+           ========================================================= */
+        function updateBoxModel() {
+            const w = +document.getElementById('bm-width').value;
+            const h = +document.getElementById('bm-height').value;
+            const p = +document.getElementById('bm-padding').value;
+            const b = +document.getElementById('bm-border').value;
+            const m = +document.getElementById('bm-margin').value;
+            const sizing = document.getElementById('bm-sizing').value;
+
+            document.getElementById('val-width').textContent = `${w}px`;
+            document.getElementById('val-height').textContent = `${h}px`;
+            document.getElementById('val-padding').textContent = `${p}px`;
+            document.getElementById('val-border').textContent = `${b}px`;
+            document.getElementById('val-margin').textContent = `${m}px`;
+
+            document.getElementById('bm-margin-box').style.padding = `${m}px`;
+            document.getElementById('bm-border-box').style.padding = `${b}px`;
+            document.getElementById('bm-padding-box').style.padding = `${p}px`;
+
+            const contentEl = document.getElementById('bm-content-box');
+            if (sizing === 'content-box') {
+                contentEl.style.width = `${w}px`;
+                contentEl.style.height = `${h}px`;
+                document.getElementById('bm-total-w').textContent = `${w + 2 * p + 2 * b}px`;
+                document.getElementById('bm-total-h').textContent = `${h + 2 * p + 2 * b}px`;
+            } else {
+                const cw = Math.max(40, w - 2 * p - 2 * b);
+                const ch = Math.max(30, h - 2 * p - 2 * b);
+                contentEl.style.width = `${cw}px`;
+                contentEl.style.height = `${ch}px`;
+                document.getElementById('bm-total-w').textContent = `${w}px (fijo por border-box)`;
+                document.getElementById('bm-total-h').textContent = `${h}px (fijo por border-box)`;
+            }
+        }
+
+        /* =========================================================
+           7. BLOQUE 4: DISPLAY, POSITION Y Z-INDEX
+           ========================================================= */
+        function setMidBox(mode) {
+            const box = document.getElementById('mid-box');
+            if (mode === 'visible') {
+                box.style.display = 'flex';
+                box.style.visibility = 'visible';
+            } else if (mode === 'none') {
+                box.style.display = 'none';
+            } else {
+                box.style.display = 'flex';
+                box.style.visibility = 'hidden';
+            }
+        }
+
+        function updatePosDemo() {
+            const child = document.getElementById('pos-child');
+            child.style.position = document.getElementById('pos-type').value;
+            child.style.top = document.getElementById('pos-top').value + 'px';
+            child.style.left = document.getElementById('pos-left').value + 'px';
+        }
+
+        function updateZIndex() {
+            document.getElementById('box-za').style.zIndex = document.getElementById('z-a').value;
+            document.getElementById('box-zb').style.zIndex = document.getElementById('z-b').value;
+            document.getElementById('box-zc').style.zIndex = document.getElementById('z-c').value;
+        }
+
+        /* =========================================================
+           8. BLOQUE 5: SOMBRAS, TRANSFORM Y ANIMACIONES
+           ========================================================= */
+        function updateShadow() {
+            const x = document.getElementById('sh-x').value;
+            const y = document.getElementById('sh-y').value;
+            const b = document.getElementById('sh-b').value;
+            const c = document.getElementById('sh-c').value;
+            const val = `${x}px ${y}px ${b}px ${c}`;
+            const el = document.getElementById('shadow-preview');
+            el.style.boxShadow = val;
+            el.style.textShadow = `1px 1px 2px ${c}`;
+            document.getElementById('shadow-code').textContent = `box-shadow: ${val};`;
+        }
+
+        function applyTransform(val) {
+            document.getElementById('transform-box').style.transform = val;
+        }
+
+        let animPaused = false;
+        function toggleAnimations() {
+            animPaused = !animPaused;
+            document.querySelectorAll('.demo-anim').forEach(el => el.classList.toggle('anim-paused', animPaused));
+            document.getElementById('anim-toggle-btn').textContent = animPaused ? 'Reanudar' : 'Pausar';
+        }
+
+        /* =========================================================
+           9. BLOQUE 6: TABS DE EJERCICIOS, DADO Y TOGGLE DOM
+           ========================================================= */
+        function switchExTab(prefix, tab) {
+            document.querySelectorAll(`.${prefix}-panel`).forEach(p => p.classList.add('hidden'));
+            document.getElementById(`${prefix}-${tab}`).classList.remove('hidden');
+            document.querySelectorAll(`.${prefix}-tab`).forEach(b => {
+                b.className = `${prefix}-tab px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700`;
+            });
+            event.target.className = `${prefix}-tab px-3 py-1.5 rounded-lg bg-diw-navy text-white`;
+        }
+
+        const diceMap = {
+            1: ['c'],
+            2: ['tl', 'br'],
+            3: ['tl', 'c', 'br'],
+            4: ['tl', 'tr', 'bl', 'br'],
+            5: ['tl', 'tr', 'c', 'bl', 'br'],
+            6: ['tl', 'tr', 'ml', 'mr', 'bl', 'br']
+        };
+        function setDice(n) {
+            ['tl', 'tr', 'ml', 'c', 'mr', 'bl', 'br'].forEach(id => {
+                document.getElementById(`dp-${id}`).style.opacity = diceMap[n].includes(id) ? '1' : '0';
+            });
+        }
+
+        // Ejercicio 3: Manipulación del DOM
+        const targetEl = document.getElementById('targetElement');
+        document.getElementById('toggleButton').addEventListener('click', () => targetEl.classList.toggle('ej3-hide'));
+        document.getElementById('circulo-azul').addEventListener('click', () => targetEl.classList.toggle('ej3-hide'));
+    </script>
+</body>
+</html>
