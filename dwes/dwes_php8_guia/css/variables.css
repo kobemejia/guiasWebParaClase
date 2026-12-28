@@ -1,0 +1,80 @@
+/* =========================================================
+   variables.css — Tokens de diseño (Modo OSCURO por defecto)
+   ========================================================= */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --bg-soft: #10172b;
+  --bg-card: #141d36;
+  --bg-card-hover: #182342;
+  --bg-sidebar: #070b17;
+  --bg-topbar: rgba(11, 16, 32, 0.88);
+  --text: #e6ecf8;
+  --text-muted: #98a6c7;
+  --text-heading: #f8fafc;
+  --border: #233054;
+  --border-strong: #314270;
+
+  /* Acentos */
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --accent-3: #34d399;
+  --accent-warn: #fbbf24;
+  --accent-danger: #fb7185;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-2-soft: rgba(167, 139, 250, 0.14);
+  --accent-3-soft: rgba(52, 211, 153, 0.14);
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger-soft: rgba(251, 113, 133, 0.12);
+
+  /* Código */
+  --code-bg: #0a0f1e;
+  --code-header: #111933;
+  --code-border: #243256;
+  --code-text: #dce6f7;
+  --code-line: rgba(148, 163, 184, 0.25);
+
+  /* Sombras & layout */
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --sidebar-w: 292px;
+  --topbar-h: 64px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #f3f6fc;
+  --bg-soft: #eaf0fa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fbff;
+  --bg-sidebar: #0f172a;
+  --bg-topbar: rgba(255, 255, 255, 0.92);
+  --text: #1e293b;
+  --text-muted: #475569;
+  --text-heading: #0f172a;
+  --border: #d9e2f0;
+  --border-strong: #b6c5dd;
+
+  --accent: #0284c7;
+  --accent-2: #7c3aed;
+  --accent-3: #059669;
+  --accent-warn: #d97706;
+  --accent-danger: #e11d48;
+  --accent-soft: rgba(2, 132, 199, 0.10);
+  --accent-2-soft: rgba(124, 58, 237, 0.10);
+  --accent-3-soft: rgba(5, 150, 105, 0.10);
+  --warn-soft: rgba(217, 119, 6, 0.10);
+  --danger-soft: rgba(225, 29, 72, 0.09);
+
+  /* En modo claro mantenemos bloques oscuros de alto contraste */
+  --code-bg: #111827;
+  --code-header: #1e293b;
+  --code-border: #334155;
+  --code-text: #e5ecf6;
+  --code-line: rgba(148, 163, 184, 0.25);
+
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}

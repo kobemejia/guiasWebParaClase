@@ -1,0 +1,578 @@
+/* =========================================================
+   components.css — Tarjetas, mapa mental, tablas, simulador
+   y acordeones de ejercicios con solución
+   ========================================================= */
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.88rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #061325;
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+  background: var(--accent);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: var(--accent-danger);
+}
+
+.btn-sm {
+  padding: 0.34rem 0.68rem;
+  font-size: 0.78rem;
+}
+
+/* Tarjetas de tema */
+.topic-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.55rem 1.7rem;
+  margin-bottom: 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.topic-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.topic-head h3 {
+  font-size: 1.24rem;
+  color: var(--text-heading);
+  line-height: 1.3;
+}
+
+.topic-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.topic-badge.purple { background: var(--accent-2-soft); color: var(--accent-2); }
+.topic-badge.green  { background: var(--accent-3-soft); color: var(--accent-3); }
+.topic-badge.amber  { background: var(--warn-soft); color: var(--accent-warn); }
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0.28rem 0.6rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  user-select: none;
+}
+
+.check-label input { accent-color: var(--accent-3); cursor: pointer; }
+
+.topic-card p { margin-bottom: 0.8rem; }
+.topic-card h4 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin: 1.2rem 0 0.5rem;
+}
+
+.topic-card ul, .topic-card ol {
+  margin: 0.45rem 0 0.95rem 1.35rem;
+}
+.topic-card li { margin-bottom: 0.35rem; }
+
+/* Inline code */
+code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.14rem 0.4rem;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 0.9rem 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.mini-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.05rem;
+}
+
+.mini-card h5 {
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  margin-bottom: 0.38rem;
+}
+
+.mini-card p, .mini-card li {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+/* Callouts */
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 0.85rem 1.05rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+
+.callout.warn {
+  border-left-color: var(--accent-warn);
+  background: var(--warn-soft);
+}
+
+.callout.danger {
+  border-left-color: var(--accent-danger);
+  background: var(--danger-soft);
+}
+
+.callout.ok {
+  border-left-color: var(--accent-3);
+  background: var(--accent-3-soft);
+}
+
+.callout strong { color: var(--text-heading); }
+
+/* Tablas */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0.95rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-soft);
+  color: var(--text-heading);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+
+/* ---- Mapa Mental Interactivo ---- */
+.mindmap-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.mindmap-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.mindmap-header h3 {
+  font-size: 1.18rem;
+  color: var(--text-heading);
+}
+
+.mindmap-header p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.mindmap-stage {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem;
+  overflow-x: auto;
+}
+
+.mm-root-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.mm-root {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #061124;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 99px;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+  letter-spacing: 0.02em;
+}
+
+.mm-branches {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.95rem;
+  position: relative;
+}
+
+.mm-branch {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--branch-color, var(--accent));
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  transition: transform 0.16s, border-color 0.16s;
+}
+
+.mm-branch:hover {
+  transform: translateY(-2px);
+}
+
+.mm-branch-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--text-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  padding: 0 0 0.5rem;
+  text-align: left;
+}
+
+.mm-branch-btn span.mm-chevron {
+  font-size: 0.8rem;
+  color: var(--branch-color, var(--accent));
+  transition: transform 0.2s;
+}
+
+.mm-branch.collapsed .mm-chevron {
+  transform: rotate(-90deg);
+}
+
+.mm-branch.collapsed .mm-leaves {
+  display: none;
+}
+
+.mm-leaves {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.55rem;
+}
+
+.mm-leaf {
+  display: block;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 7px;
+  background: var(--bg-soft);
+  border-left: 3px solid var(--branch-color, var(--accent));
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.mm-leaf:hover {
+  background: var(--accent-soft);
+  color: var(--text-heading);
+  transform: translateX(3px);
+}
+
+.mindmap-detail {
+  margin-top: 0.8rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---- Simulador Cookies & Sesiones ---- */
+.sim-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.15rem;
+}
+
+.sim-box h4 {
+  margin-top: 0 !important;
+  color: var(--text-heading) !important;
+}
+
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 0.9rem 0 1.1rem;
+}
+
+.sim-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem;
+}
+
+.sim-panel h5 {
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+
+.sim-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.sim-row input, .sim-row select {
+  flex: 1;
+  min-width: 110px;
+  padding: 0.42rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.83rem;
+}
+
+.sim-state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.9rem;
+}
+
+.sim-dump {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  min-height: 92px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.sim-log {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: #060a14;
+  color: #a7f3d0;
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+/* ---- Diagrama visual MVC / Ciclo HTTP ---- */
+.flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0;
+}
+
+.flow-step {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 0.52rem 0.82rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.flow-arrow {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* ---- Acordeones de Ejercicios ---- */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.filter-tab {
+  padding: 0.42rem 0.85rem;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-tab.active, .filter-tab:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.exercise-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.95rem;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.exercise-card:hover {
+  border-color: var(--border-strong);
+}
+
+.exercise-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-heading);
+}
+
+.exercise-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.ex-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+
+.ex-file {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.ex-toggle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exercise-body {
+  display: none;
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.exercise-card.open .exercise-body {
+  display: block;
+}
+
+.exercise-prompt {
+  margin-top: 0.95rem;
+  background: var(--bg-soft);
+  border-left: 3px solid var(--accent-2);
+  padding: 0.75rem 0.95rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.91rem;
+}
+
+.exercise-note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 0.65rem 0 0.4rem;
+}

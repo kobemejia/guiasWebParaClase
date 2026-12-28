@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 226 — Cuadrado con bordes</title>
+</head>
+<body>
+  <h1>Generar tabla con solo los bordes rellenos</h1>
+  <!-- Enviamos filas y columnas por POST hacia 226cuadrado.php -->
+  <form action="226cuadrado.php" method="post">
+    <label>Filas: <input type="number" name="filas" min="1" max="20" value="5" required></label>
+    <label>Columnas: <input type="number" name="columnas" min="1" max="20" value="5" required></label>
+    <button type="submit">Generar cuadrado</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWES · PHP 8 — Guía Completa y Ejercicios Resueltos</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/syntax.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-badge">PHP8</span>
+      <div>
+        <h1>DWES · Guía PHP 8</h1>
+        <small>Proyecto modular separado</small>
+      </div>
+    </div>
+
+    <input type="search" id="searchInput" class="search-box" placeholder="Buscar tema, función o ejercicio...">
+
+    <div class="progress-card">
+      <div class="progress-meta">
+        <span>Progreso de estudio</span>
+        <strong id="progressText">0 / 0 temas</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="nav-group"><div class="nav-group-title">Inicio rápido</div><a class="nav-link" href="#mapa-mental">Mapa Mental del Temario</a></div><div class="nav-group"><div class="nav-group-title">U1 · Arquitecturas Web</div><a class="nav-link" href="#u1-spa">Tradicional vs SPA</a><a class="nav-link" href="#u1-capas">3 Capas: Tier vs Layer</a><a class="nav-link" href="#u1-mvc">Patrón MVC</a></div><div class="nav-group"><div class="nav-group-title">U2 · Fundamentos PHP 8</div><a class="nav-link" href="#u2-sintaxis">Salida, comentarios y constantes</a><a class="nav-link" href="#u2-flujo">Operadores, flujo y flags</a><a class="nav-link" href="#u2-arrays">Arrays asociativos y 2D</a><a class="nav-link" href="#u2-funciones">Funciones (...), ámbito e include</a><a class="nav-link" href="#u2-math">printf, sprintf y matemáticas</a></div><div class="nav-group"><div class="nav-group-title">U3 · POO en PHP 8</div><a class="nav-link" href="#u3-clases">Clases, orden y promoción PHP 8</a><a class="nav-link" href="#u3-herencia">Estáticas, herencia y abstractas</a><a class="nav-link" href="#u3-magicos">Métodos mágicos</a><a class="nav-link" href="#u3-namespaces">Namespaces y autoload</a><a class="nav-link" href="#u3-excepciones">Errores, excepciones y SPL</a></div><div class="nav-group"><div class="nav-group-title">U4 · Sesiones y Cookies</div><a class="nav-link" href="#u4-http">HTTP sin estado y comparativa</a><a class="nav-link" href="#u4-cookies">Cookies: setcookie() y $_COOKIE</a><a class="nav-link" href="#u4-sesiones">Sesiones: session_start() y $_SESSION</a><a class="nav-link" href="#u4-simulador">Simulador interactivo HTTP</a></div><div class="nav-group"><div class="nav-group-title">Práctica · Ejercicios Resueltos</div><a class="nav-link" href="#practica">U2: 206, 207, 226–228, 237–238</a><a class="nav-link" href="#practica">U3: Empleado → EmpresaI (301–314)</a><a class="nav-link" href="#practica">Proyecto Videoclub (334–337)</a><a class="nav-link" href="#practica">U4: Cookies y Sesiones (401–404)</a></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuToggle" type="button">Menú</button>
+        <span class="topbar-title">DWES · PHP 8 — Teoría comentada, Cookies/Sesiones y Ejercicios</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="themeToggle" type="button">Modo claro</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <span class="hero-eyebrow">Desarrollo Web en Entorno Servidor · PHP 8</span>
+        <h2>Guía interactiva de DWES con código comentado y ejercicios resueltos</h2>
+        <p>Consulta el temario completo desde el mapa mental inicial, repasa cada función con explicaciones paso a paso, prueba el simulador de Cookies y Sesiones, y revisa o ejecuta los archivos reales PHP organizados por carpetas.</p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>4 Unidades</strong><span>Arquitecturas → Cookies/Sesiones</span></div>
+          <div class="stat-pill"><strong>26 Ejercicios</strong><span>Enunciado + solución comentada</span></div>
+          <div class="stat-pill"><strong>Videoclub PSR-4</strong><span>Namespaces + excepciones</span></div>
+          <div class="stat-pill"><strong>Modo Oscuro</strong><span>Resaltado de color por defecto</span></div>
+        </div>
+      </section>
+
+      <section class="mindmap-section" id="mapa-mental">
+        <div class="mindmap-header">
+          <div>
+            <h3>Mapa mental del temario</h3>
+            <p>Pulsa cualquier rama para plegarla o despliega un apartado para saltar directamente a su explicación.</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+            <button class="btn btn-sm" id="mmExpandAll" type="button">Expandir todo</button>
+            <button class="btn btn-sm" id="mmCollapseAll" type="button">Colapsar todo</button>
+          </div>
+        </div>
+        <div class="mindmap-stage">
+          <div class="mm-root-wrap">
+            <div class="mm-root">DWES · PHP 8</div>
+            <div class="mm-branches"><div class="mm-branch" style="--branch-color: #38bdf8"><button class="mm-branch-btn" type="button" aria-expanded="true"><span>U1 · Arquitecturas Web</span><span class="mm-chevron">▼</span></button><div class="mm-leaves"><a class="mm-leaf" href="#u1-spa">Tradicional vs SPA</a><a class="mm-leaf" href="#u1-capas">3 Capas: Tier vs Layer</a><a class="mm-leaf" href="#u1-mvc">Patrón MVC</a></div></div><div class="mm-branch" style="--branch-color: #a78bfa"><button class="mm-branch-btn" type="button" aria-expanded="true"><span>U2 · Fundamentos PHP 8</span><span class="mm-chevron">▼</span></button><div class="mm-leaves"><a class="mm-leaf" href="#u2-sintaxis">Salida, comentarios y constantes</a><a class="mm-leaf" href="#u2-flujo">Operadores, flujo y flags</a><a class="mm-leaf" href="#u2-arrays">Arrays asociativos y 2D</a><a class="mm-leaf" href="#u2-funciones">Funciones (...), ámbito e include</a><a class="mm-leaf" href="#u2-math">printf, sprintf y matemáticas</a></div></div><div class="mm-branch" style="--branch-color: #34d399"><button class="mm-branch-btn" type="button" aria-expanded="true"><span>U3 · POO en PHP 8</span><span class="mm-chevron">▼</span></button><div class="mm-leaves"><a class="mm-leaf" href="#u3-clases">Clases, orden y promoción PHP 8</a><a class="mm-leaf" href="#u3-herencia">Estáticas, herencia y abstractas</a><a class="mm-leaf" href="#u3-magicos">Métodos mágicos</a><a class="mm-leaf" href="#u3-namespaces">Namespaces y autoload</a><a class="mm-leaf" href="#u3-excepciones">Errores, excepciones y SPL</a></div></div><div class="mm-branch" style="--branch-color: #fbbf24"><button class="mm-branch-btn" type="button" aria-expanded="true"><span>U4 · Sesiones y Cookies</span><span class="mm-chevron">▼</span></button><div class="mm-leaves"><a class="mm-leaf" href="#u4-http">HTTP sin estado y comparativa</a><a class="mm-leaf" href="#u4-cookies">Cookies: setcookie() y $_COOKIE</a><a class="mm-leaf" href="#u4-sesiones">Sesiones: session_start() y $_SESSION</a><a class="mm-leaf" href="#u4-simulador">Simulador interactivo HTTP</a></div></div><div class="mm-branch" style="--branch-color: #fb7185"><button class="mm-branch-btn" type="button" aria-expanded="true"><span>Práctica · Ejercicios Resueltos</span><span class="mm-chevron">▼</span></button><div class="mm-leaves"><a class="mm-leaf" href="#practica">U2: 206, 207, 226–228, 237–238</a><a class="mm-leaf" href="#practica">U3: Empleado → EmpresaI (301–314)</a><a class="mm-leaf" href="#practica">Proyecto Videoclub (334–337)</a><a class="mm-leaf" href="#practica">U4: Cookies y Sesiones (401–404)</a></div></div></div>
+          </div>
+        </div>
+        <div class="mindmap-detail">
+          <span id="mmStatus">5 de 5 ramas expandidas</span>
+          <span>Atajo: usa el buscador lateral para filtrar por nombre de función (ej. <code>setcookie</code>, <code>array_keys</code>, <code>instanceof</code>).</span>
+        </div>
+      </section>
+
+      <div class="unit-banner">
+  <div>
+    <span class="unit-tag">Unidad 1</span>
+    <h2>Arquitecturas Web y Patrón MVC</h2>
+    <p>Cómo se separan físicamente los servidores, lógicamente las capas de software y cómo organiza PHP el código en Modelo-Vista-Controlador.</p>
+  </div>
+</div>
+
+<article class="topic-card" id="u1-spa">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge">1.1 · Modelos de carga</span>
+      <h3>Arquitectura tradicional vs SPA (Single Page Application)</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u1-spa"> Repasado</label>
+  </div>
+  <p>En la <strong>arquitectura tradicional</strong> (como el renderizado clásico en PHP), cada navegación o formulario envía una petición HTTP al servidor y este devuelve una página HTML completa nueva. En una <strong>SPA</strong>, el navegador carga una única página inicial y pide únicamente datos (normalmente JSON) de forma asíncrona para actualizar partes del DOM.</p>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h5>Web tradicional (SSR con PHP)</h5>
+      <ul>
+        <li>El servidor procesa PHP y devuelve HTML listo para mostrar.</li>
+        <li>Excelente para SEO inicial y carga rápida en documentos.</li>
+        <li>Cada clic suele provocar recarga completa de página.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h5>SPA (Single Page Application)</h5>
+      <ul>
+        <li>HTML/JS inicial + peticiones API (JSON) bajo demanda.</li>
+        <li>Transiciones fluidas sin parpadeo de recarga completa.</li>
+        <li>El backend (PHP/REST) se dedica a negocio y datos.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="u1-capas">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge">1.2 · Separación de responsabilidades</span>
+      <h3>Arquitectura de 3 capas: físicas (<em>tier</em>) vs lógicas (<em>layer</em>)</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u1-capas"> Repasado</label>
+  </div>
+  <p>Un error habitual es confundir cuántas máquinas hay con cómo está organizado el código. En ingeniería web distinguimos estrictamente entre <strong>tiers</strong> (hardware) y <strong>layers</strong> (software):</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Concepto</th><th>Qué separa</th><th>Capas habituales</th><th>Objetivo principal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Tier (Capa física)</strong></td>
+          <td>Elementos hardware separados en red (pueden agruparse en <em>cluster</em>)</td>
+          <td>1. Servidor Web<br>2. Servidor de Aplicaciones<br>3. Servidor de Base de Datos</td>
+          <td>Seguridad perimetral (firewalls/VPN), tolerancia a fallos y escalabilidad horizontal.</td>
+        </tr>
+        <tr>
+          <td><strong>Layer (Capa lógica)</strong></td>
+          <td>Módulos de código según su responsabilidad funcional</td>
+          <td>1. Presentación (UI/HTML/CSS)<br>2. Negocio / Aplicación / Proceso<br>3. Datos / Persistencia (SQL/PDO)</td>
+          <td>Mantenibilidad, reutilización y libertad de tecnologías por capa.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout ok">
+    <strong>No confundir capas con servidores:</strong> En producción se colocan varios servidores idénticos dentro de una misma capa física (un <em>cluster</em>) para repartir carga y tolerar caídas sin añadir una nueva "capa".
+  </div>
+</article>
+
+<article class="topic-card" id="u1-mvc">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge">1.3 · Arquitectura MVC</span>
+      <h3>Patrón Modelo-Vista-Controlador</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u1-mvc"> Repasado</label>
+  </div>
+  <p><strong>MVC</strong> separa los datos y la lógica de negocio de la interfaz de usuario y de la coordinación de peticiones. Así el código es más fácil de probar, mantener y reutilizar entre varios desarrolladores.</p>
+  <div class="flow-strip">
+    <span class="flow-step">Usuario</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Controlador</span><span class="flow-arrow">⇄</span>
+    <span class="flow-step">Modelo (BD / Lógica)</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Vista (HTML)</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Navegador</span>
+  </div>
+  <div class="grid-3">
+    <div class="mini-card">
+      <h5>Modelo</h5>
+      <p>Representa los datos y gestiona todos los accesos a ellos (consultas y actualizaciones en base de datos). Solo se accede a través del controlador.</p>
+    </div>
+    <div class="mini-card">
+      <h5>Controlador</h5>
+      <p>Recibe las acciones del usuario (GET/POST), solicita información o cambios al modelo y prepara los datos que entregará a la vista.</p>
+    </div>
+    <div class="mini-card">
+      <h5>Vista</h5>
+      <p>Muestra visualmente la información recibida del controlador (plantillas HTML/PHP) y ofrece enlaces/formularios que generan nuevas peticiones.</p>
+    </div>
+  </div>
+</article>
+
+      <div class="unit-banner">
+  <div>
+    <span class="unit-tag">Unidad 2</span>
+    <h2>Fundamentos del Lenguaje PHP 8</h2>
+    <p>Salida HTML, constantes, operadores, arrays asociativos y bidimensionales, funciones variádicas, ámbito, plantillas y matemáticas.</p>
+  </div>
+</div>
+
+<article class="topic-card" id="u2-sintaxis">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge purple">2.1 · Sintaxis básica</span>
+      <h3>Salida de texto, comentarios y constantes</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u2-sintaxis"> Repasado</label>
+  </div>
+  <p>PHP puede incrustarse directamente dentro de HTML usando <code>&lt;?php ... ?&gt;</code>. La etiqueta corta <code>&lt;?= $expr ?&gt;</code> equivale exactamente a <code>&lt;?php echo $expr; ?&gt;</code> y es la forma recomendada dentro de plantillas HTML. A diferencia de <code>echo</code> (que admite múltiples argumentos y no devuelve valor), <code>print()</code> admite uno y devuelve siempre <code>1</code>.</p>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>salida_constantes.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+// Comentario de una sola línea
+/* Comentario de bloque
+   que puede ocupar varias líneas */
+
+// Constantes: SIEMPRE en MAYÚSCULAS y SIN símbolo $
+define(&quot;PI&quot;, 3.1416); // Válida en tiempo de ejecución (también dentro de if)
+const IVA = 0.21;     // Definida en tiempo de compilación (admitida también en clases)
+
+echo &quot;PI vale &quot;, PI, &quot; y el IVA es &quot;, IVA;
+// Además existen constantes mágicas: __FILE__, __DIR__, __LINE__, __CLASS__
+?&gt;
+&lt;p&gt;&lt;?= &quot;Atajo limpio para imprimir en HTML&quot; ?&gt;&lt;/p&gt;
+&lt;p&gt;&lt;?php print(&quot;Salida mediante print()&quot;); ?&gt;&lt;/p&gt;</code></pre></div>
+</article>
+
+<article class="topic-card" id="u2-flujo">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge purple">2.2 · Operadores y control</span>
+      <h3>Operadores aritméticos y salidas limpias de bucles (<em>flag</em> vs <code>break</code>)</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u2-flujo"> Repasado</label>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operador</th><th>Nombre</th><th>Qué hace exactamente</th></tr></thead>
+      <tbody>
+        <tr><td><code>-$a</code></td><td>Negación</td><td>Invierte el signo de <code>$a</code>.</td></tr>
+        <tr><td><code>+  -  *  /</code></td><td>Aritméticos básicos</td><td>Suma, resta, multiplicación y división (en PHP <code>/</code> devuelve <code>float</code> si no es exacta).</td></tr>
+        <tr><td><code>$a % $b</code></td><td>Módulo (resto)</td><td>Resto entero de dividir <code>$a</code> entre <code>$b</code> (útil para paridad o descomposición de dinero).</td></tr>
+        <tr><td><code>$a ** $b</code></td><td>Potencia</td><td>Eleva <code>$a</code> a la potencia <code>$b</code> (ej. <code>2 ** 3 === 8</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Aunque PHP dispone de <code>break</code> (corta el bucle) y <code>continue</code> (salta a la siguiente iteración), en código estructurado suele preferirse una <strong>variable bandera (<em>flag</em>)</strong> booleana en la condición del bucle para que exista un único punto de salida fácil de leer y depurar:</p>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>bucle_con_flag.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+// Variable flag: evita rupturas bruscas con break/continue
+$salir = false;
+
+for ($i = 1; $i &lt;= 10 &amp;&amp; !$salir; $i++) {
+    if ($i === 5) {
+        echo &quot;Salgo limpiamente cuando i = 5&quot;;
+        $salir = true; // En la siguiente comprobación del for el bucle termina
+    }
+}</code></pre></div>
+</article>
+
+<article class="topic-card" id="u2-arrays">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge purple">2.3 · Estructuras de datos</span>
+      <h3>Arrays asociativos, bidimensionales y funciones esenciales</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u2-arrays"> Repasado</label>
+  </div>
+  <p>En PHP todos los arrays son mapas ordenados. Los <strong>arrays asociativos</strong> guardan pares <code>clave => valor</code> (por ejemplo, país → capital). <strong>Cuidado:</strong> si añades un elemento sin clave (<code>$capitales[] = "Madrid"</code>), PHP le asignará una clave numérica (<code>0</code>) mezclando índices con texto.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Función</th><th>Qué devuelve / efecto</th><th>Cuándo usarla</th></tr></thead>
+      <tbody>
+        <tr><td><code>print_r($array)</code></td><td>Imprime estructura legible del array</td><td>Depuración rápida (en HTML conviene envolver en <code>&lt;pre&gt;</code>).</td></tr>
+        <tr><td><code>var_dump($mixed)</code></td><td>Imprime tipo, longitud y valor exacto</td><td>Depuración precisa (distingue <code>null</code>, <code>false</code>, <code>""</code>, <code>0</code>).</td></tr>
+        <tr><td><code>array_push($arr, $e)</code></td><td>Añade al final (modifica por referencia)</td><td>Insertar varios elementos seguidos (para uno basta <code>$arr[] = $e</code>).</td></tr>
+        <tr><td><code>array_pop($arr)</code></td><td>Extrae y elimina el último elemento</td><td>Comportamiento de pila (LIFO).</td></tr>
+        <tr><td><code>in_array($elem, $arr, true)</code></td><td><code>bool</code> si existe el valor</td><td>Usa el 3.º parámetro <code>true</code> para comparación estricta (<code>===</code>).</td></tr>
+        <tr><td><code>array_keys($arr)</code></td><td>Nuevo array indexado con solo las claves</td><td>Obtener nombres de campos o países para ordenarlos.</td></tr>
+        <tr><td><code>sort($arr)</code></td><td>Ordena por valor y <strong>reindexa</strong> claves a 0..N</td><td>Arrays secuenciales (para mantener claves asociativas usa <code>asort</code>).</td></tr>
+        <tr><td><code>unset($arr['clave'])</code></td><td>Elimina la entrada indicada</td><td>Borrar una clave concreta sin alterar el resto.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>arrays_asociativos_2d.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+// Array asociativo (clave =&gt; valor)
+$capitales = [
+    &#x27;Italia&#x27;   =&gt; &#x27;Roma&#x27;,
+    &#x27;Francia&#x27;  =&gt; &#x27;París&#x27;,
+    &#x27;Portugal&#x27; =&gt; &#x27;Lisboa&#x27;,
+];
+$capitales[&#x27;Alemania&#x27;] = &#x27;Berlín&#x27;;      // Añade nueva pareja clave-valor
+echo &quot;Capital de Francia: {$capitales[&#x27;Francia&#x27;]}&lt;br&gt;&quot;;
+
+// Recorrido separando clave y valor
+foreach ($capitales as $pais =&gt; $ciudad) {
+    echo &quot;{$pais}: {$ciudad}&lt;br&gt;&quot;;
+}
+
+// OJO: asignar un array a otra variable realiza una COPIA (copy-on-write)
+$paises = array_keys($capitales);
+sort($paises);            // Ordena alfabéticamente: Alemania, Francia, Italia, Portugal
+unset($capitales[&#x27;Francia&#x27;]);
+
+// Array bidimensional (array de arrays asociativos = tabla)
+$menus = [
+    [&#x27;Plato1&#x27; =&gt; &#x27;Macarrones&#x27;, &#x27;Postre&#x27; =&gt; &#x27;Helado de vainilla&#x27;],
+    [&#x27;Plato1&#x27; =&gt; &#x27;Sopa&#x27;,       &#x27;Postre&#x27; =&gt; &#x27;Arroz con leche&#x27;],
+];
+echo &quot;Postre del primer menú: &quot; . $menus[0][&#x27;Postre&#x27;];</code></pre></div>
+</article>
+
+<article class="topic-card" id="u2-funciones">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge purple">2.4 · Modularidad</span>
+      <h3>Operador <code>...</code> (variádico y <em>unpacking</em>), ámbito e <code>include</code></h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u2-funciones"> Repasado</label>
+  </div>
+  <p>El operador <code>...</code> tiene dos usos opuestos según dónde aparezca: en la <strong>definición</strong> de una función agrupa un número variable de argumentos en un array; en la <strong>llamada</strong> descompone un array en argumentos individuales.</p>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>funciones_ambito_spread.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+// 1) Uso variádico: recibe cualquier cantidad de números en $numeros (array)
+function sumaTodos(int ...$numeros): int|false
+{
+    if (count($numeros) === 0) {
+        return false; // Sin argumentos devolvemos false
+    }
+    $suma = 0;
+    foreach ($numeros as $num) {
+        $suma += $num;
+    }
+    return $suma;
+}
+echo sumaTodos(1, 5, 9); // 15
+
+// 2) Uso unpacking (spread): expande un array hacia parámetros normales
+function suma(int $a, int $b): int { return $a + $b; }
+$par = [1, 5];
+echo suma(...$par); // Equivale a suma(1, 5) -&gt; 6
+
+// 3) Ámbito local vs global
+$ciudad = &#x27;Alicante&#x27;;
+function cambiaLocal(): void {
+    $ciudad = &#x27;Elche&#x27;;      // Variable LOCAL distinta de la externa
+    echo &quot;Local: $ciudad &quot;;
+}
+function cambiaGlobal(): void {
+    global $ciudad;         // Enlaza explícitamente con la variable global
+    $ciudad = &#x27;Elche&#x27;;
+}
+cambiaLocal();              // Muestra Elche, pero fuera sigue siendo Alicante
+cambiaGlobal();             // Ahora fuera también pasa a valer Elche</code></pre></div>
+  <div class="callout">
+    <strong>Inclusión de archivos y plantillas:</strong> <code>include</code> emite un <em>warning</em> y sigue si falta el archivo; <code>require</code> lanza un error fatal y detiene el script (úsalos con sufijo <code>_once</code> para evitar redeclaraciones). Con <code>include_once 'encabezado.php'</code> puedes crear plantillas reutilizables separando cabecera, cuerpo y pie.
+  </div>
+</article>
+
+<article class="topic-card" id="u2-math">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge purple">2.5 · Formato y cálculo</span>
+      <h3><code>printf</code> / <code>sprintf</code>, redondeo y constantes matemáticas</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u2-math"> Repasado</label>
+  </div>
+  <ul>
+    <li><strong><code>printf($formato, ...$args)</code></strong> imprime directamente una cadena formateada (<code>%s</code> string, <code>%d</code> entero decimal, <code>%.2f</code> flotante con 2 decimales). <strong><code>sprintf()</code></strong> hace exactamente lo mismo pero <em>devuelve</em> la cadena en lugar de imprimirla.</li>
+    <li><strong><code>number_format($num, $dec, $sepDec, $sepMiles)</code></strong> da formato regional legible (ej. <code>1.234,57</code>).</li>
+    <li><strong>Redondeo:</strong> <code>abs()</code> (valor absoluto), <code>floor()</code> (hacia abajo), <code>ceil()</code> (hacia arriba) y <code>round($n, $precision)</code> (al más cercano).</li>
+    <li><strong>Constantes y aleatorios:</strong> <code>M_PI</code>, <code>M_E</code>, <code>PHP_INT_MAX</code>, <code>pow()</code>, <code>sqrt()</code>, <code>max()</code>/<code>min()</code>, <code>mt_rand($min, $max)</code> (más rápido que <code>rand()</code>).</li>
+  </ul>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>formato_y_math.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+$num = 33;
+$jugador = &#x27;Larry Bird&#x27;;
+printf(&quot;%s llevaba el número %d\n&quot;, $jugador, $num);     // Imprime
+$frase = sprintf(&quot;%s llevaba el número %d&quot;, $jugador, $num); // Guarda en variable
+
+$precio = 1234.5678;
+echo number_format($precio, 2, &#x27;,&#x27;, &#x27;.&#x27;); // &quot;1.234,57&quot;
+echo floor(7.7);  // 7
+echo ceil(7.1);   // 8
+echo round(4.49, 1); // 4.5</code></pre></div>
+</article>
+
+      <div class="unit-banner">
+  <div>
+    <span class="unit-tag">Unidad 3</span>
+    <h2>PHP Orientado a Objetos (PHP 8)</h2>
+    <p>Promoción de propiedades del constructor, orden de clase, miembros estáticos, herencia, abstractas, métodos mágicos, namespaces y excepciones.</p>
+  </div>
+</div>
+
+<article class="topic-card" id="u3-clases">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge green">3.1 · Clases y PHP 8</span>
+      <h3>El orden importa y promoción de propiedades del constructor</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u3-clases"> Repasado</label>
+  </div>
+  <p>En PHP 8 se simplificó radicalmente la declaración de clases mediante la <strong>promoción de propiedades del constructor</strong>: basta añadir la visibilidad (<code>public</code>, <code>protected</code> o <code>private</code>) en los parámetros de <code>__construct()</code> para declarar la propiedad y asignarla automáticamente.</p>
+  <div class="grid-2">
+    <div>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>PHP 7</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+// Estilo clásico PHP 7 (repetitivo)
+class Punto7 {
+    protected float $x;
+    protected float $y;
+    protected float $z;
+
+    public function __construct(
+        float $x = 0.0,
+        float $y = 0.0,
+        float $z = 0.0
+    ) {
+        $this-&gt;x = $x;
+        $this-&gt;y = $y;
+        $this-&gt;z = $z;
+    }
+}</code></pre></div>
+    </div>
+    <div>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>PHP 8</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+// PHP 8: declara y asigna en un solo paso
+class Punto8 {
+    public function __construct(
+        protected float $x = 0.0,
+        protected float $y = 0.0,
+        protected float $z = 0.0,
+    ) {}
+}</code></pre></div>
+    </div>
+  </div>
+  <div class="callout ok">
+    <strong>Orden recomendado dentro de una clase PHP:</strong> 1) <code>declare(strict_types=1);</code> → 2) Constantes y propiedades → 3) Constructor <code>__construct()</code> → 4) Getters y setters → 5) Resto de métodos de negocio.
+  </div>
+</article>
+
+<article class="topic-card" id="u3-herencia">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge green">3.2 · Reutilización</span>
+      <h3>Miembros estáticos, herencia, clases abstractas e interfaces</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u3-herencia"> Repasado</label>
+  </div>
+  <ul>
+    <li><strong>Estáticos (<code>static</code> / <code>::</code>):</strong> pertenecen a la clase (no a un objeto concreto) y su valor se comparte entre todas las instancias. Dentro de la clase se accede con <code>self::$prop</code> o <code>self::CONSTANTE</code>.</li>
+    <li><strong>Herencia (<code>extends</code>):</strong> una subclase reutiliza propiedades <code>protected</code>/<code>public</code> y métodos del padre; puede llamar al constructor o método original con <code>parent::__construct()</code> y <code>parent::mostrarResumen()</code>.</li>
+    <li><strong>Clases abstractas (<code>abstract class</code>):</strong> no se pueden instanciar directamente con <code>new</code>. Pueden mezclar métodos implementados y métodos <code>abstract</code> que toda hija está obligada a definir.</li>
+    <li><strong>Interfaces (<code>interface</code> / <code>implements</code>):</strong> contratos puros con firmas públicas que una clase debe cumplir (una clase solo hereda de una padre, pero puede implementar varias interfaces).</li>
+  </ul>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>abstracta_y_herencia.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+abstract class Producto {
+    public function __construct(private string $codigo) {}
+    public function getCodigo(): string { return $this-&gt;codigo; }
+
+    // Obliga a todas las subclases concretas a implementar este método
+    abstract public function mostrarResumen(): void;
+}
+
+class Tv extends Producto {
+    public function __construct(
+        string $codigo,
+        private int $pulgadas,
+        private string $tecnologia,
+    ) {
+        parent::__construct($codigo); // Inicializa $codigo en la clase padre
+    }
+
+    public function mostrarResumen(): void {
+        echo &quot;&lt;p&gt;TV {$this-&gt;tecnologia} de {$this-&gt;pulgadas}\&quot; (Cód: {$this-&gt;getCodigo()})&lt;/p&gt;&quot;;
+    }
+}</code></pre></div>
+</article>
+
+<article class="topic-card" id="u3-magicos">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge green">3.3 · Magic Methods</span>
+      <h3>Métodos mágicos más utilizados en PHP</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u3-magicos"> Repasado</label>
+  </div>
+  <p>Empiezan siempre por doble guion bajo (<code>__</code>) y PHP los invoca automáticamente ante ciertos eventos del ciclo de vida del objeto:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método mágico</th><th>Cuándo se ejecuta</th><th>Uso habitual</th></tr></thead>
+      <tbody>
+        <tr><td><code>__construct()</code> / <code>__destruct()</code></td><td>Al crear el objeto / al perder todas sus referencias</td><td>Inicializar propiedades / cerrar ficheros o conexiones a BD.</td></tr>
+        <tr><td><code>__toString(): string</code></td><td>Al usar el objeto como texto (<code>echo $obj</code>)</td><td>Devolver una representación legible del objeto.</td></tr>
+        <tr><td><code>__get($p)</code> / <code>__set($p, $v)</code></td><td>Al leer/escribir una propiedad privada o inexistente</td><td>Interceptar accesos dinámicos (mejor getters/setters explícitos).</td></tr>
+        <tr><td><code>__isset($p)</code> / <code>__unset($p)</code></td><td>Al llamar a <code>isset()</code> o <code>unset()</code> sobre propiedades ocultas</td><td>Controlar existencia o borrado de atributos virtuales.</td></tr>
+        <tr><td><code>__sleep()</code> / <code>__wakeup()</code></td><td>Al usar <code>serialize()</code> / <code>unserialize()</code></td><td>Elegir qué propiedades se persisten al serializar.</td></tr>
+        <tr><td><code>__call()</code> / <code>__callStatic()</code></td><td>Al invocar un método inaccesible o inexistente</td><td>Simular sobrecarga de métodos o proxies.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<article class="topic-card" id="u3-namespaces">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge green">3.4 · Organización</span>
+      <h3>Espacios de nombres (<em>namespaces</em>) y autocarga</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u3-namespaces"> Repasado</label>
+  </div>
+  <p>Funcionan de forma equivalente a los paquetes en Java y evitan colisiones de nombres entre librerías. Se declaran como <strong>primera instrucción</strong> tras <code>declare(strict_types=1);</code> separando subniveles con barra invertida (<code>\</code>). Recomendación: <strong>un solo namespace por archivo</strong> replicando su ruta en carpetas.</p>
+  <ul>
+    <li><strong>Acceso sin cualificar:</strong> <code>Producto</code> (busca en el namespace actual).</li>
+    <li><strong>Acceso cualificado:</strong> <code>Util\VideoclubException</code> (ruta relativa desde el namespace actual).</li>
+    <li><strong>Totalmente cualificado:</strong> <code>\Dwes\ProyectoVideoclub\Dvd</code> (ruta absoluta desde la raíz global).</li>
+  </ul>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejemplos/namespaces_autoload.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejemplo comentado: Autocarga automática PSR-4 sencilla con spl_autoload_register.
+ * Cada vez que PHP encuentra una clase que aún no está cargada en memoria,
+ * ejecuta esta función pasándole el nombre completo con su namespace.
+ */
+spl_autoload_register(function (string $nombreClase): void {
+    // Convertimos el separador de namespace &quot;\&quot; en separador de carpetas &quot;/&quot;
+    $rutaRelativa = str_replace(&#x27;\\&#x27;, DIRECTORY_SEPARATOR, $nombreClase) . &#x27;.php&#x27;;
+    $archivo = __DIR__ . &#x27;/../ejercicios/videoclub/app/&#x27; . $rutaRelativa;
+
+    // Solo requerimos el archivo si realmente existe en disco
+    if (is_file($archivo)) {
+        require_once $archivo;
+    }
+});
+
+// Ejemplo de acceso con &quot;use&quot; (alias limpio sin escribir la ruta entera)
+use Dwes\ProyectoVideoclub\Dvd;
+
+$pelicula = new Dvd(&#x27;Origen&#x27;, 1, 15.0, &#x27;es,en,fr&#x27;, &#x27;16:9&#x27;);
+$pelicula-&gt;muestraResumen();</code></pre></div>
+</article>
+
+<article class="topic-card" id="u3-excepciones">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge green">3.5 · Robustez</span>
+      <h3>Gestión de errores, excepciones personalizadas y SPL</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u3-excepciones"> Repasado</label>
+  </div>
+  <p>PHP permite configurar errores clásicos con <code>error_reporting(E_ALL &amp; ~E_NOTICE)</code>, interceptarlos temporalmente con <code>set_error_handler('miFuncion')</code> y revertir con <code>restore_error_handler()</code>. Sin embargo, para errores lógicos o de negocio se usan <strong>excepciones</strong> mediante <code>try / catch / finally</code> y <code>throw new Exception($mensaje, $codigo)</code>, pudiendo consultar <code>$e-&gt;getMessage()</code> y <code>$e-&gt;getCode()</code>.</p>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejemplos/excepciones_spl.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejemplo comentado: Gestión clásica de errores vs Excepciones try/catch/finally.
+ * En PHP moderno, cualquier fallo de dominio (división por cero, saldo insuficiente)
+ * debe lanzarse con &quot;throw&quot; y capturarse con bloques catch específicos primero.
+ */
+
+class DivisionPorCeroException extends InvalidArgumentException {}
+
+function dividir(float $dividendo, float $divisor): float
+{
+    if ($divisor == 0.0) {
+        // Lanzamos una excepción personalizada con mensaje y código de error
+        throw new DivisionPorCeroException(&#x27;No se puede dividir entre cero.&#x27;, 1001);
+    }
+    return $dividendo / $divisor;
+}
+
+try {
+    echo dividir(10, 2) . PHP_EOL; // 5
+    echo dividir(10, 0) . PHP_EOL; // Lanza DivisionPorCeroException
+} catch (DivisionPorCeroException $e) {
+    echo &quot;[Error #{$e-&gt;getCode()}] {$e-&gt;getMessage()}&quot; . PHP_EOL;
+} catch (Throwable $e) {
+    // Throwable captura tanto Exception como Error del motor PHP
+    echo &#x27;Error inesperado: &#x27; . $e-&gt;getMessage() . PHP_EOL;
+} finally {
+    // Se ejecuta SIEMPRE (ideal para cerrar ficheros o liberar recursos)
+    echo &#x27;Operación finalizada.&#x27; . PHP_EOL;
+}</code></pre></div>
+</article>
+
+      <div class="unit-banner">
+  <div>
+    <span class="unit-tag">Unidad 4 · Guía profunda</span>
+    <h2>Sesiones, Cookies y Estado en HTTP</h2>
+    <p>Qué son realmente, dónde se guardan, cómo se crean paso a paso con todas sus opciones, seguridad y ejemplos completamente comentados.</p>
+  </div>
+</div>
+
+<article class="topic-card" id="u4-http">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge amber">4.1 · Fundamento</span>
+      <h3>¿Por qué necesitamos Cookies y Sesiones? (HTTP es <em>stateless</em>)</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u4-http"> Repasado</label>
+  </div>
+  <p>El protocolo <strong>HTTP no tiene memoria</strong>: cada vez que recargas una página o envías un formulario, el servidor atiende la petición como si fuera la primera vez que ve a ese usuario. Para recordar un carrito, el idioma o si alguien ha iniciado sesión, necesitamos mecanismos de <strong>persistencia de estado</strong>:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Característica</th><th>Cookie (<code>setcookie</code> / <code>$_COOKIE</code>)</th><th>Sesión (<code>session_start</code> / <code>$_SESSION</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dónde se guardan los datos</strong></td><td>En el <strong>navegador del cliente</strong> (archivo/almacén local).</td><td>En el <strong>servidor</strong> (por defecto en ficheros <code>/tmp/sess_*</code>).</td></tr>
+        <tr><td><strong>Qué viaja por red en cada petición</strong></td><td>Todas las cookies del dominio (cabecera <code>Cookie:</code>).</td><td>Solo un identificador aleatorio llamado <code>PHPSESSID</code>.</td></tr>
+        <tr><td><strong>Seguridad / manipulación</strong></td><td>El usuario puede leerlas y modificarlas (¡NO guardes roles ni precios!).</td><td>Mucho más segura: el cliente no ve ni edita <code>$_SESSION</code>.</td></tr>
+        <tr><td><strong>Duración habitual</strong></td><td>Persistente (días/meses) si indicas <code>expires</code> en el futuro.</td><td>Temporal hasta cerrar navegador o expirar por inactividad.</td></tr>
+        <tr><td><strong>Tamaño máximo</strong></td><td>~4 KB por cookie.</td><td>Limitado solo por la memoria/disco del servidor.</td></tr>
+        <tr><td><strong>Uso ideal</strong></td><td>Preferencias visuales (tema, idioma), recordatorio de consentimiento.</td><td>Login de usuario, roles/permisos, carritos de compra.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<article class="topic-card" id="u4-cookies">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge amber">4.2 · Cliente</span>
+      <h3>Cookies en profundidad: <code>setcookie()</code>, lectura y borrado</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u4-cookies"> Repasado</label>
+  </div>
+  <p>Una <strong>cookie</strong> es un pequeño par <code>nombre=valor</code> que el servidor pide al navegador que almacene mediante la cabecera HTTP de respuesta <code>Set-Cookie</code>. A partir de la <strong>siguiente</strong> petición, el navegador la envía automáticamente dentro de la cabecera <code>Cookie</code> y PHP rellena la superglobal <code>$_COOKIE</code>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Opción de <code>setcookie()</code></th><th>Qué controla</th><th>Recomendación segura</th></tr></thead>
+      <tbody>
+        <tr><td><code>expires</code></td><td>Marca Unix (<code>time() + seg</code>) en que caduca. Si vale <code>0</code> muere al cerrar el navegador.</td><td>Para borrar, usa una fecha pasada: <code>time() - 3600</code>.</td></tr>
+        <tr><td><code>path</code></td><td>Ruta del dominio donde se enviará la cookie.</td><td><code>'/'</code> para que funcione en toda la web (debe coincidir al borrar).</td></tr>
+        <tr><td><code>domain</code></td><td>Subdominio permitido (por defecto el host actual).</td><td>Déjalo vacío salvo que necesites compartir entre subdominios.</td></tr>
+        <tr><td><code>secure</code></td><td>Si es <code>true</code>, solo viaja por conexiones cifradas <strong>HTTPS</strong>.</td><td><code>true</code> siempre en producción (o <code>isset($_SERVER['HTTPS'])</code>).</td></tr>
+        <tr><td><code>httponly</code></td><td>Bloquea el acceso desde JavaScript (<code>document.cookie</code>).</td><td><code>true</code> siempre que JS no la necesite (mitiga robo por XSS).</td></tr>
+        <tr><td><code>samesite</code></td><td>Controla si se envía en peticiones desde otros sitios web.</td><td><code>'Lax'</code> (equilibrio ideal) o <code>'Strict'</code> para zonas críticas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout danger">
+    <strong>Dos trampas clásicas con cookies:</strong><br>
+    1) <em>Headers already sent:</em> <code>setcookie()</code> debe llamarse <strong>antes</strong> de cualquier <code>echo</code>, espacio en blanco o etiqueta HTML.<br>
+    2) <em>No se ve al instante:</em> llamar a <code>setcookie('x', '1')</code> NO actualiza <code>$_COOKIE['x']</code> en esa misma ejecución; estará disponible en la siguiente petición HTTP (por eso suele hacerse <code>header('Location: ...'); exit;</code>).
+  </div>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejemplos/cookies_basico.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejemplo comentado: Ciclo de vida completo de una cookie en PHP 8.
+ * IMPORTANTE: setcookie() modifica la cabecera HTTP &quot;Set-Cookie&quot;, por lo que
+ * DEBE ejecutarse antes de imprimir cualquier salida HTML, espacio o echo.
+ */
+
+// 1) BORRAR cookie: se vuelve a enviar con expiración en el pasado
+if (isset($_GET[&#x27;accion&#x27;]) &amp;&amp; $_GET[&#x27;accion&#x27;] === &#x27;borrar&#x27;) {
+    setcookie(&#x27;idioma&#x27;, &#x27;&#x27;, [
+        &#x27;expires&#x27;  =&gt; time() - 3600, // Hace 1 hora -&gt; el navegador la elimina
+        &#x27;path&#x27;     =&gt; &#x27;/&#x27;,           // Debe coincidir con el path original
+        &#x27;httponly&#x27; =&gt; true,          // No accesible desde JavaScript (mitiga XSS)
+        &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,         // Protege parcialmente frente a CSRF
+    ]);
+    // Redirigimos para que $_COOKIE ya no contenga la cookie en la nueva petición
+    header(&#x27;Location: cookies_basico.php&#x27;);
+    exit;
+}
+
+// 2) CREAR o ACTUALIZAR cookie desde parámetro GET (?idioma=es|en|fr)
+if (isset($_GET[&#x27;idioma&#x27;])) {
+    $permitidos = [&#x27;es&#x27;, &#x27;en&#x27;, &#x27;fr&#x27;];
+    $elegido = in_array($_GET[&#x27;idioma&#x27;], $permitidos, true) ? $_GET[&#x27;idioma&#x27;] : &#x27;es&#x27;;
+
+    // PHP 7.3+ admite un array de opciones (mucho más legible y seguro)
+    setcookie(&#x27;idioma&#x27;, $elegido, [
+        &#x27;expires&#x27;  =&gt; time() + 60 * 60 * 24 * 30, // Expira en 30 días
+        &#x27;path&#x27;     =&gt; &#x27;/&#x27;,                        // Disponible en todo el dominio
+        &#x27;secure&#x27;   =&gt; isset($_SERVER[&#x27;HTTPS&#x27;]),   // Solo HTTPS si está activo
+        &#x27;httponly&#x27; =&gt; true,                       // Bloquea document.cookie en JS
+        &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,                      // Envío seguro en navegación normal
+    ]);
+
+    // OJO: setcookie() NO actualiza $_COOKIE en esta misma ejecución;
+    // por eso redirigimos o guardamos en una variable local temporal.
+    header(&#x27;Location: cookies_basico.php&#x27;);
+    exit;
+}
+
+// 3) LEER cookie existente (usando fusión nula ?? si aún no existe)
+$idiomaActual = $_COOKIE[&#x27;idioma&#x27;] ?? &#x27;es&#x27;;
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Cookies en PHP 8&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Idioma actual: &lt;?= htmlspecialchars($idiomaActual) ?&gt;&lt;/h1&gt;
+  &lt;p&gt;
+    &lt;a href=&quot;?idioma=es&quot;&gt;Español&lt;/a&gt; |
+    &lt;a href=&quot;?idioma=en&quot;&gt;English&lt;/a&gt; |
+    &lt;a href=&quot;?idioma=fr&quot;&gt;Français&lt;/a&gt; |
+    &lt;a href=&quot;?accion=borrar&quot;&gt;Borrar cookie&lt;/a&gt;
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+</article>
+
+<article class="topic-card" id="u4-sesiones">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge amber">4.3 · Servidor</span>
+      <h3>Sesiones en profundidad: <code>session_start()</code>, funciones clave y cierre seguro</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u4-sesiones"> Repasado</label>
+  </div>
+  <p>Una <strong>sesión</strong> crea un almacén privado en el servidor asociado a un único usuario. Cuando ejecutas <code>session_start()</code>, PHP comprueba si el navegador envió la cookie <code>PHPSESSID</code>: si no existe (o no corresponde a ningún archivo), genera un ID aleatorio nuevo y crea un archivo vacío en el servidor; si existe, carga automáticamente los datos previos dentro del array superglobal <code>$_SESSION</code>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Función de sesión</th><th>Qué hace exactamente</th></tr></thead>
+      <tbody>
+        <tr><td><code>session_set_cookie_params([...])</code></td><td>Configura <code>lifetime</code>, <code>secure</code>, <code>httponly</code> y <code>samesite</code> de <code>PHPSESSID</code>. Llamar <strong>antes</strong> de <code>session_start()</code>.</td></tr>
+        <tr><td><code>session_start()</code></td><td>Inicia una nueva sesión o reanuda la existente (también debe ir antes de imprimir HTML).</td></tr>
+        <tr><td><code>session_id()</code></td><td>Devuelve (o cambia) el identificador actual de sesión.</td></tr>
+        <tr><td><code>session_name()</code></td><td>Devuelve el nombre de la cookie de sesión (por defecto <code>PHPSESSID</code>).</td></tr>
+        <tr><td><code>session_status()</code></td><td>Indica si está deshabilitada (<code>PHP_SESSION_DISABLED</code>), sin iniciar (<code>NONE</code>) o activa (<code>ACTIVE</code>).</td></tr>
+        <tr><td><code>session_regenerate_id(true)</code></td><td>Genera un ID nuevo y <strong>borra el anterior</strong>. Obligatorio justo tras validar un login para evitar <em>Session Fixation</em>.</td></tr>
+        <tr><td><code>session_unset()</code></td><td>Vacía las variables en memoria (equivalente a <code>$_SESSION = []</code>).</td></tr>
+        <tr><td><code>session_destroy()</code></td><td>Elimina los datos guardados en el servidor (no borra la cookie del navegador por sí sola; hay que expirarla manualmente).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejemplos/sesiones_login_logout.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejemplo comentado: Autenticación y cierre seguro con sesiones PHP 8.
+ * Las sesiones guardan los datos en el SERVIDOR y envían al navegador
+ * únicamente una cookie con el identificador aleatorio (PHPSESSID).
+ */
+
+// Configurar la cookie de sesión antes de llamar a session_start()
+session_set_cookie_params([
+    &#x27;lifetime&#x27; =&gt; 0,                          // Muere al cerrar el navegador
+    &#x27;path&#x27;     =&gt; &#x27;/&#x27;,
+    &#x27;secure&#x27;   =&gt; isset($_SERVER[&#x27;HTTPS&#x27;]),   // True en producción con HTTPS
+    &#x27;httponly&#x27; =&gt; true,                       // Impide robo via document.cookie
+    &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,                      // Mitiga ataques CSRF
+]);
+
+// Inicia o reanuda la sesión leyendo la cookie PHPSESSID recibida
+session_start();
+
+// Simulamos una tabla de usuarios (la contraseña SIEMPRE se guarda con hash)
+$usuariosDemo = [
+    &#x27;ana&#x27; =&gt; password_hash(&#x27;dwes2026&#x27;, PASSWORD_DEFAULT),
+];
+
+$error = &#x27;&#x27;;
+
+// LOGOUT seguro (3 pasos obligatorios)
+if (isset($_GET[&#x27;logout&#x27;])) {
+    // 1. Vaciar array superglobal en memoria
+    $_SESSION = [];
+
+    // 2. Expirar la cookie PHPSESSID en el navegador
+    if (ini_get(&#x27;session.use_cookies&#x27;)) {
+        $params = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            &#x27;&#x27;,
+            time() - 42000,
+            $params[&#x27;path&#x27;],
+            $params[&#x27;domain&#x27;],
+            $params[&#x27;secure&#x27;],
+            $params[&#x27;httponly&#x27;]
+        );
+    }
+
+    // 3. Destruir el archivo de sesión en el servidor
+    session_destroy();
+    header(&#x27;Location: sesiones_login_logout.php&#x27;);
+    exit;
+}
+
+// LOGIN mediante POST
+if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
+    $user = trim($_POST[&#x27;usuario&#x27;] ?? &#x27;&#x27;);
+    $pass = $_POST[&#x27;password&#x27;] ?? &#x27;&#x27;;
+
+    if (isset($usuariosDemo[$user]) &amp;&amp; password_verify($pass, $usuariosDemo[$user])) {
+        // OBLIGATORIO al iniciar sesión: regenerar ID contra fijación de sesión
+        session_regenerate_id(true);
+        $_SESSION[&#x27;usuario&#x27;] = $user;
+        $_SESSION[&#x27;ultimo_acceso&#x27;] = date(&#x27;H:i:s&#x27;);
+        header(&#x27;Location: sesiones_login_logout.php&#x27;);
+        exit;
+    }
+    $error = &#x27;Credenciales inválidas (prueba: ana / dwes2026).&#x27;;
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Sesiones PHP 8&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;?php if (isset($_SESSION[&#x27;usuario&#x27;])): ?&gt;
+    &lt;h1&gt;Hola, &lt;?= htmlspecialchars($_SESSION[&#x27;usuario&#x27;]) ?&gt;&lt;/h1&gt;
+    &lt;p&gt;ID actual: &lt;code&gt;&lt;?= htmlspecialchars(session_id()) ?&gt;&lt;/code&gt;&lt;/p&gt;
+    &lt;p&gt;Acceso: &lt;?= htmlspecialchars($_SESSION[&#x27;ultimo_acceso&#x27;]) ?&gt;&lt;/p&gt;
+    &lt;a href=&quot;?logout=1&quot;&gt;Cerrar sesión de forma segura&lt;/a&gt;
+  &lt;?php else: ?&gt;
+    &lt;h1&gt;Iniciar sesión&lt;/h1&gt;
+    &lt;?php if ($error): ?&gt;&lt;p style=&quot;color:red&quot;&gt;&lt;?= htmlspecialchars($error) ?&gt;&lt;/p&gt;&lt;?php endif; ?&gt;
+    &lt;form method=&quot;post&quot;&gt;
+      &lt;input name=&quot;usuario&quot; placeholder=&quot;Usuario (ana)&quot; required&gt;
+      &lt;input name=&quot;password&quot; type=&quot;password&quot; placeholder=&quot;Contraseña (dwes2026)&quot; required&gt;
+      &lt;button type=&quot;submit&quot;&gt;Entrar&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;?php endif; ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+</article>
+
+<article class="topic-card" id="u4-simulador">
+  <div class="topic-head">
+    <div>
+      <span class="topic-badge amber">4.4 · Práctica visual</span>
+      <h3>Simulador interactivo de Cookies, Sesiones y cabeceras HTTP</h3>
+    </div>
+    <label class="check-label"><input type="checkbox" class="topic-check" data-topic="u4-simulador"> Repasado</label>
+  </div>
+  <p>Prueba paso a paso cómo viajan las cabeceras <code>Set-Cookie</code> y <code>Cookie</code> entre el navegador y el servidor PHP sin necesidad de levantar Apache ni PHP.</p>
+
+  <div class="sim-box" id="cookieSessionSim">
+    <h4>Panel de simulación HTTP</h4>
+    <div class="sim-controls">
+      <div class="sim-panel">
+        <h5>Cookies (navegador cliente)</h5>
+        <div class="sim-row">
+          <input id="simCookieName" type="text" value="tema" placeholder="Nombre">
+          <input id="simCookieValue" type="text" value="oscuro" placeholder="Valor">
+        </div>
+        <div class="sim-row">
+          <select id="simCookieTtl" title="Tiempo de expiración">
+            <option value="0">Sesión (muere al cerrar)</option>
+            <option value="15">15 segundos (demo expiración)</option>
+            <option value="3600" selected>1 hora (3600 s)</option>
+            <option value="86400">1 día</option>
+          </select>
+          <select id="simCookieSameSite">
+            <option value="Lax" selected>SameSite=Lax</option>
+            <option value="Strict">SameSite=Strict</option>
+            <option value="None">SameSite=None</option>
+          </select>
+        </div>
+        <div class="sim-row" style="align-items:center">
+          <label style="font-size:0.82rem;display:flex;align-items:center;gap:0.4rem">
+            <input type="checkbox" id="simCookieHttpOnly" checked> HttpOnly
+          </label>
+        </div>
+        <div class="sim-row">
+          <button class="btn btn-primary btn-sm" id="simSetCookieBtn" type="button">setcookie()</button>
+          <button class="btn btn-danger btn-sm" id="simDelCookieBtn" type="button">Borrar (time()-3600)</button>
+        </div>
+      </div>
+
+      <div class="sim-panel">
+        <h5>Sesión (servidor PHP)</h5>
+        <div class="sim-row">
+          <button class="btn btn-primary btn-sm" id="simSessStartBtn" type="button">session_start()</button>
+          <button class="btn btn-sm" id="simSessRegenBtn" type="button">regenerate_id(true)</button>
+          <button class="btn btn-danger btn-sm" id="simSessDestroyBtn" type="button">Logout seguro</button>
+        </div>
+        <div class="sim-row">
+          <input id="simSessKey" type="text" value="usuario" placeholder="Clave $_SESSION">
+          <input id="simSessVal" type="text" value="ana" placeholder="Valor">
+        </div>
+        <div class="sim-row">
+          <button class="btn btn-sm" id="simSessSetBtn" type="button">Guardar en $_SESSION</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-state-grid">
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.25rem">Cabecera enviada por el navegador</div>
+        <div class="sim-dump" id="simCookieDump"></div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.25rem">Estado activo en PHP</div>
+        <div class="sim-dump" id="simSessionDump"></div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.25rem">Almacén interno del servidor</div>
+        <div class="sim-dump" id="simServerDump"></div>
+      </div>
+    </div>
+    <div class="sim-log" id="simHttpLog"></div>
+  </div>
+</article>
+
+
+      <div class="unit-banner" id="practica">
+        <div>
+          <span class="unit-tag">Práctica · Soluciones reales ejecutables</span>
+          <h2>Ejercicios resueltos y comentados</h2>
+          <p>El código mostrado proviene exactamente de los archivos ejecutables dentro de <code>php/ejercicios/</code>. Filtra por unidad o despliega cada solución.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+          <button class="btn btn-sm" id="exExpandAll" type="button">Abrir soluciones</button>
+          <button class="btn btn-sm" id="exCollapseAll" type="button">Cerrar todas</button>
+        </div>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filtrar ejercicios por unidad">
+        <button class="filter-tab active" data-filter="all" type="button">Todos (26)</button>
+        <button class="filter-tab" data-filter="u2" type="button">U2 · Fundamentos y Arrays</button>
+        <button class="filter-tab" data-filter="u3" type="button">U3 · POO PHP 8 (301–314)</button>
+        <button class="filter-tab" data-filter="vc" type="button">Proyecto Videoclub</button>
+        <button class="filter-tab" data-filter="u4" type="button">U4 · Cookies y Sesiones</button>
+      </div>
+
+      
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">206</span>
+        <strong>Cálculo de edades y jubilación</strong>
+        <span class="ex-file">206anyos.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Tras leer la edad de una persona vía URL (206anyos.php?edad=33), muestra la edad y el año dentro de 10 años, hace 10 años y el año estimado de jubilación a los 67 años.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Usa (int) date(&quot;Y&quot;) para obtener el año actual como entero.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/206anyos.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 206 — 206anyos.php
+ * Tras leer la edad via URL (?edad=33), mostrar qué edad tendrá dentro de 10 años
+ * y qué edad tenía hace 10 años, junto con el año en cada caso y el año de jubilación (67).
+ */
+
+// Comprobamos y saneamos el parámetro GET ?edad=...
+$edad = isset($_GET[&#x27;edad&#x27;]) ? (int) $_GET[&#x27;edad&#x27;] : 0;
+
+if ($edad &lt;= 0) {
+    echo &#x27;&lt;p&gt;Indica una edad válida por URL, por ejemplo: &lt;code&gt;206anyos.php?edad=33&lt;/code&gt;&lt;/p&gt;&#x27;;
+    exit;
+}
+
+// date(&quot;Y&quot;) devuelve el año actual con 4 dígitos (cadena) -&gt; lo pasamos a int
+$anyoActual = (int) date(&#x27;Y&#x27;);
+
+$edadMas10   = $edad + 10;
+$anyoMas10   = $anyoActual + 10;
+
+$edadMenos10 = $edad - 10;
+$anyoMenos10 = $anyoActual - 10;
+
+// Años que faltan (o han pasado) para cumplir 67 años
+$anyoJubilacion = $anyoActual + (67 - $edad);
+
+echo &quot;&lt;h2&gt;Cálculo de años (edad actual: {$edad})&lt;/h2&gt;&quot;;
+echo &quot;&lt;ul&gt;&quot;;
+echo &quot;&lt;li&gt;Dentro de 10 años ({$anyoMas10}) tendrás &lt;strong&gt;{$edadMas10}&lt;/strong&gt; años.&lt;/li&gt;&quot;;
+echo &quot;&lt;li&gt;Hace 10 años ({$anyoMenos10}) tenías &lt;strong&gt;{$edadMenos10}&lt;/strong&gt; años.&lt;/li&gt;&quot;;
+echo &quot;&lt;li&gt;Te jubilarás (a los 67) en el año &lt;strong&gt;{$anyoJubilacion}&lt;/strong&gt;.&lt;/li&gt;&quot;;
+echo &quot;&lt;/ul&gt;&quot;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">207</span>
+        <strong>Descomposición en billetes y monedas (sin condicionales)</strong>
+        <span class="ex-file">207dinero.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> A partir de una cantidad de dinero (?cantidad=139), muestra su descomposición mínima en billetes (500, 200, 100, 50, 20, 10, 5) y monedas (2, 1) sin utilizar instrucciones condicionales.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Se resuelve con intdiv() para el cociente entero y % para el resto en cada denominación.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/207dinero.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 207 — 207dinero.php
+ * Descomponer una cantidad entera en el mínimo número de billetes
+ * (500, 200, 100, 50, 20, 10, 5) y monedas (2, 1) SIN usar condicionales (if/switch).
+ */
+
+// Lee ?cantidad=139 (por defecto 139 si no se pasa parámetro)
+$cantidadInicial = (int) ($_GET[&#x27;cantidad&#x27;] ?? 139);
+$restante = abs($cantidadInicial); // abs() asegura trabajar con magnitud positiva
+
+// Array ordenado de mayor a menor denominación
+$denominaciones = [500, 200, 100, 50, 20, 10, 5, 2, 1];
+
+echo &quot;&lt;h2&gt;Descomposición mínima de {$cantidadInicial} €&lt;/h2&gt;&quot;;
+echo &#x27;&lt;ul&gt;&#x27;;
+
+// Recorremos cada valor y usamos división entera (intdiv) y módulo (%) — sin if!
+foreach ($denominaciones as $valor) {
+    $unidades = intdiv($restante, $valor); // Cociente entero exacto
+    $restante = $restante % $valor;        // Resto que queda por repartir
+
+    // Operador ternario compacto solo para texto descriptivo
+    $tipo = $valor &gt;= 5 ? &#x27;billete(s)&#x27; : &#x27;moneda(s)&#x27;;
+    echo &quot;&lt;li&gt;{$unidades} {$tipo} de &lt;strong&gt;{$valor} €&lt;/strong&gt;&lt;/li&gt;&quot;;
+}
+
+echo &#x27;&lt;/ul&gt;&#x27;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">226</span>
+        <strong>Cuadrado hueco (solo bordes)</strong>
+        <span class="ex-file">226formulario.html</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Formulario HTML y script PHP que generan una tabla de filas × columnas donde únicamente las celdas del borde exterior contienen coordenadas y el interior queda vacío.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> La condición de borde comprueba primera/última fila o primera/última columna.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/226formulario.html</span><span class="code-lang">html</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Ejercicio 226 — Cuadrado con bordes&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Generar tabla con solo los bordes rellenos&lt;/h1&gt;
+  &lt;!-- Enviamos filas y columnas por POST hacia 226cuadrado.php --&gt;
+  &lt;form action=&quot;226cuadrado.php&quot; method=&quot;post&quot;&gt;
+    &lt;label&gt;Filas: &lt;input type=&quot;number&quot; name=&quot;filas&quot; min=&quot;1&quot; max=&quot;20&quot; value=&quot;5&quot; required&gt;&lt;/label&gt;
+    &lt;label&gt;Columnas: &lt;input type=&quot;number&quot; name=&quot;columnas&quot; min=&quot;1&quot; max=&quot;20&quot; value=&quot;5&quot; required&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Generar cuadrado&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/226cuadrado.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 226 — 226cuadrado.php
+ * Muestra una tabla HTML de $filas x $columnas en la que SOLO las celdas
+ * pertenecientes al borde exterior llevan contenido; el interior queda vacío.
+ */
+
+$filas    = max(1, (int) ($_POST[&#x27;filas&#x27;] ?? 5));
+$columnas = max(1, (int) ($_POST[&#x27;columnas&#x27;] ?? 5));
+
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;8&#x27; style=&#x27;border-collapse:collapse;text-align:center&#x27;&gt;&quot;;
+
+for ($f = 1; $f &lt;= $filas; $f++) {
+    echo &#x27;&lt;tr&gt;&#x27;;
+    for ($c = 1; $c &lt;= $columnas; $c++) {
+        // Condición de borde: primera/última fila O primera/última columna
+        $esBorde = ($f === 1 || $f === $filas || $c === 1 || $c === $columnas);
+        $contenido = $esBorde ? &quot;({$f},{$c})&quot; : &#x27;&amp;nbsp;&#x27;;
+        echo &quot;&lt;td&gt;{$contenido}&lt;/td&gt;&quot;;
+    }
+    echo &#x27;&lt;/tr&gt;&#x27;;
+}
+
+echo &#x27;&lt;/table&gt;&#x27;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">227</span>
+        <strong>Matriz en equis (solo diagonales)</strong>
+        <span class="ex-file">227formulario.html</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Formulario HTML y script PHP que rellenan exclusivamente las dos diagonales de una tabla cuadrada N × N.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Diagonal principal: $f === $c. Diagonal secundaria: $f + $c === $n + 1.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/227formulario.html</span><span class="code-lang">html</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Ejercicio 227 — Equis (diagonales)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Generar tabla con las dos diagonales (X)&lt;/h1&gt;
+  &lt;form action=&quot;227equis.php&quot; method=&quot;post&quot;&gt;
+    &lt;label&gt;Tamaño (N × N): &lt;input type=&quot;number&quot; name=&quot;tam&quot; min=&quot;1&quot; max=&quot;25&quot; value=&quot;5&quot; required&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Generar equis&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/227equis.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 227 — 227equis.php
+ * Rellena únicamente las dos diagonales de una matriz cuadrada N x N:
+ *  - Diagonal principal: fila === columna
+ *  - Diagonal secundaria: fila + columna === N + 1 (indexando desde 1)
+ */
+
+$n = max(1, (int) ($_POST[&#x27;tam&#x27;] ?? 5));
+
+echo &quot;&lt;table border=&#x27;1&#x27; cellpadding=&#x27;8&#x27; style=&#x27;border-collapse:collapse;text-align:center&#x27;&gt;&quot;;
+
+for ($f = 1; $f &lt;= $n; $f++) {
+    echo &#x27;&lt;tr&gt;&#x27;;
+    for ($c = 1; $c &lt;= $n; $c++) {
+        $esDiagonalPrincipal  = ($f === $c);
+        $esDiagonalSecundaria = ($f + $c === $n + 1);
+
+        $contenido = ($esDiagonalPrincipal || $esDiagonalSecundaria) ? &quot;({$f},{$c})&quot; : &#x27;&amp;nbsp;&#x27;;
+        echo &quot;&lt;td&gt;{$contenido}&lt;/td&gt;&quot;;
+    }
+    echo &#x27;&lt;/tr&gt;&#x27;;
+}
+
+echo &#x27;&lt;/table&gt;&#x27;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">228</span>
+        <strong>Cuadrado de multiplicar (0 al 10)</strong>
+        <span class="ex-file">228cuadradoMultiplicar.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Genera una tabla pitagórica del 0 al 10 con encabezados diferenciados en filas y columnas.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Utiliza &lt;thead&gt; para encabezados de columna y &lt;th&gt; inicial en cada &lt;tr&gt; para filas.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/228cuadradoMultiplicar.php</span><span class="code-lang">html</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="html">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 228 — 228cuadradoMultiplicar.php
+ * Tabla pitagórica de multiplicar del 0 al 10 con encabezados de fila y columna.
+ */
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;228 · Cuadrado de Multiplicar&lt;/title&gt;
+  &lt;style&gt;
+    table { border-collapse: collapse; font-family: sans-serif; }
+    th, td { border: 1px solid #334155; padding: 6px 10px; text-align: center; }
+    thead th { background: #1d4ed8; color: #fff; }       /* Encabezado columnas */
+    tbody th { background: #ea580c; color: #fff; }       /* Encabezado filas */
+    th.esquina { background: #0f172a; color: #38bdf8; }  /* Celda esquina (x) */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th class=&quot;esquina&quot;&gt;x&lt;/th&gt;
+        &lt;?php for ($col = 0; $col &lt;= 10; $col++): ?&gt;
+          &lt;th&gt;&lt;?= $col ?&gt;&lt;/th&gt;
+        &lt;?php endfor; ?&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;?php for ($fila = 0; $fila &lt;= 10; $fila++): ?&gt;
+        &lt;tr&gt;
+          &lt;th&gt;&lt;?= $fila ?&gt;&lt;/th&gt;
+          &lt;?php for ($col = 0; $col &lt;= 10; $col++): ?&gt;
+            &lt;td&gt;&lt;?= $fila * $col ?&gt;&lt;/td&gt;
+          &lt;?php endfor; ?&gt;
+        &lt;/tr&gt;
+      &lt;?php endfor; ?&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">237</span>
+        <strong>Gestionar personas (más alto y más bajo)</strong>
+        <span class="ex-file">237gestionarPersonas.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Muestra en una tabla HTML un conjunto de personas con nombre, altura y email, destacando visualmente a la persona más alta y a la más baja.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Escapa siempre la salida con htmlspecialchars() y recorre el array una sola vez para localizar extremos.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/237gestionarPersonas.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 237 — 237gestionarPersonas.php
+ * Muestra una tabla con los datos de varias personas (nombre, altura, email)
+ * y destaca a la persona más alta y a la más baja.
+ */
+
+// Array bidimensional de arrays asociativos (equivalente a registros de tabla)
+$personas = $_POST[&#x27;personas&#x27;] ?? [
+    [&#x27;nombre&#x27; =&gt; &#x27;Lucía Pérez&#x27;,  &#x27;altura&#x27; =&gt; 168, &#x27;email&#x27; =&gt; &#x27;lucia@ejemplo.es&#x27;],
+    [&#x27;nombre&#x27; =&gt; &#x27;Carlos Gómez&#x27;, &#x27;altura&#x27; =&gt; 191, &#x27;email&#x27; =&gt; &#x27;carlos@ejemplo.es&#x27;],
+    [&#x27;nombre&#x27; =&gt; &#x27;Elena Ruiz&#x27;,   &#x27;altura&#x27; =&gt; 156, &#x27;email&#x27; =&gt; &#x27;elena@ejemplo.es&#x27;],
+    [&#x27;nombre&#x27; =&gt; &#x27;Mateo Díaz&#x27;,   &#x27;altura&#x27; =&gt; 178, &#x27;email&#x27; =&gt; &#x27;mateo@ejemplo.es&#x27;],
+];
+
+// Calculamos índices del más alto y el más bajo recorriendo una sola vez
+$idxAlto = 0;
+$idxBajo = 0;
+
+foreach ($personas as $i =&gt; $p) {
+    $altura = (int) $p[&#x27;altura&#x27;];
+    if ($altura &gt; (int) $personas[$idxAlto][&#x27;altura&#x27;]) {
+        $idxAlto = $i;
+    }
+    if ($altura &lt; (int) $personas[$idxBajo][&#x27;altura&#x27;]) {
+        $idxBajo = $i;
+    }
+}
+
+echo &#x27;&lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; style=&quot;border-collapse:collapse&quot;&gt;&#x27;;
+echo &#x27;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Altura (cm)&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Nota&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;;
+
+foreach ($personas as $i =&gt; $p) {
+    $etiqueta = &#x27;&#x27;;
+    $estilo   = &#x27;&#x27;;
+
+    if ($i === $idxAlto) {
+        $etiqueta = &#x27;Más alto/a&#x27;;
+        $estilo   = &#x27;background:#dbeafe;color:#1e3a8a;font-weight:bold;&#x27;;
+    } elseif ($i === $idxBajo) {
+        $etiqueta = &#x27;Más bajo/a&#x27;;
+        $estilo   = &#x27;background:#dcfce7;color:#14532d;font-weight:bold;&#x27;;
+    }
+
+    echo &quot;&lt;tr style=&#x27;{$estilo}&#x27;&gt;&quot;;
+    echo &#x27;&lt;td&gt;&#x27; . htmlspecialchars((string) $p[&#x27;nombre&#x27;]) . &#x27;&lt;/td&gt;&#x27;;
+    echo &#x27;&lt;td&gt;&#x27; . (int) $p[&#x27;altura&#x27;] . &#x27;&lt;/td&gt;&#x27;;
+    echo &#x27;&lt;td&gt;&#x27; . htmlspecialchars((string) $p[&#x27;email&#x27;]) . &#x27;&lt;/td&gt;&#x27;;
+    echo &quot;&lt;td&gt;{$etiqueta}&lt;/td&gt;&quot;;
+    echo &#x27;&lt;/tr&gt;&#x27;;
+}
+
+echo &#x27;&lt;/tbody&gt;&lt;/table&gt;&#x27;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u2">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">238</span>
+        <strong>Tabla 6×9 de números aleatorios distintos</strong>
+        <span class="ex-file">238tablaDistintos.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Rellena una matriz de 6 filas por 9 columnas con números aleatorios únicos entre 100 y 999. Muestra la columna del máximo en azul, la fila del mínimo en verde y el resto en negro.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Usa un mapa $usados[$num] = true para evitar duplicados en tiempo constante O(1).</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u2_fundamentos/238tablaDistintos.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 238 — 238tablaDistintos.php
+ * Rellena un array bidimensional de 6 filas x 9 columnas con enteros aleatorios
+ * únicos entre 100 y 999 (sin repetir ninguno).
+ * Pinta:
+ *  - Columna del MÁXIMO en azul
+ *  - Fila del MÍNIMO en verde
+ *  - Resto en negro
+ */
+
+$filas = 6;
+$cols  = 9;
+$usados = []; // Diccionario hash O(1) para comprobar duplicados al instante
+$tabla  = [];
+
+$maxVal = PHP_INT_MIN;
+$colMax = 0;
+$minVal = PHP_INT_MAX;
+$filaMin = 0;
+
+for ($f = 0; $f &lt; $filas; $f++) {
+    for ($c = 0; $c &lt; $cols; $c++) {
+        // mt_rand() es más rápido que rand(); repetimos solo si ya salió
+        do {
+            $num = mt_rand(100, 999);
+        } while (isset($usados[$num]));
+
+        $usados[$num] = true;
+        $tabla[$f][$c] = $num;
+
+        if ($num &gt; $maxVal) {
+            $maxVal = $num;
+            $colMax = $c;
+        }
+        if ($num &lt; $minVal) {
+            $minVal = $num;
+            $filaMin = $f;
+        }
+    }
+}
+
+echo &quot;&lt;p&gt;Máximo: &lt;strong style=&#x27;color:blue&#x27;&gt;{$maxVal}&lt;/strong&gt; (columna {$colMax}) | &quot;;
+echo &quot;Mínimo: &lt;strong style=&#x27;color:green&#x27;&gt;{$minVal}&lt;/strong&gt; (fila {$filaMin})&lt;/p&gt;&quot;;
+
+echo &#x27;&lt;table border=&quot;1&quot; cellpadding=&quot;7&quot; style=&quot;border-collapse:collapse;font-family:monospace&quot;&gt;&#x27;;
+for ($f = 0; $f &lt; $filas; $f++) {
+    echo &#x27;&lt;tr&gt;&#x27;;
+    for ($c = 0; $c &lt; $cols; $c++) {
+        // Priorizamos azul para columna del máximo y verde para fila del mínimo
+        $color = &#x27;black&#x27;;
+        if ($f === $filaMin) {
+            $color = &#x27;green&#x27;;
+        }
+        if ($c === $colMax) {
+            $color = &#x27;blue&#x27;;
+        }
+        echo &quot;&lt;td style=&#x27;color:{$color};font-weight:&quot; . ($color === &#x27;black&#x27; ? &#x27;normal&#x27; : &#x27;bold&#x27;) . &quot;&#x27;&gt;{$tabla[$f][$c]}&lt;/td&gt;&quot;;
+    }
+    echo &#x27;&lt;/tr&gt;&#x27;;
+}
+echo &#x27;&lt;/table&gt;&#x27;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">301</span>
+        <strong>Clase Empleado básica</strong>
+        <span class="ex-file">301Empleado.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Crea Empleado con nombre, apellidos y sueldo encapsulados mediante getters/setters, más getNombreCompleto(): string y debePagarImpuestos(): bool (sueldo &gt; 3333 €).</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Respeta el orden de clase: declare(strict_types=1) -&gt; propiedades -&gt; getters/setters -&gt; métodos.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/301Empleado.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 301 — 301Empleado.php
+ * Clase Empleado con nombre, apellidos y sueldo encapsulados con getters/setters.
+ * Métodos: getNombreCompleto(): string y debePagarImpuestos(): bool (&gt; 3333 €).
+ */
+class Empleado
+{
+    private string $nombre = &#x27;&#x27;;
+    private string $apellidos = &#x27;&#x27;;
+    private float $sueldo = 0.0;
+
+    // Getters y setters
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function setNombre(string $nombre): void { $this-&gt;nombre = $nombre; }
+
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function setApellidos(string $apellidos): void { $this-&gt;apellidos = $apellidos; }
+
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+
+    // Resto de métodos
+    public function getNombreCompleto(): string
+    {
+        return $this-&gt;nombre . &#x27; &#x27; . $this-&gt;apellidos;
+    }
+
+    public function debePagarImpuestos(): bool
+    {
+        return $this-&gt;sueldo &gt; 3333;
+    }
+}
+
+// Prueba rápida si se ejecuta directamente
+if (basename(__FILE__) === basename($_SERVER[&#x27;SCRIPT_FILENAME&#x27;] ?? &#x27;&#x27;)) {
+    $emp = new Empleado();
+    $emp-&gt;setNombre(&#x27;Laura&#x27;);
+    $emp-&gt;setApellidos(&#x27;Martín&#x27;);
+    $emp-&gt;setSueldo(3500);
+    echo $emp-&gt;getNombreCompleto() . &#x27; -&gt; Impuestos: &#x27; . ($emp-&gt;debePagarImpuestos() ? &#x27;Sí&#x27; : &#x27;No&#x27;) . PHP_EOL;
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">302</span>
+        <strong>Empleado con array de teléfonos</strong>
+        <span class="ex-file">302EmpleadoTelefonos.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Añade una propiedad privada con un array de teléfonos y los métodos anyadirTelefono(int), listarTelefonos(): string y vaciarTelefonos(): void.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> implode(&quot;, &quot;, $this-&gt;telefonos) formatea la lista separada por comas en una línea.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/302EmpleadoTelefonos.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 302 — 302EmpleadoTelefonos.php
+ * Amplía Empleado añadiendo un array privado de teléfonos y tres métodos:
+ * anyadirTelefono(), listarTelefonos() y vaciarTelefonos().
+ */
+class Empleado
+{
+    private string $nombre = &#x27;&#x27;;
+    private string $apellidos = &#x27;&#x27;;
+    private float $sueldo = 0.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function setNombre(string $nombre): void { $this-&gt;nombre = $nombre; }
+
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function setApellidos(string $apellidos): void { $this-&gt;apellidos = $apellidos; }
+
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+
+    public function getNombreCompleto(): string
+    {
+        return $this-&gt;nombre . &#x27; &#x27; . $this-&gt;apellidos;
+    }
+
+    public function debePagarImpuestos(): bool
+    {
+        return $this-&gt;sueldo &gt; 3333;
+    }
+
+    // Gestión del array de teléfonos
+    public function anyadirTelefono(int $telefono): void
+    {
+        $this-&gt;telefonos[] = $telefono;
+    }
+
+    public function listarTelefonos(): string
+    {
+        return implode(&#x27;, &#x27;, $this-&gt;telefonos);
+    }
+
+    public function vaciarTelefonos(): void
+    {
+        $this-&gt;telefonos = [];
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">303</span>
+        <strong>Constructores: sintaxis PHP 7 vs promoción PHP 8</strong>
+        <span class="ex-file">303EmpleadoConstructor.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Elimina los setters de nombre y apellidos para asignarlos por constructor. Si se recibe un tercer parámetro será el sueldo; si no, 1000 € por defecto. Compara PHP 7 y PHP 8.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Compara ambas versiones lado a lado para interiorizar la promoción de propiedades de PHP 8.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/303EmpleadoConstructor.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 303 (PHP 7) — 303EmpleadoConstructor.php
+ * Elimina los setters de nombre y apellidos y los inicializa por constructor.
+ * El sueldo es opcional y toma 1000 € por defecto.
+ */
+class Empleado
+{
+    private string $nombre;
+    private string $apellidos;
+    private float $sueldo;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    // Constructor clásico PHP 7: declaramos propiedades y asignamos manualmente
+    public function __construct(string $nombre, string $apellidos, float $sueldo = 1000.0)
+    {
+        $this-&gt;nombre    = $nombre;
+        $this-&gt;apellidos = $apellidos;
+        $this-&gt;sueldo    = $sueldo;
+    }
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function debePagarImpuestos(): bool { return $this-&gt;sueldo &gt; 3333; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+}</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/303EmpleadoConstructor8.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 303 (PHP 8) — 303EmpleadoConstructor8.php
+ * Misma clase utilizando PROMOCIÓN DE PROPIEDADES DEL CONSTRUCTOR (PHP 8):
+ * la visibilidad, el tipo y el valor por defecto se declaran una sola vez.
+ */
+class Empleado
+{
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(
+        private string $nombre,
+        private string $apellidos,
+        private float $sueldo = 1000.0,
+    ) {}
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function debePagarImpuestos(): bool { return $this-&gt;sueldo &gt; 3333; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">304</span>
+        <strong>Constante de clase SUELDO_TOPE</strong>
+        <span class="ex-file">304EmpleadoConstante.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Añade la constante SUELDO_TOPE y úsala dentro de debePagarImpuestos().</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Las constantes de clase se referencian mediante self::SUELDO_TOPE.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/304EmpleadoConstante.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 304 — 304EmpleadoConstante.php
+ * Sustituye el literal 3333 por la constante de clase SUELDO_TOPE.
+ * Se accede dentro de la clase con self::SUELDO_TOPE.
+ */
+class Empleado
+{
+    public const SUELDO_TOPE = 3333.0;
+
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(
+        private string $nombre,
+        private string $apellidos,
+        private float $sueldo = 1000.0,
+    ) {}
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+
+    public function debePagarImpuestos(): bool
+    {
+        return $this-&gt;sueldo &gt; self::SUELDO_TOPE;
+    }
+
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">305</span>
+        <strong>Propiedad estática sueldoTope</strong>
+        <span class="ex-file">305EmpleadoSueldo.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Sustituye la constante por una propiedad estática $sueldoTope editable mediante getter y setter estáticos.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Su valor se comparte entre todos los objetos Empleado.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/305EmpleadoSueldo.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 305 — 305EmpleadoSueldo.php
+ * Convierte SUELDO_TOPE en una propiedad estática compartida por todas las
+ * instancias ($sueldoTope) con sus métodos estáticos getter y setter.
+ */
+class Empleado
+{
+    private static float $sueldoTope = 3333.0;
+
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(
+        private string $nombre,
+        private string $apellidos,
+        private float $sueldo = 1000.0,
+    ) {}
+
+    public static function getSueldoTope(): float { return self::$sueldoTope; }
+    public static function setSueldoTope(float $nuevoTope): void { self::$sueldoTope = $nuevoTope; }
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function debePagarImpuestos(): bool { return $this-&gt;sueldo &gt; self::$sueldoTope; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">306</span>
+        <strong>Método estático toHtml(Empleado $emp)</strong>
+        <span class="ex-file">306EmpleadoStatic.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Añade getTelefonos() y devuelve un párrafo HTML con los datos del empleado y sus teléfonos en una lista ordenada &lt;ol&gt;.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Escapa el nombre completo con htmlspecialchars().</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/306EmpleadoStatic.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 306 — 306EmpleadoStatic.php
+ * Añade getTelefonos() y el método estático toHtml(Empleado $emp): string
+ * que devuelve un párrafo con los datos y una lista ordenada &lt;ol&gt; de teléfonos.
+ */
+class Empleado
+{
+    private static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(
+        private string $nombre,
+        private string $apellidos,
+        private float $sueldo = 1000.0,
+    ) {}
+
+    public static function getSueldoTope(): float { return self::$sueldoTope; }
+    public static function setSueldoTope(float $nuevoTope): void { self::$sueldoTope = $nuevoTope; }
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+    /** @return int[] */
+    public function getTelefonos(): array { return $this-&gt;telefonos; }
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function debePagarImpuestos(): bool { return $this-&gt;sueldo &gt; self::$sueldoTope; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+
+    public static function toHtml(Empleado $emp): string
+    {
+        $impuestos = $emp-&gt;debePagarImpuestos() ? &#x27;Sí&#x27; : &#x27;No&#x27;;
+        $html  = &quot;&lt;p&gt;&lt;strong&gt;&quot; . htmlspecialchars($emp-&gt;getNombreCompleto()) . &quot;&lt;/strong&gt; — &quot;;
+        $html .= number_format($emp-&gt;getSueldo(), 2, &#x27;,&#x27;, &#x27;.&#x27;) . &quot; € (Impuestos: {$impuestos})&lt;/p&gt;&quot;;
+
+        $telefonos = $emp-&gt;getTelefonos();
+        if (!empty($telefonos)) {
+            $html .= &#x27;&lt;ol&gt;&#x27;;
+            foreach ($telefonos as $tel) {
+                $html .= &quot;&lt;li&gt;{$tel}&lt;/li&gt;&quot;;
+            }
+            $html .= &#x27;&lt;/ol&gt;&#x27;;
+        }
+        return $html;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">307</span>
+        <strong>Herencia: Persona → Empleado</strong>
+        <span class="ex-file">307Persona.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Extrae nombre y apellidos a la clase padre Persona (protected) y deja salario y teléfonos en Empleado.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Llama a parent::__construct($nombre, $apellidos) desde la subclase.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/307Persona.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 307 — 307Persona.php
+ * Clase padre Persona con nombre y apellidos protegidos (accesibles en subclases).
+ */
+class Persona
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+    ) {}
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+
+    public function getNombreCompleto(): string
+    {
+        return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;;
+    }
+}</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/307Empleado.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 307 — 307Empleado.php
+ * Hereda de Persona; únicamente mantiene sueldo y teléfonos propios de un empleado.
+ */
+require_once __DIR__ . &#x27;/307Persona.php&#x27;;
+
+class Empleado extends Persona
+{
+    private static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(
+        string $nombre,
+        string $apellidos,
+        private float $sueldo = 1000.0,
+    ) {
+        // Delegamos la inicialización de los atributos heredados al padre
+        parent::__construct($nombre, $apellidos);
+    }
+
+    public static function getSueldoTope(): float { return self::$sueldoTope; }
+    public static function setSueldoTope(float $nuevoTope): void { self::$sueldoTope = $nuevoTope; }
+
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function setSueldo(float $sueldo): void { $this-&gt;sueldo = $sueldo; }
+    public function getTelefonos(): array { return $this-&gt;telefonos; }
+
+    public function debePagarImpuestos(): bool { return $this-&gt;sueldo &gt; self::$sueldoTope; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+
+    public static function toHtml(Empleado $emp): string
+    {
+        $html = &quot;&lt;p&gt;&quot; . htmlspecialchars($emp-&gt;getNombreCompleto()) . &quot; ({$emp-&gt;getSueldo()} €)&lt;/p&gt;&quot;;
+        if ($emp-&gt;getTelefonos()) {
+            $html .= &#x27;&lt;ol&gt;&lt;li&gt;&#x27; . implode(&#x27;&lt;/li&gt;&lt;li&gt;&#x27;, $emp-&gt;getTelefonos()) . &#x27;&lt;/li&gt;&lt;/ol&gt;&#x27;;
+        }
+        return $html;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">308</span>
+        <strong>Polimorfismo estático con instanceof</strong>
+        <span class="ex-file">308PersonaH.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Define toHtml(Persona $p) en Persona y sobrescríbelo en Empleado manteniendo exactamente la misma firma y comprobando $p instanceof Empleado.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> PHP exige compatibilidad de firma en métodos heredados sobrescritos.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/308PersonaH.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 308 — 308PersonaH.php
+ * Polimorfismo en métodos estáticos: Persona define toHtml(Persona $p) y
+ * Empleado lo sobrescribe respetando la firma y comprobando instanceof.
+ */
+class Persona
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+    ) {}
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+
+    public static function toHtml(Persona $p): string
+    {
+        return &#x27;&lt;p&gt;Persona: &#x27; . htmlspecialchars($p-&gt;getNombreCompleto()) . &#x27;&lt;/p&gt;&#x27;;
+    }
+}
+
+class Empleado extends Persona
+{
+    private static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(string $nombre, string $apellidos, private float $sueldo = 1000.0)
+    {
+        parent::__construct($nombre, $apellidos);
+    }
+
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function getTelefonos(): array { return $this-&gt;telefonos; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function debePagarImpuestos(): bool { return $this-&gt;sueldo &gt; self::$sueldoTope; }
+
+    public static function toHtml(Persona $p): string
+    {
+        $html = parent::toHtml($p);
+        // Verificamos el tipo concreto antes de llamar a métodos propios de Empleado
+        if ($p instanceof Empleado) {
+            $html .= &quot;&lt;p&gt;Sueldo: {$p-&gt;getSueldo()} € | Impuestos: &quot;
+                   . ($p-&gt;debePagarImpuestos() ? &#x27;Sí&#x27; : &#x27;No&#x27;) . &#x27;&lt;/p&gt;&#x27;;
+            if ($p-&gt;getTelefonos()) {
+                $html .= &#x27;&lt;ol&gt;&lt;li&gt;&#x27; . implode(&#x27;&lt;/li&gt;&lt;li&gt;&#x27;, $p-&gt;getTelefonos()) . &#x27;&lt;/li&gt;&lt;/ol&gt;&#x27;;
+            }
+        }
+        return $html;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">309</span>
+        <strong>Edad en Persona y condición compuesta de impuestos</strong>
+        <span class="ex-file">309PersonaE.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Añade el atributo edad en Persona. El empleado solo paga impuestos si tiene más de 21 años y además supera $sueldoTope.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Actualiza constructores, getters/setters y salidas HTML.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/309PersonaE.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 309 — 309PersonaE.php
+ * Añade la propiedad $edad en Persona. Solo paga impuestos si tiene más de 21 años
+ * Y además supera el sueldo tope.
+ */
+class Persona
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+        protected int $edad,
+    ) {}
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function getApellidos(): string { return $this-&gt;apellidos; }
+    public function getEdad(): int { return $this-&gt;edad; }
+    public function setEdad(int $edad): void { $this-&gt;edad = $edad; }
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+
+    public static function toHtml(Persona $p): string
+    {
+        return &#x27;&lt;p&gt;&#x27; . htmlspecialchars($p-&gt;getNombreCompleto()) . &quot; ({$p-&gt;getEdad()} años)&lt;/p&gt;&quot;;
+    }
+}
+
+class Empleado extends Persona
+{
+    private static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(string $nombre, string $apellidos, int $edad, private float $sueldo = 1000.0)
+    {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function getTelefonos(): array { return $this-&gt;telefonos; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+
+    public function debePagarImpuestos(): bool
+    {
+        return $this-&gt;edad &gt; 21 &amp;&amp; $this-&gt;sueldo &gt; self::$sueldoTope;
+    }
+
+    public static function toHtml(Persona $p): string
+    {
+        $html = parent::toHtml($p);
+        if ($p instanceof Empleado) {
+            $html .= &quot;&lt;p&gt;Sueldo: {$p-&gt;getSueldo()} € | Paga impuestos: &quot;
+                   . ($p-&gt;debePagarImpuestos() ? &#x27;Sí&#x27; : &#x27;No&#x27;) . &#x27;&lt;/p&gt;&#x27;;
+        }
+        return $html;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">310</span>
+        <strong>Método mágico __toString()</strong>
+        <span class="ex-file">310PersonaS.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Añade __toString(): string en Persona y Empleado para obtener su representación HTML directamente usando $this.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Se invoca automáticamente al hacer echo $objeto.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/310PersonaS.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 310 — 310PersonaS.php
+ * Implementa el método mágico __toString(): string para poder hacer echo $persona
+ * directamente sin llamar a métodos estáticos.
+ */
+class Persona
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+        protected int $edad,
+    ) {}
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function getEdad(): int { return $this-&gt;edad; }
+
+    public function __toString(): string
+    {
+        return &quot;&lt;p&gt;{$this-&gt;getNombreCompleto()} ({$this-&gt;edad} años)&lt;/p&gt;&quot;;
+    }
+}
+
+class Empleado extends Persona
+{
+    private static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(string $nombre, string $apellidos, int $edad, private float $sueldo = 1000.0)
+    {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function debePagarImpuestos(): bool { return $this-&gt;edad &gt; 21 &amp;&amp; $this-&gt;sueldo &gt; self::$sueldoTope; }
+
+    public function __toString(): string
+    {
+        $base = parent::__toString();
+        $imp  = $this-&gt;debePagarImpuestos() ? &#x27;Sí&#x27; : &#x27;No&#x27;;
+        $tels = $this-&gt;telefonos ? &#x27;&lt;ol&gt;&lt;li&gt;&#x27; . implode(&#x27;&lt;/li&gt;&lt;li&gt;&#x27;, $this-&gt;telefonos) . &#x27;&lt;/li&gt;&lt;/ol&gt;&#x27; : &#x27;&#x27;;
+        return &quot;{$base}&lt;p&gt;Sueldo: {$this-&gt;sueldo} € (Impuestos: {$imp})&lt;/p&gt;{$tels}&quot;;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">311</span>
+        <strong>Clase abstracta Persona</strong>
+        <span class="ex-file">311PersonaA.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Convierte Persona en abstract class y declara toHtml(Persona $p): string como método estático abstracto.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> No permite hacer new Persona(); obliga a toda subclase a implementar toHtml().</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/311PersonaA.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 311 — 311PersonaA.php
+ * Persona pasa a ser una clase ABSTRACTA (no instanciable) cuyo método estático
+ * toHtml(Persona $p) debe ser implementado obligatoriamente por sus subclases.
+ */
+abstract class Persona
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+        protected int $edad,
+    ) {}
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function getEdad(): int { return $this-&gt;edad; }
+
+    abstract public static function toHtml(Persona $p): string;
+}
+
+class Empleado extends Persona
+{
+    private static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public function __construct(string $nombre, string $apellidos, int $edad, private float $sueldo = 1000.0)
+    {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function getSueldo(): float { return $this-&gt;sueldo; }
+    public function getTelefonos(): array { return $this-&gt;telefonos; }
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function debePagarImpuestos(): bool { return $this-&gt;edad &gt; 21 &amp;&amp; $this-&gt;sueldo &gt; self::$sueldoTope; }
+
+    public static function toHtml(Persona $p): string
+    {
+        if (!$p instanceof Empleado) {
+            return &#x27;&lt;p&gt;&#x27; . htmlspecialchars($p-&gt;getNombreCompleto()) . &#x27;&lt;/p&gt;&#x27;;
+        }
+        return &#x27;&lt;p&gt;&#x27; . htmlspecialchars($p-&gt;getNombreCompleto()) . &quot; ({$p-&gt;getEdad()} años) — {$p-&gt;getSueldo()} €&lt;/p&gt;&quot;;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">312</span>
+        <strong>Jerarquía Persona → Trabajador → Empleado / Gerente</strong>
+        <span class="ex-file">312Trabajador.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Trabajador pasa a ser clase abstracta con $telefonos y método abstracto calcularSueldo(). Empleado multiplica horas × precio; Gerente suma salario + salario × edad / 100.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> El método debePagarImpuestos() reutiliza calcularSueldo() polimórficamente.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/312Trabajador.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 312 — 312Trabajador.php
+ * Jerarquía completa: Persona (abstract) -&gt; Trabajador (abstract) -&gt; Empleado / Gerente.
+ * Trabajador almacena los teléfonos y define el contrato abstracto calcularSueldo().
+ */
+abstract class Persona
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+        protected int $edad,
+    ) {}
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    public function getEdad(): int { return $this-&gt;edad; }
+
+    abstract public static function toHtml(Persona $p): string;
+}
+
+abstract class Trabajador extends Persona
+{
+    protected static float $sueldoTope = 3333.0;
+    /** @var int[] */
+    private array $telefonos = [];
+
+    public static function setSueldoTope(float $tope): void { self::$sueldoTope = $tope; }
+    public static function getSueldoTope(): float { return self::$sueldoTope; }
+
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    public function getTelefonos(): array { return $this-&gt;telefonos; }
+    public function listarTelefonos(): string { return implode(&#x27;, &#x27;, $this-&gt;telefonos); }
+    public function vaciarTelefonos(): void { $this-&gt;telefonos = []; }
+
+    abstract public function calcularSueldo(): float;
+
+    public function debePagarImpuestos(): bool
+    {
+        return $this-&gt;edad &gt; 21 &amp;&amp; $this-&gt;calcularSueldo() &gt; self::$sueldoTope;
+    }
+
+    public static function toHtml(Persona $p): string
+    {
+        if (!$p instanceof Trabajador) {
+            return &#x27;&lt;p&gt;&#x27; . htmlspecialchars($p-&gt;getNombreCompleto()) . &#x27;&lt;/p&gt;&#x27;;
+        }
+        $sueldo = number_format($p-&gt;calcularSueldo(), 2, &#x27;,&#x27;, &#x27;.&#x27;);
+        $imp    = $p-&gt;debePagarImpuestos() ? &#x27;Sí&#x27; : &#x27;No&#x27;;
+        $rol    = $p instanceof Gerente ? &#x27;Gerente&#x27; : &#x27;Empleado&#x27;;
+        $html   = &quot;&lt;p&gt;&lt;strong&gt;[{$rol}]&lt;/strong&gt; &quot; . htmlspecialchars($p-&gt;getNombreCompleto())
+                . &quot; ({$p-&gt;getEdad()} años) — Sueldo: {$sueldo} € (Impuestos: {$imp})&lt;/p&gt;&quot;;
+        if ($p-&gt;getTelefonos()) {
+            $html .= &#x27;&lt;ol&gt;&lt;li&gt;&#x27; . implode(&#x27;&lt;/li&gt;&lt;li&gt;&#x27;, $p-&gt;getTelefonos()) . &#x27;&lt;/li&gt;&lt;/ol&gt;&#x27;;
+        }
+        return $html;
+    }
+}
+
+class Empleado extends Trabajador
+{
+    public function __construct(
+        string $nombre,
+        string $apellidos,
+        int $edad,
+        private float $horasTrabajadas,
+        private float $precioPorHora,
+    ) {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function calcularSueldo(): float
+    {
+        return $this-&gt;horasTrabajadas * $this-&gt;precioPorHora;
+    }
+}
+
+class Gerente extends Trabajador
+{
+    public function __construct(
+        string $nombre,
+        string $apellidos,
+        int $edad,
+        private float $salario,
+    ) {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function calcularSueldo(): float
+    {
+        // Incremento porcentual basado en la edad
+        return $this-&gt;salario + ($this-&gt;salario * $this-&gt;edad / 100);
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">313</span>
+        <strong>Clase Empresa y cálculo total de nóminas</strong>
+        <span class="ex-file">313Empresa.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Crea Empresa con nombre, dirección, colección de Trabajador, anyadirTrabajador(), listarTrabajadoresHtml() y getCosteNominas().</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> getCosteNominas() suma $t-&gt;calcularSueldo() sin importar si es Empleado o Gerente.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/313Empresa.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 313 — 313Empresa.php
+ * Clase Empresa que agrupa objetos Trabajador (Empleado y Gerente)
+ * y calcula el coste total en nóminas usando polimorfismo.
+ */
+require_once __DIR__ . &#x27;/312Trabajador.php&#x27;;
+
+class Empresa
+{
+    /** @var Trabajador[] */
+    private array $trabajadores = [];
+
+    public function __construct(
+        private string $nombre,
+        private string $direccion,
+    ) {}
+
+    public function getNombre(): string { return $this-&gt;nombre; }
+    public function setNombre(string $nombre): void { $this-&gt;nombre = $nombre; }
+
+    public function getDireccion(): string { return $this-&gt;direccion; }
+    public function setDireccion(string $direccion): void { $this-&gt;direccion = $direccion; }
+
+    public function anyadirTrabajador(Trabajador $t): void
+    {
+        $this-&gt;trabajadores[] = $t;
+    }
+
+    public function listarTrabajadoresHtml(): string
+    {
+        $html = &#x27;&lt;h3&gt;&#x27; . htmlspecialchars($this-&gt;nombre) . &#x27; — &#x27; . htmlspecialchars($this-&gt;direccion) . &#x27;&lt;/h3&gt;&#x27;;
+        foreach ($this-&gt;trabajadores as $trabajador) {
+            $html .= Trabajador::toHtml($trabajador);
+        }
+        return $html;
+    }
+
+    public function getCosteNominas(): float
+    {
+        $total = 0.0;
+        foreach ($this-&gt;trabajadores as $t) {
+            // Despacho polimórfico: ejecuta la versión de Empleado o Gerente
+            $total += $t-&gt;calcularSueldo();
+        }
+        return $total;
+    }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u3">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">314</span>
+        <strong>Interfaz JSerializable (JSON y serialize)</strong>
+        <span class="ex-file">314EmpresaI.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Crea la interfaz JSerializable con toJSON(): string y toSerialize(): string e impleméntala en las clases no abstractas.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Recorremos $this dentro de la clase para incluir propiedades privadas en un mapa stdClass antes de json_encode().</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u3_poo/314EmpresaI.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Ejercicio 314 — 314EmpresaI.php
+ * Define la interfaz JSerializable con toJSON() y toSerialize().
+ * Las clases concretas (Empleado, Gerente, Empresa) la implementan.
+ */
+interface JSerializable
+{
+    public function toJSON(): string;
+    public function toSerialize(): string;
+}
+
+abstract class PersonaI
+{
+    public function __construct(
+        protected string $nombre,
+        protected string $apellidos,
+        protected int $edad,
+    ) {}
+
+    public function getNombreCompleto(): string { return &quot;{$this-&gt;nombre} {$this-&gt;apellidos}&quot;; }
+    abstract public static function toHtml(PersonaI $p): string;
+}
+
+abstract class TrabajadorI extends PersonaI
+{
+    /** @var int[] */
+    protected array $telefonos = [];
+
+    public function anyadirTelefono(int $telefono): void { $this-&gt;telefonos[] = $telefono; }
+    abstract public function calcularSueldo(): float;
+
+    public static function toHtml(PersonaI $p): string
+    {
+        return &#x27;&lt;p&gt;&#x27; . htmlspecialchars($p-&gt;getNombreCompleto()) . &#x27;&lt;/p&gt;&#x27;;
+    }
+}
+
+class EmpleadoI extends TrabajadorI implements JSerializable
+{
+    public function __construct(
+        string $nombre,
+        string $apellidos,
+        int $edad,
+        private float $horasTrabajadas,
+        private float $precioPorHora,
+    ) {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function calcularSueldo(): float { return $this-&gt;horasTrabajadas * $this-&gt;precioPorHora; }
+
+    public function toJSON(): string
+    {
+        $mapa = new stdClass();
+        foreach ($this as $clave =&gt; $valor) {
+            $mapa-&gt;$clave = $valor;
+        }
+        return (string) json_encode($mapa, JSON_UNESCAPED_UNICODE);
+    }
+
+    public function toSerialize(): string { return serialize($this); }
+}
+
+class GerenteI extends TrabajadorI implements JSerializable
+{
+    public function __construct(
+        string $nombre,
+        string $apellidos,
+        int $edad,
+        private float $salario,
+    ) {
+        parent::__construct($nombre, $apellidos, $edad);
+    }
+
+    public function calcularSueldo(): float { return $this-&gt;salario + ($this-&gt;salario * $this-&gt;edad / 100); }
+
+    public function toJSON(): string
+    {
+        $mapa = new stdClass();
+        foreach ($this as $clave =&gt; $valor) {
+            $mapa-&gt;$clave = $valor;
+        }
+        return (string) json_encode($mapa, JSON_UNESCAPED_UNICODE);
+    }
+
+    public function toSerialize(): string { return serialize($this); }
+}
+
+class EmpresaI implements JSerializable
+{
+    /** @var TrabajadorI[] */
+    private array $trabajadores = [];
+
+    public function __construct(private string $nombre, private string $direccion) {}
+
+    public function anyadirTrabajador(TrabajadorI $t): void { $this-&gt;trabajadores[] = $t; }
+
+    public function toJSON(): string
+    {
+        $datos = [
+            &#x27;nombre&#x27;       =&gt; $this-&gt;nombre,
+            &#x27;direccion&#x27;    =&gt; $this-&gt;direccion,
+            &#x27;trabajadores&#x27; =&gt; array_map(
+                fn(TrabajadorI $t) =&gt; $t instanceof JSerializable ? json_decode($t-&gt;toJSON(), true) : $t-&gt;getNombreCompleto(),
+                $this-&gt;trabajadores
+            ),
+        ];
+        return (string) json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    }
+
+    public function toSerialize(): string { return serialize($this); }
+}</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="vc">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">VC</span>
+        <strong>Estructura PSR-4, autoload y excepciones (334–337)</strong>
+        <span class="ex-file">autoload.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Proyecto modular completo con namespace Dwes\ProyectoVideoclub, excepciones personalizadas en Util/, propiedad pública $alquilado en Soporte, alquiler múltiple atómico (alquilarSocioProductos) y devolución individual/múltiple encadenable.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Ejecútalo directamente con: php php/ejercicios/videoclub/inicio.php</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/videoclub/autoload.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Autocarga PSR-4 para el espacio de nombres Dwes\ProyectoVideoclub.
+ */
+spl_autoload_register(function (string $clase): void {
+    $ruta = __DIR__ . &#x27;/app/&#x27; . str_replace(&#x27;\\&#x27;, DIRECTORY_SEPARATOR, $clase) . &#x27;.php&#x27;;
+    if (is_file($ruta)) {
+        require_once $ruta;
+    }
+});</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/videoclub/app/Dwes/ProyectoVideoclub/Soporte.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+namespace Dwes\ProyectoVideoclub;
+
+/**
+ * Clase abstracta base para todos los productos del videoclub.
+ * Incluye la propiedad pública $alquilado (actividad 335).
+ */
+abstract class Soporte implements Resumible
+{
+    private const IVA = 0.21;
+    public bool $alquilado = false;
+
+    public function __construct(
+        public string $titulo,
+        protected int $numero,
+        private float $precio,
+    ) {}
+
+    public function getPrecio(): float { return $this-&gt;precio; }
+    public function getPrecioConIva(): float { return $this-&gt;precio * (1 + self::IVA); }
+    public function getNumero(): int { return $this-&gt;numero; }
+
+    public function muestraResumen(): void
+    {
+        echo &quot;&lt;br&gt;&lt;em&gt;{$this-&gt;titulo}&lt;/em&gt;&quot;;
+        echo &quot;&lt;br&gt;{$this-&gt;precio} € (IVA no incluido)&quot;;
+    }
+}</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/videoclub/app/Dwes/ProyectoVideoclub/Cliente.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+namespace Dwes\ProyectoVideoclub;
+
+use Dwes\ProyectoVideoclub\Util\CupoSuperadoException;
+use Dwes\ProyectoVideoclub\Util\SoporteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\SoporteYaAlquiladoException;
+
+/**
+ * Actividad 334: alquilar() y devolver() lanzan excepciones específicas
+ * (sin capturarlas) y devuelven $this para permitir encadenamiento de métodos.
+ */
+class Cliente
+{
+    /** @var Soporte[] */
+    private array $soportesAlquilados = [];
+    private int $numSoportesAlquilados = 0;
+
+    public function __construct(
+        public string $nombre,
+        private int $numero,
+        private int $maxAlquilerConcurrente = 3,
+    ) {}
+
+    public function getNumero(): int { return $this-&gt;numero; }
+    public function getNumSoportesAlquilados(): int { return $this-&gt;numSoportesAlquilados; }
+
+    public function tieneAlquilado(Soporte $s): bool
+    {
+        return in_array($s, $this-&gt;soportesAlquilados, true);
+    }
+
+    public function alquilar(Soporte $s): self
+    {
+        if ($this-&gt;tieneAlquilado($s)) {
+            throw new SoporteYaAlquiladoException(&quot;El cliente ya tiene alquilado &#x27;{$s-&gt;titulo}&#x27;.&quot;);
+        }
+        if ($this-&gt;numSoportesAlquilados &gt;= $this-&gt;maxAlquilerConcurrente) {
+            throw new CupoSuperadoException(
+                &quot;Este cliente tiene {$this-&gt;maxAlquilerConcurrente} elementos alquilados. No puede alquilar más hasta devolver algo.&quot;
+            );
+        }
+
+        $s-&gt;alquilado = true;
+        $this-&gt;soportesAlquilados[] = $s;
+        $this-&gt;numSoportesAlquilados++;
+        return $this; // Encadenamiento fluido
+    }
+
+    public function devolver(int $numSoporte): self
+    {
+        foreach ($this-&gt;soportesAlquilados as $idx =&gt; $s) {
+            if ($s-&gt;getNumero() === $numSoporte) {
+                $s-&gt;alquilado = false;
+                unset($this-&gt;soportesAlquilados[$idx]);
+                $this-&gt;soportesAlquilados = array_values($this-&gt;soportesAlquilados);
+                $this-&gt;numSoportesAlquilados--;
+                return $this;
+            }
+        }
+        throw new SoporteNoEncontradoException(&#x27;No se ha podido encontrar el soporte en los alquileres de este cliente.&#x27;);
+    }
+
+    public function listarAlquileres(): void
+    {
+        echo &quot;&lt;p&gt;&lt;strong&gt;El cliente tiene {$this-&gt;numSoportesAlquilados} soportes alquilados&lt;/strong&gt;&lt;/p&gt;&quot;;
+        foreach ($this-&gt;soportesAlquilados as $s) {
+            $s-&gt;muestraResumen();
+        }
+    }
+}</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/videoclub/app/Dwes/ProyectoVideoclub/Videoclub.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+namespace Dwes\ProyectoVideoclub;
+
+use Dwes\ProyectoVideoclub\Util\ClienteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\CupoSuperadoException;
+use Dwes\ProyectoVideoclub\Util\SoporteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\SoporteYaAlquiladoException;
+
+/**
+ * Actividades 334–337: gestión de productos, socios, contadores de alquileres,
+ * alquiler múltiple todo-o-nada y devolución individual/múltiple encadenable.
+ */
+class Videoclub
+{
+    /** @var Soporte[] */
+    private array $productos = [];
+    private int $numProductos = 0;
+
+    /** @var Cliente[] */
+    private array $socios = [];
+    private int $numSocios = 0;
+
+    private int $numProductosAlquilados = 0;
+    private int $numTotalAlquileres = 0;
+
+    public function __construct(private string $nombre) {}
+
+    public function getNumProductosAlquilados(): int { return $this-&gt;numProductosAlquilados; }
+    public function getNumTotalAlquileres(): int { return $this-&gt;numTotalAlquileres; }
+
+    private function incluirProducto(Soporte $p): void
+    {
+        $this-&gt;productos[$p-&gt;getNumero()] = $p;
+        $this-&gt;numProductos++;
+    }
+
+    public function incluirCintaVideo(string $titulo, float $precio, int $duracion): self
+    {
+        $this-&gt;incluirProducto(new CintaVideo($titulo, $this-&gt;numProductos + 1, $precio, $duracion));
+        return $this;
+    }
+
+    public function incluirDvd(string $titulo, float $precio, string $idiomas, string $pantalla): self
+    {
+        $this-&gt;incluirProducto(new Dvd($titulo, $this-&gt;numProductos + 1, $precio, $idiomas, $pantalla));
+        return $this;
+    }
+
+    public function incluirJuego(string $titulo, float $precio, string $consola, int $minJ, int $maxJ): self
+    {
+        $this-&gt;incluirProducto(new Juego($titulo, $this-&gt;numProductos + 1, $precio, $consola, $minJ, $maxJ));
+        return $this;
+    }
+
+    public function incluirSocio(string $nombre, int $maxAlquileres = 3): self
+    {
+        $num = $this-&gt;numSocios + 1;
+        $this-&gt;socios[$num] = new Cliente($nombre, $num, $maxAlquileres);
+        $this-&gt;numSocios++;
+        return $this;
+    }
+
+    public function alquilarSocioProducto(int $numCliente, int $numSoporte): self
+    {
+        try {
+            $socio = $this-&gt;socios[$numCliente] ?? throw new ClienteNoEncontradoException(&quot;Socio #{$numCliente} no encontrado.&quot;);
+            $soporte = $this-&gt;productos[$numSoporte] ?? throw new SoporteNoEncontradoException(&quot;Soporte #{$numSoporte} no encontrado.&quot;);
+            if ($soporte-&gt;alquilado) {
+                throw new SoporteYaAlquiladoException(&quot;El soporte &#x27;{$soporte-&gt;titulo}&#x27; ya está alquilado.&quot;);
+            }
+            $socio-&gt;alquilar($soporte);
+            $this-&gt;numProductosAlquilados++;
+            $this-&gt;numTotalAlquileres++;
+        } catch (ClienteNoEncontradoException | SoporteNoEncontradoException | SoporteYaAlquiladoException | CupoSuperadoException $e) {
+            echo &quot;&lt;p style=&#x27;color:#e11d48&#x27;&gt;&lt;strong&gt;Error:&lt;/strong&gt; {$e-&gt;getMessage()}&lt;/p&gt;&quot;;
+        }
+        return $this;
+    }
+
+    /**
+     * Actividad 336: Alquiler atómico (todo o nada).
+     * Comprueba primero que TODOS los soportes existan y estén libres.
+     */
+    public function alquilarSocioProductos(int $numSocio, array $numerosProductos): self
+    {
+        try {
+            $socio = $this-&gt;socios[$numSocio] ?? throw new ClienteNoEncontradoException(&quot;Socio #{$numSocio} no encontrado.&quot;);
+            $aAlquilar = [];
+
+            // Fase 1: validación completa sin modificar estado
+            foreach ($numerosProductos as $num) {
+                $soporte = $this-&gt;productos[$num] ?? throw new SoporteNoEncontradoException(&quot;Soporte #{$num} no encontrado.&quot;);
+                if ($soporte-&gt;alquilado) {
+                    throw new SoporteYaAlquiladoException(&quot;&#x27;{$soporte-&gt;titulo}&#x27; no está disponible; se cancela todo el lote.&quot;);
+                }
+                $aAlquilar[] = $soporte;
+            }
+
+            // Fase 2: alquiler efectivo
+            foreach ($aAlquilar as $soporte) {
+                $socio-&gt;alquilar($soporte);
+                $this-&gt;numProductosAlquilados++;
+                $this-&gt;numTotalAlquileres++;
+            }
+        } catch (ClienteNoEncontradoException | SoporteNoEncontradoException | SoporteYaAlquiladoException | CupoSuperadoException $e) {
+            echo &quot;&lt;p style=&#x27;color:#e11d48&#x27;&gt;&lt;strong&gt;Error en lote:&lt;/strong&gt; {$e-&gt;getMessage()}&lt;/p&gt;&quot;;
+        }
+        return $this;
+    }
+
+    /** Actividad 337: devolución individual encadenable. */
+    public function devolverSocioProducto(int $numSocio, int $numeroProducto): self
+    {
+        try {
+            $socio = $this-&gt;socios[$numSocio] ?? throw new ClienteNoEncontradoException(&quot;Socio #{$numSocio} no encontrado.&quot;);
+            $socio-&gt;devolver($numeroProducto);
+            $this-&gt;numProductosAlquilados = max(0, $this-&gt;numProductosAlquilados - 1);
+        } catch (ClienteNoEncontradoException | SoporteNoEncontradoException $e) {
+            echo &quot;&lt;p style=&#x27;color:#e11d48&#x27;&gt;&lt;strong&gt;Error al devolver:&lt;/strong&gt; {$e-&gt;getMessage()}&lt;/p&gt;&quot;;
+        }
+        return $this;
+    }
+
+    /** Actividad 337: devolución múltiple encadenable. */
+    public function devolverSocioProductos(int $numSocio, array $numerosProductos): self
+    {
+        foreach ($numerosProductos as $num) {
+            $this-&gt;devolverSocioProducto($numSocio, (int) $num);
+        }
+        return $this;
+    }
+
+    public function listarSocios(): void
+    {
+        echo &quot;&lt;h3&gt;Socios de {$this-&gt;nombre}&lt;/h3&gt;&quot;;
+        foreach ($this-&gt;socios as $s) {
+            echo &quot;&lt;p&gt;Socio #{$s-&gt;getNumero()}: &lt;strong&gt;{$s-&gt;nombre}&lt;/strong&gt; ({$s-&gt;getNumSoportesAlquilados()} alquilados)&lt;/p&gt;&quot;;
+        }
+    }
+}</code></pre></div><div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/videoclub/inicio.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Script de prueba del Proyecto Videoclub (actividades 334–337).
+ * Ejecutar desde navegador o con: php inicio.php
+ */
+require_once __DIR__ . &#x27;/autoload.php&#x27;;
+
+use Dwes\ProyectoVideoclub\Videoclub;
+
+$vc = new Videoclub(&#x27;Severo 8A&#x27;);
+
+// Encadenamiento de métodos al cargar catálogo y socios
+$vc-&gt;incluirCintaVideo(&#x27;Los cazafantasmas&#x27;, 3.5, 107)
+   -&gt;incluirDvd(&#x27;Origen&#x27;, 15.0, &#x27;es,en,fr&#x27;, &#x27;16:9&#x27;)
+   -&gt;incluirJuego(&#x27;The Last of Us Part II&#x27;, 49.99, &#x27;PS4&#x27;, 1, 1)
+   -&gt;incluirSocio(&#x27;Amancio Ortega&#x27;)
+   -&gt;incluirSocio(&#x27;Pablo Picasso&#x27;, 2);
+
+// Alquiler múltiple atómico (336) y devolución (337)
+$vc-&gt;alquilarSocioProductos(1, [1, 2, 3]);
+echo &quot;&lt;p&gt;En alquiler ahora: {$vc-&gt;getNumProductosAlquilados()} | Total histórico: {$vc-&gt;getNumTotalAlquileres()}&lt;/p&gt;&quot;;
+
+// Intento sobre soporte ya alquilado -&gt; no alquila nada
+$vc-&gt;alquilarSocioProductos(2, [1, 2]);
+
+// Devolución encadenada
+$vc-&gt;devolverSocioProducto(1, 2)-&gt;devolverSocioProductos(1, [1, 3]);
+echo &quot;&lt;p&gt;Tras devolver todo -&gt; En alquiler: {$vc-&gt;getNumProductosAlquilados()} | Histórico: {$vc-&gt;getNumTotalAlquileres()}&lt;/p&gt;&quot;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u4">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">401</span>
+        <strong>Contador persistente de visitas (Cookie)</strong>
+        <span class="ex-file">401contadorVisitas.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Ejemplo práctico: cuenta cuántas veces ha entrado un usuario mediante la cookie &quot;visitas&quot; y permite reiniciarla expirándola en el pasado.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Usa HttpOnly y SameSite=Lax; redirige tras borrar para que $_COOKIE refleje el cambio.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u4_sesiones_cookies/401contadorVisitas.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Práctica 401 — 401contadorVisitas.php (Cookies)
+ * Contador persistente de visitas del navegador usando una cookie llamada &quot;visitas&quot;.
+ * Permite reiniciar el contador borrando la cookie desde ?reiniciar=1.
+ */
+
+if (isset($_GET[&#x27;reiniciar&#x27;])) {
+    setcookie(&#x27;visitas&#x27;, &#x27;&#x27;, [
+        &#x27;expires&#x27;  =&gt; time() - 3600,
+        &#x27;path&#x27;     =&gt; &#x27;/&#x27;,
+        &#x27;httponly&#x27; =&gt; true,
+        &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,
+    ]);
+    header(&#x27;Location: 401contadorVisitas.php&#x27;);
+    exit;
+}
+
+// Leemos valor previo; si no existe vale 0 y sumamos la visita actual
+$visitas = isset($_COOKIE[&#x27;visitas&#x27;]) ? (int) $_COOKIE[&#x27;visitas&#x27;] + 1 : 1;
+
+// Guardamos el nuevo contador durante 1 año
+setcookie(&#x27;visitas&#x27;, (string) $visitas, [
+    &#x27;expires&#x27;  =&gt; time() + 60 * 60 * 24 * 365,
+    &#x27;path&#x27;     =&gt; &#x27;/&#x27;,
+    &#x27;httponly&#x27; =&gt; true,
+    &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,
+]);
+
+echo $visitas === 1
+    ? &#x27;&lt;h1&gt;¡Bienvenido por primera vez!&lt;/h1&gt;&#x27;
+    : &quot;&lt;h1&gt;Has visitado esta página &lt;strong&gt;{$visitas}&lt;/strong&gt; veces.&lt;/h1&gt;&quot;;
+echo &#x27;&lt;p&gt;&lt;a href=&quot;401contadorVisitas.php&quot;&gt;Recargar&lt;/a&gt; | &lt;a href=&quot;?reiniciar=1&quot;&gt;Reiniciar contador&lt;/a&gt;&lt;/p&gt;&#x27;;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u4">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">402</span>
+        <strong>Preferencia de tema validada (Cookie)</strong>
+        <span class="ex-file">402preferenciasTema.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Ejemplo práctico: guarda el tema elegido en una cookie durante 7 días validando siempre contra una lista blanca en servidor.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Nunca uses directamente un valor de $_COOKIE en CSS o SQL sin validarlo antes.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u4_sesiones_cookies/402preferenciasTema.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Práctica 402 — 402preferenciasTema.php (Cookies + validación de lista blanca)
+ * Permite al usuario elegir un color de fondo preferido y recordarlo 7 días.
+ */
+
+$coloresPermitidos = [
+    &#x27;oscuro&#x27; =&gt; &#x27;#0f172a&#x27;,
+    &#x27;azul&#x27;   =&gt; &#x27;#172554&#x27;,
+    &#x27;verde&#x27;  =&gt; &#x27;#064e3b&#x27;,
+    &#x27;claro&#x27;  =&gt; &#x27;#f8fafc&#x27;,
+];
+
+if (isset($_POST[&#x27;tema&#x27;]) &amp;&amp; array_key_exists($_POST[&#x27;tema&#x27;], $coloresPermitidos)) {
+    setcookie(&#x27;tema_preferido&#x27;, $_POST[&#x27;tema&#x27;], [
+        &#x27;expires&#x27;  =&gt; time() + 60 * 60 * 24 * 7, // 7 días
+        &#x27;path&#x27;     =&gt; &#x27;/&#x27;,
+        &#x27;httponly&#x27; =&gt; true,
+        &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;,
+    ]);
+    header(&#x27;Location: 402preferenciasTema.php&#x27;);
+    exit;
+}
+
+$claveTema = $_COOKIE[&#x27;tema_preferido&#x27;] ?? &#x27;oscuro&#x27;;
+if (!array_key_exists($claveTema, $coloresPermitidos)) {
+    $claveTema = &#x27;oscuro&#x27;;
+}
+$bg = $coloresPermitidos[$claveTema];
+$fg = $claveTema === &#x27;claro&#x27; ? &#x27;#0f172a&#x27; : &#x27;#f8fafc&#x27;;
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;402 · Preferencias en Cookie&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;background:&lt;?= $bg ?&gt;;color:&lt;?= $fg ?&gt;;font-family:sans-serif;padding:2rem;&quot;&gt;
+  &lt;h1&gt;Tema guardado en cookie: &lt;?= htmlspecialchars($claveTema) ?&gt;&lt;/h1&gt;
+  &lt;form method=&quot;post&quot;&gt;
+    &lt;select name=&quot;tema&quot;&gt;
+      &lt;?php foreach ($coloresPermitidos as $nombre =&gt; $hex): ?&gt;
+        &lt;option value=&quot;&lt;?= $nombre ?&gt;&quot; &lt;?= $nombre === $claveTema ? &#x27;selected&#x27; : &#x27;&#x27; ?&gt;&gt;
+          &lt;?= ucfirst($nombre) ?&gt;
+        &lt;/option&gt;
+      &lt;?php endforeach; ?&gt;
+    &lt;/select&gt;
+    &lt;button type=&quot;submit&quot;&gt;Guardar preferencia&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u4">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">403</span>
+        <strong>Login, regeneración de ID y logout seguro (Sesión)</strong>
+        <span class="ex-file">403loginSesiones.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Ejemplo práctico: autenticación usando password_verify(), session_regenerate_id(true) contra fijación de sesión y cierre completo en 3 pasos.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Prueba con usuario &quot;alumno&quot; y contraseña &quot;secreto123&quot;.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u4_sesiones_cookies/403loginSesiones.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Práctica 403 — 403loginSesiones.php (Sesiones + control de acceso)
+ * Mini-sistema de login con verificación segura de hash, regeneración de ID
+ * contra Session Fixation y cierre completo de sesión.
+ */
+
+session_start();
+
+// En una app real vendrían de BD usando PDO + sentencias preparadas
+$hashValido = password_hash(&#x27;secreto123&#x27;, PASSWORD_DEFAULT);
+
+if (isset($_GET[&#x27;salir&#x27;])) {
+    $_SESSION = [];
+    if (ini_get(&#x27;session.use_cookies&#x27;)) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), &#x27;&#x27;, time() - 42000, $p[&#x27;path&#x27;], $p[&#x27;domain&#x27;], $p[&#x27;secure&#x27;], $p[&#x27;httponly&#x27;]);
+    }
+    session_destroy();
+    header(&#x27;Location: 403loginSesiones.php&#x27;);
+    exit;
+}
+
+$mensaje = &#x27;&#x27;;
+if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
+    $usuario = trim($_POST[&#x27;usuario&#x27;] ?? &#x27;&#x27;);
+    $clave   = $_POST[&#x27;clave&#x27;] ?? &#x27;&#x27;;
+
+    if ($usuario === &#x27;alumno&#x27; &amp;&amp; password_verify($clave, $hashValido)) {
+        session_regenerate_id(true); // Cambia PHPSESSID al autenticarse
+        $_SESSION[&#x27;autenticado&#x27;] = true;
+        $_SESSION[&#x27;usuario&#x27;]     = $usuario;
+        $_SESSION[&#x27;inicio&#x27;]      = date(&#x27;d/m/Y H:i:s&#x27;);
+        header(&#x27;Location: 403loginSesiones.php&#x27;);
+        exit;
+    }
+    $mensaje = &#x27;Usuario o contraseña incorrectos (alumno / secreto123).&#x27;;
+}
+
+if (!empty($_SESSION[&#x27;autenticado&#x27;])):
+    echo &#x27;&lt;h1&gt;Zona privada&lt;/h1&gt;&#x27;;
+    echo &#x27;&lt;p&gt;Usuario: &lt;strong&gt;&#x27; . htmlspecialchars($_SESSION[&#x27;usuario&#x27;]) . &#x27;&lt;/strong&gt;&lt;/p&gt;&#x27;;
+    echo &#x27;&lt;p&gt;Inicio: &#x27; . htmlspecialchars($_SESSION[&#x27;inicio&#x27;]) . &#x27;&lt;/p&gt;&#x27;;
+    echo &#x27;&lt;p&gt;session_id(): &lt;code&gt;&#x27; . htmlspecialchars(session_id()) . &#x27;&lt;/code&gt;&lt;/p&gt;&#x27;;
+    echo &#x27;&lt;a href=&quot;?salir=1&quot;&gt;Cerrar sesión&lt;/a&gt;&#x27;;
+else:
+    if ($mensaje) echo &quot;&lt;p style=&#x27;color:red&#x27;&gt;{$mensaje}&lt;/p&gt;&quot;;
+    echo &#x27;&lt;form method=&quot;post&quot;&gt;&#x27;;
+    echo &#x27;&lt;input name=&quot;usuario&quot; placeholder=&quot;alumno&quot; required&gt; &#x27;;
+    echo &#x27;&lt;input type=&quot;password&quot; name=&quot;clave&quot; placeholder=&quot;secreto123&quot; required&gt; &#x27;;
+    echo &#x27;&lt;button type=&quot;submit&quot;&gt;Entrar&lt;/button&gt;&lt;/form&gt;&#x27;;
+endif;</code></pre></div>
+    </div>
+  </article>
+  <article class="exercise-card" data-group="u4">
+    <button class="exercise-header" type="button" aria-expanded="false">
+      <div class="exercise-title-wrap">
+        <span class="ex-num">404</span>
+        <strong>Carrito de compras en servidor ($_SESSION)</strong>
+        <span class="ex-file">404carritoSesion.php</span>
+      </div>
+      <span class="ex-toggle">Ver solución</span>
+    </button>
+    <div class="exercise-body">
+      <div class="exercise-prompt"><strong>Enunciado:</strong> Ejemplo práctico: almacena únicamente IDs y cantidades en $_SESSION; los precios se leen siempre desde el catálogo del servidor.</div>
+      <p class="exercise-note"><strong>Nota clave:</strong> Así un usuario no puede alterar importes manipulando cookies en su navegador.</p>
+      <div class="code-block"><div class="code-header"><div class="code-meta"><span class="code-dots"><i></i><i></i><i></i></span><span>php/ejercicios/u4_sesiones_cookies/404carritoSesion.php</span><span class="code-lang">php</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code data-lang="php">&lt;?php
+declare(strict_types=1);
+
+/**
+ * Práctica 404 — 404carritoSesion.php (Carrito de compras en $_SESSION)
+ * Guarda cantidades por ID de producto en la sesión del servidor para que
+ * el usuario NO pueda manipular precios desde el navegador (cookie).
+ */
+
+session_start();
+
+// Catálogo maestro en servidor (el precio nunca viene del cliente)
+$catalogo = [
+    1 =&gt; [&#x27;nombre&#x27; =&gt; &#x27;Manual PHP 8&#x27;,      &#x27;precio&#x27; =&gt; 24.90],
+    2 =&gt; [&#x27;nombre&#x27; =&gt; &#x27;Curso PDO &amp; SQL&#x27;,   &#x27;precio&#x27; =&gt; 19.50],
+    3 =&gt; [&#x27;nombre&#x27; =&gt; &#x27;Taza Developer&#x27;,    &#x27;precio&#x27; =&gt; 12.00],
+];
+
+// Inicializamos el array del carrito si no existe todavía
+$_SESSION[&#x27;carrito&#x27;] ??= [];
+
+if (isset($_GET[&#x27;add&#x27;])) {
+    $id = (int) $_GET[&#x27;add&#x27;];
+    if (isset($catalogo[$id])) {
+        $_SESSION[&#x27;carrito&#x27;][$id] = ($_SESSION[&#x27;carrito&#x27;][$id] ?? 0) + 1;
+    }
+    header(&#x27;Location: 404carritoSesion.php&#x27;);
+    exit;
+}
+
+if (isset($_GET[&#x27;vaciar&#x27;])) {
+    $_SESSION[&#x27;carrito&#x27;] = [];
+    header(&#x27;Location: 404carritoSesion.php&#x27;);
+    exit;
+}
+
+echo &#x27;&lt;h2&gt;Catálogo&lt;/h2&gt;&lt;ul&gt;&#x27;;
+foreach ($catalogo as $id =&gt; $prod) {
+    echo &quot;&lt;li&gt;{$prod[&#x27;nombre&#x27;]} — &quot; . number_format($prod[&#x27;precio&#x27;], 2, &#x27;,&#x27;, &#x27;.&#x27;) . &quot; € &quot;;
+    echo &quot;&lt;a href=&#x27;?add={$id}&#x27;&gt;[Añadir]&lt;/a&gt;&lt;/li&gt;&quot;;
+}
+echo &#x27;&lt;/ul&gt;&lt;h2&gt;Tu carrito (en $_SESSION)&lt;/h2&gt;&#x27;;
+
+if (empty($_SESSION[&#x27;carrito&#x27;])) {
+    echo &#x27;&lt;p&gt;El carrito está vacío.&lt;/p&gt;&#x27;;
+} else {
+    $total = 0.0;
+    echo &#x27;&lt;ul&gt;&#x27;;
+    foreach ($_SESSION[&#x27;carrito&#x27;] as $id =&gt; $qty) {
+        $subtotal = $catalogo[$id][&#x27;precio&#x27;] * $qty;
+        $total += $subtotal;
+        echo &quot;&lt;li&gt;{$catalogo[$id][&#x27;nombre&#x27;]} × {$qty} = &quot; . number_format($subtotal, 2, &#x27;,&#x27;, &#x27;.&#x27;) . &#x27; €&lt;/li&gt;&#x27;;
+    }
+    echo &#x27;&lt;/ul&gt;&lt;p&gt;&lt;strong&gt;Total: &#x27; . number_format($total, 2, &#x27;,&#x27;, &#x27;.&#x27;) . &#x27; €&lt;/strong&gt;&lt;/p&gt;&#x27;;
+    echo &#x27;&lt;p&gt;&lt;a href=&quot;?vaciar=1&quot;&gt;Vaciar carrito&lt;/a&gt;&lt;/p&gt;&#x27;;
+}</code></pre></div>
+    </div>
+  </article>
+
+    </div><!-- /.content -->
+    <footer class="site-footer">
+      DWES · PHP 8 · Código separado en <code>css/</code>, <code>js/</code> y <code>php/</code> · Ejecuta <code>php -S localhost:8000</code> para la versión modular <code>index.php</code>.
+    </footer>
+  </main>
+
+  <script src="js/highlighter.js"></script>
+  <script src="js/mindmap.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
